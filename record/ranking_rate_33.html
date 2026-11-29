@@ -46,61 +46,64 @@
   <!--staticsとranking_rateはcsv.js内にloadingの記述を記載-->
   <!--headerはここから-->
   <header class="header">
-  <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
-  <div class="header-inner">
-    <!--./index.htmlでトップページを指す-->
-    <a class="header-logo" href="../index.html">
-      <img src="../img/common/logo.png" alt="SSBU">
-    </a>
-    <button class="header__hamburger hamburger" id="js-hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="header-site-menu">
-      <nav class="site-menu">
-        <ul>
-          <li><a href="../fighter.html">ファイタ一覧</a></li>
-          <li><a href="../ranking/ranking.html">キャラランク</a></li>
-          <li class="has-child"><a href="../rank_creater.html">Tier表メーカー</a>
-            <ul>
-              <li><a href="../rank_creater.html">Tier表メーカー</a></li>
-              <li><a href="../move_tier.html">最強技表メーカー</a></li>
-              <li><a href="../color_tier.html">カラバリ表メーカー</a></li>
-            </ul>
-          </li>
-          <li><a href="../record/ranking_rate.html">歴代最終レート</a></li>
-          <li><a href="../counter_picker.html">おすすめキャラ診断</a></li>
-          <li class="has-child"><a href="#">ツール</a>
-            <ul>
-              <li><a href="../quiz.html">スマアナ検定</a></li>
-              <li><a href="../puzzle.html">スマブラパズル</a></li>
-              <li><a href="../sub_character.html">サブ補完チェッカー</a></li>
-              <li class="has-child"><a href="../parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
-                <ul>
-                  <li><a href="../parameter/parameter1.html">パラメータ</a></li>
-                  <li><a href="../parameter/parameter2.html">地上攻撃</a></li>
-                  <li><a href="../parameter/parameter3.html">空中攻撃</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li class="has-child"><a href="#">統計・過去データ</a>
-            <ul>
-              <li><a href="../statstics.html">統計データ</a></li>
-              <li><a href="../capability.html">簡易不利相性</a></li>
-              <li><a href="../fighter_pick.html">キャラ使用率</a></li>
-              <li><a href="../record/tournament.html">オンライン大会</a></li>
-              <li><a href="../match_up.html">キャラ相性優劣</a></li>
-              <li><a href="../record/kagaribi9.html">篝火#9 新規勢記事</a></li>
-            </ul>
-          </li>
-          <li><a href="../userpolicy.html">利用規約</a></li>
-        </ul>
-      </nav>
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="../index.html">
+        <img src="../img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="../fighter.html">ファイタ一覧</a></li>
+            <li><a href="../ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="../rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="../rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="../move_tier.html">最強技表メーカー</a></li>
+                <li><a href="../color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="../record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="../counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="../mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="../quiz.html">スマアナ検定</a></li>
+                <li><a href="../puzzle.html">スマブラパズル</a></li>
+                <li><a href="../sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="../parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="../parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="../parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="../parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="../statstics.html">統計データ</a></li>
+                <li><a href="../matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="../players.html">トッププレイヤー統計</a></li>
+                <li><a href="../capability.html">簡易不利相性</a></li>
+                <li><a href="../fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="../record/tournament.html">オンライン大会</a></li>
+                <li><a href="../match_up.html">キャラ相性優劣</a></li>
+                <li><a href="../record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="../userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
     <!--headerはここまで-->
 
     <!--mainはここから-->
@@ -198,7 +201,7 @@
       <!--
   <table class="sorttbl" id="myTable">
       <tr>
-          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイター<i class="fa fa-sort"></i></th>
+          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイタ<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(2)')">対戦数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(3)')">勝利数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(4)')">勝率<i class="fa fa-sort"></i></th>
@@ -209,7 +212,7 @@
           <tr>
             <th cmanSortBtn>順位</th>
             <th cmanSortBtn>プレイヤー</th>
-            <th cmanSortBtn>ファイター</th>
+            <th cmanSortBtn>ファイタ</th>
             <th cmanSortBtn>レート</th>
             <th cmanSortBtn>対戦数</th>
             <th cmanSortBtn>勝率</th>
@@ -218,7 +221,7 @@
           <tr class="item">
             <td><a>1</a></td>
             <td><a>ZETA | らる</a></td>
-            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイタ画像"></a></td>
             <td><a>2702</a></td>
             <td><a>8507</a></td>
             <td><a>60.58%</a></td>
@@ -227,7 +230,7 @@
             <td><a>2</a></td>
             <td><a>FENNEL | ミーヤー</a></td>
             <td><a href="../chara/30.mr_game_and_watch.html"><img src="../img/fighter/30.Mr.ゲーム&ウォッチ.png"
-                  alt="ファイター画像"></a><a href='../chara/82.steve.html'>　<img src='../img/fighter/82.スティーブ.png'
+                  alt="ファイタ画像"></a><a href='../chara/82.steve.html'>　<img src='../img/fighter/82.スティーブ.png'
                   alt='ファイター画像'></a></td>
             <td><a>2608</a></td>
             <td><a>4858</a></td>
@@ -236,7 +239,7 @@
           <tr class="item">
             <td><a>3</a></td>
             <td><a>はゆ</a></td>
-            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
             <td><a>2595</a></td>
             <td><a>4362</a></td>
             <td><a>64.94%</a></td>
@@ -244,7 +247,7 @@
           <tr class="item">
             <td><a>4</a></td>
             <td><a>ヨシドラ</a></td>
-            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイタ画像"></a></td>
             <td><a>2576</a></td>
             <td><a>4102</a></td>
             <td><a>81.74%</a></td>
@@ -252,7 +255,7 @@
           <tr class="item">
             <td><a>5</a></td>
             <td><a>フロンティア</a></td>
-            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
             <td><a>2539</a></td>
             <td><a>3914</a></td>
             <td><a>55.62%</a></td>
@@ -260,7 +263,7 @@
           <tr class="item">
             <td><a>6</a></td>
             <td><a>DFM | たまPだいふく</a></td>
-            <td><a href="../chara/67.bayonetta.html"><img src="../img/fighter/67.ベヨネッタ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/67.bayonetta.html"><img src="../img/fighter/67.ベヨネッタ.png" alt="ファイタ画像"></a></td>
             <td><a>2534</a></td>
             <td><a>7766</a></td>
             <td><a>61.29%</a></td>
@@ -268,7 +271,7 @@
           <tr class="item">
             <td><a>7</a></td>
             <td><a>ZETA | あcola</a></td>
-            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a><a
                 href='../chara/84.homura.html'>　<img src='../img/fighter/84.ホムヒカ.png' alt='ファイター画像'></a></td>
             <td><a>2528</a></td>
             <td><a>7006</a></td>
@@ -277,7 +280,7 @@
           <tr class="item">
             <td><a>8</a></td>
             <td><a>AREA310 | ドラ右</a></td>
-            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイタ画像"></a></td>
             <td><a>2518</a></td>
             <td><a>4127</a></td>
             <td><a>63.62%</a></td>
@@ -285,7 +288,7 @@
           <tr class="item">
             <td><a>9</a></td>
             <td><a>がちぴ</a></td>
-            <td><a href="../chara/44.lucario.html"><img src="../img/fighter/44.ルカリオ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/44.lucario.html"><img src="../img/fighter/44.ルカリオ.png" alt="ファイタ画像"></a></td>
             <td><a>2516</a></td>
             <td><a>4444</a></td>
             <td><a>65.75%</a></td>
@@ -294,7 +297,7 @@
             <td><a>10</a></td>
             <td><a>iXA | ヤウラ</a></td>
             <td><a href="../chara/04.samus_dark_samus.html"><img src="../img/fighter/04.サムス_05.ダークサムス.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2510</a></td>
             <td><a>2288</a></td>
             <td><a>72.15%</a></td>
@@ -302,7 +305,7 @@
           <tr class="item">
             <td><a>11</a></td>
             <td><a>E36 | Hurt</a></td>
-            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイタ画像"></a></td>
             <td><a>2506</a></td>
             <td><a>2220</a></td>
             <td><a>76.03%</a></td>
@@ -311,7 +314,7 @@
             <td><a>11</a></td>
             <td><a>AREA310 | TG(トリグリ)</a></td>
             <td><a href="../chara/78.banjo_and_kazooie.html"><img src="../img/fighter/78.バンジョー＆カズーイ.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2506</a></td>
             <td><a>687</a></td>
             <td><a>72.48%</a></td>
@@ -319,7 +322,7 @@
           <tr class="item">
             <td><a>13</a></td>
             <td><a>くろぽんず</a></td>
-            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイタ画像"></a></td>
             <td><a>2505</a></td>
             <td><a>4379</a></td>
             <td><a>68.07%</a></td>
@@ -327,7 +330,7 @@
           <tr class="item">
             <td><a>13</a></td>
             <td><a>ロン</a></td>
-            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイタ画像"></a></td>
             <td><a>2505</a></td>
             <td><a>1465</a></td>
             <td><a>78.49%</a></td>
@@ -335,7 +338,7 @@
           <tr class="item">
             <td><a>15</a></td>
             <td><a>しん</a></td>
-            <td><a href="../chara/17.ice_climber.html"><img src="../img/fighter/17.アイスクライマー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/17.ice_climber.html"><img src="../img/fighter/17.アイスクライマー.png" alt="ファイタ画像"></a></td>
             <td><a>2504</a></td>
             <td><a>7399</a></td>
             <td><a>54.77%</a></td>
@@ -343,7 +346,7 @@
           <tr class="item">
             <td><a>16</a></td>
             <td><a>カルメロ</a></td>
-            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a><a
                 href='../chara/60.shulk.html'>　<img src='../img/fighter/60.シュルク.png' alt='ファイター画像'></a></td>
             <td><a>2503</a></td>
             <td><a>4950</a></td>
@@ -352,7 +355,7 @@
           <tr class="item">
             <td><a>17</a></td>
             <td><a>SBI | KEN</a></td>
-            <td><a href="../chara/41.sonic.html"><img src="../img/fighter/41.ソニック.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/41.sonic.html"><img src="../img/fighter/41.ソニック.png" alt="ファイタ画像"></a></td>
             <td><a>2501</a></td>
             <td><a>4297</a></td>
             <td><a>66.79%</a></td>
@@ -360,7 +363,7 @@
           <tr class="item">
             <td><a>18</a></td>
             <td><a>RAPPIT | ラリックス</a></td>
-            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイタ画像"></a><a
                 href='../chara/22.falco.html'>　<img src='../img/fighter/22.ファルコ.png' alt='ファイター画像'></a></td>
             <td><a>2488</a></td>
             <td><a>6405</a></td>
@@ -369,7 +372,7 @@
           <tr class="item">
             <td><a>19</a></td>
             <td><a>にゃねん</a></td>
-            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイタ画像"></a><a
                 href='../chara/10.luigi.html'>　<img src='../img/fighter/10.ルイージ.png' alt='ファイター画像'></a></td>
             <td><a>2463</a></td>
             <td><a>4776</a></td>
@@ -378,7 +381,7 @@
           <tr class="item">
             <td><a>20</a></td>
             <td><a>MC EEK | りゅーおー</a></td>
-            <td><a href="../chara/39.diddy_kong.html"><img src="../img/fighter/39.ディディーコング.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/39.diddy_kong.html"><img src="../img/fighter/39.ディディーコング.png" alt="ファイタ画像"></a></td>
             <td><a>2451</a></td>
             <td><a>2665</a></td>
             <td><a>69.53%</a></td>
@@ -386,7 +389,7 @@
           <tr class="item">
             <td><a>21</a></td>
             <td><a>PYL | マイルドなH.O</a></td>
-            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイタ画像"></a><a
                 href='../chara/54.mii_brawler.html'>　<img src='../img/fighter/54.格闘Mii.png' alt='ファイター画像'></a></td>
             <td><a>2448</a></td>
             <td><a>12291</a></td>
@@ -395,7 +398,7 @@
           <tr class="item">
             <td><a>22</a></td>
             <td><a>SOL | Leaf</a></td>
-            <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイタ画像"></a></td>
             <td><a>2434</a></td>
             <td><a>6338</a></td>
             <td><a>59.04%</a></td>
@@ -403,7 +406,7 @@
           <tr class="item">
             <td><a>23</a></td>
             <td><a>MRG | うめき</a></td>
-            <td><a href="../chara/14.peach_daisy.html"><img src="../img/fighter/14.ピーチ_15.デイジー.png" alt="ファイター画像"></a>
+            <td><a href="../chara/14.peach_daisy.html"><img src="../img/fighter/14.ピーチ_15.デイジー.png" alt="ファイタ画像"></a>
             </td>
             <td><a>2425</a></td>
             <td><a>801</a></td>
@@ -412,7 +415,7 @@
           <tr class="item">
             <td><a>24</a></td>
             <td><a>りど</a></td>
-            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイタ画像"></a></td>
             <td><a>2420</a></td>
             <td><a>3142</a></td>
             <td><a>70.84%</a></td>
@@ -420,7 +423,7 @@
           <tr class="item">
             <td><a>24</a></td>
             <td><a>シオン</a></td>
-            <td><a href="../chara/77.hero.html"><img src="../img/fighter/77.勇者.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/77.hero.html"><img src="../img/fighter/77.勇者.png" alt="ファイタ画像"></a></td>
             <td><a>2420</a></td>
             <td><a>5712</a></td>
             <td><a>54.13%</a></td>
@@ -428,7 +431,7 @@
           <tr class="item">
             <td><a>26</a></td>
             <td><a>オムアツ</a></td>
-            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイタ画像"></a></td>
             <td><a>2418</a></td>
             <td><a>9639</a></td>
             <td><a>60.01%</a></td>
@@ -436,7 +439,7 @@
           <tr class="item">
             <td><a>27</a></td>
             <td><a>MASA</a></td>
-            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイタ画像"></a></td>
             <td><a>2417</a></td>
             <td><a>3673</a></td>
             <td><a>64.19%</a></td>
@@ -444,7 +447,7 @@
           <tr class="item">
             <td><a>28</a></td>
             <td><a>akasa</a></td>
-            <td><a href="../chara/65.cloud.html"><img src="../img/fighter/65.クラウド.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/65.cloud.html"><img src="../img/fighter/65.クラウド.png" alt="ファイタ画像"></a></td>
             <td><a>2415</a></td>
             <td><a>4239</a></td>
             <td><a>71.66%</a></td>
@@ -452,7 +455,7 @@
           <tr class="item">
             <td><a>29</a></td>
             <td><a>ZETA | がくと</a></td>
-            <td><a href="../chara/11.ness.html"><img src="../img/fighter/11.ネス.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/11.ness.html"><img src="../img/fighter/11.ネス.png" alt="ファイタ画像"></a></td>
             <td><a>2412</a></td>
             <td><a>6635</a></td>
             <td><a>68.99%</a></td>
@@ -460,7 +463,7 @@
           <tr class="item">
             <td><a>30</a></td>
             <td><a>リム</a></td>
-            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイタ画像"></a></td>
             <td><a>2409</a></td>
             <td><a>7117</a></td>
             <td><a>58.78%</a></td>
@@ -468,7 +471,7 @@
           <tr class="item">
             <td><a>30</a></td>
             <td><a>空白</a></td>
-            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/02.donkey_kong.html"><img src="../img/fighter/02.ドンキーコング.png" alt="ファイタ画像"></a></td>
             <td><a>2409</a></td>
             <td><a>7042</a></td>
             <td><a>55.01%</a></td>
@@ -477,7 +480,7 @@
             <td><a>30</a></td>
             <td><a>トウラ</a></td>
             <td><a href="../chara/04.samus_dark_samus.html"><img src="../img/fighter/04.サムス_05.ダークサムス.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2409</a></td>
             <td><a>2512</a></td>
             <td><a>57.12%</a></td>
@@ -485,7 +488,7 @@
           <tr class="item">
             <td><a>33</a></td>
             <td><a>ぷらんぐり</a></td>
-            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイタ画像"></a></td>
             <td><a>2408</a></td>
             <td><a>7086</a></td>
             <td><a>62.94%</a></td>
@@ -493,7 +496,7 @@
           <tr class="item">
             <td><a>33</a></td>
             <td><a>コリンク1219</a></td>
-            <td><a href="../chara/69.ridley.html"><img src="../img/fighter/69.リドリー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/69.ridley.html"><img src="../img/fighter/69.リドリー.png" alt="ファイタ画像"></a></td>
             <td><a>2408</a></td>
             <td><a>19117</a></td>
             <td><a>56.09%</a></td>
@@ -501,7 +504,7 @@
           <tr class="item">
             <td><a>33</a></td>
             <td><a>お味噌汁</a></td>
-            <td><a href="../chara/42.king_dedede.html"><img src="../img/fighter/42.デデデ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/42.king_dedede.html"><img src="../img/fighter/42.デデデ.png" alt="ファイタ画像"></a><a
                 href='../chara/45.rob.html'>　<img src='../img/fighter/45.ロボット.png' alt='ファイター画像'></a></td>
             <td><a>2408</a></td>
             <td><a>4427</a></td>
@@ -510,7 +513,7 @@
           <tr class="item">
             <td><a>36</a></td>
             <td><a>おがとう</a></td>
-            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイタ画像"></a></td>
             <td><a>2407</a></td>
             <td><a>1492</a></td>
             <td><a>74.19%</a></td>
@@ -518,7 +521,7 @@
           <tr class="item">
             <td><a>37</a></td>
             <td><a>TW | スノー</a></td>
-            <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイタ画像"></a></td>
             <td><a>2406</a></td>
             <td><a>4180</a></td>
             <td><a>58.7%</a></td>
@@ -526,7 +529,7 @@
           <tr class="item">
             <td><a>37</a></td>
             <td><a>shirome</a></td>
-            <td><a href="../chara/46.toon_link.html"><img src="../img/fighter/46.トゥーンリンク.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/46.toon_link.html"><img src="../img/fighter/46.トゥーンリンク.png" alt="ファイタ画像"></a><a
                 href='../chara/32.pit_dark_pit.html'>　<img src='../img/fighter/32.ピット_33.ブラックピット.png' alt='ファイター画像'></a>
             </td>
             <td><a>2406</a></td>
@@ -536,7 +539,7 @@
           <tr class="item">
             <td><a>39</a></td>
             <td><a>ウスケザ</a></td>
-            <td><a href="../chara/77.hero.html"><img src="../img/fighter/77.勇者.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/77.hero.html"><img src="../img/fighter/77.勇者.png" alt="ファイタ画像"></a></td>
             <td><a>2405</a></td>
             <td><a>2526</a></td>
             <td><a>66.82%</a></td>
@@ -544,7 +547,7 @@
           <tr class="item">
             <td><a>39</a></td>
             <td><a>ネイビー</a></td>
-            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイタ画像"></a></td>
             <td><a>2405</a></td>
             <td><a>995</a></td>
             <td><a>63.61%</a></td>
@@ -553,7 +556,7 @@
             <td><a>39</a></td>
             <td><a>水無灯里</a></td>
             <td><a href="../chara/50.wii_fit_trainer.html"><img src="../img/fighter/50.Wii Fit トレーナー.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2405</a></td>
             <td><a>5651</a></td>
             <td><a>57.61%</a></td>
@@ -561,7 +564,7 @@
           <tr class="item">
             <td><a>42</a></td>
             <td><a>れの</a></td>
-            <td><a href="../chara/80.byleth.html"><img src="../img/fighter/80.ベレトス.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/80.byleth.html"><img src="../img/fighter/80.ベレトス.png" alt="ファイタ画像"></a></td>
             <td><a>2404</a></td>
             <td><a>3221</a></td>
             <td><a>63.8%</a></td>
@@ -569,7 +572,7 @@
           <tr class="item">
             <td><a>42</a></td>
             <td><a>Shinnnnnji</a></td>
-            <td><a href="../chara/43.olimar.html"><img src="../img/fighter/43.ピクミン＆オリマー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/43.olimar.html"><img src="../img/fighter/43.ピクミン＆オリマー.png" alt="ファイタ画像"></a></td>
             <td><a>2404</a></td>
             <td><a>1468</a></td>
             <td><a>69.89%</a></td>
@@ -577,7 +580,7 @@
           <tr class="item">
             <td><a>42</a></td>
             <td><a>ひがちゃん。</a></td>
-            <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドルフ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドルフ.png" alt="ファイタ画像"></a></td>
             <td><a>2404</a></td>
             <td><a>3977</a></td>
             <td><a>63.96%</a></td>
@@ -585,7 +588,7 @@
           <tr class="item">
             <td><a>42</a></td>
             <td><a>r2</a></td>
-            <td><a href="../chara/84.homura.html"><img src="../img/fighter/84.ホムヒカ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/84.homura.html"><img src="../img/fighter/84.ホムヒカ.png" alt="ファイタ画像"></a></td>
             <td><a>2404</a></td>
             <td><a>8338</a></td>
             <td><a>54.5%</a></td>
@@ -593,7 +596,7 @@
           <tr class="item">
             <td><a>46</a></td>
             <td><a>だんごむし</a></td>
-            <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイタ画像"></a></td>
             <td><a>2403</a></td>
             <td><a>793</a></td>
             <td><a>79.94%</a></td>
@@ -602,7 +605,7 @@
             <td><a>46</a></td>
             <td><a>アヴァる</a></td>
             <td><a href="../chara/30.mr_game_and_watch.html"><img src="../img/fighter/30.Mr.ゲーム&ウォッチ.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2403</a></td>
             <td><a>7629</a></td>
             <td><a>57.05%</a></td>
@@ -610,7 +613,7 @@
           <tr class="item">
             <td><a>48</a></td>
             <td><a>みる</a></td>
-            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
             <td><a>2402</a></td>
             <td><a>7722</a></td>
             <td><a>55.38%</a></td>
@@ -618,7 +621,7 @@
           <tr class="item">
             <td><a>48</a></td>
             <td><a>SOL | らき</a></td>
-            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
             <td><a>2402</a></td>
             <td><a>7180</a></td>
             <td><a>62.96%</a></td>
@@ -626,7 +629,7 @@
           <tr class="item">
             <td><a>50</a></td>
             <td><a>アキオ</a></td>
-            <td><a href="../chara/60.shulk.html"><img src="../img/fighter/60.シュルク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/60.shulk.html"><img src="../img/fighter/60.シュルク.png" alt="ファイタ画像"></a></td>
             <td><a>2401</a></td>
             <td><a>3601</a></td>
             <td><a>64.23%</a></td>
@@ -634,7 +637,7 @@
           <tr class="item">
             <td><a>50</a></td>
             <td><a>じゃがバター</a></td>
-            <td><a href="../chara/62.duck_hunt.html"><img src="../img/fighter/62.ダックハント.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/62.duck_hunt.html"><img src="../img/fighter/62.ダックハント.png" alt="ファイタ画像"></a></td>
             <td><a>2401</a></td>
             <td><a>2435</a></td>
             <td><a>65.01%</a></td>
@@ -642,7 +645,7 @@
           <tr class="item">
             <td><a>52</a></td>
             <td><a>Eng | よこしゃーぷ</a></td>
-            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイタ画像"></a></td>
             <td><a>2400</a></td>
             <td><a>3509</a></td>
             <td><a>64.83%</a></td>
@@ -650,7 +653,7 @@
           <tr class="item">
             <td><a>52</a></td>
             <td><a>エル</a></td>
-            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a></td>
             <td><a>2400</a></td>
             <td><a>2343</a></td>
             <td><a>52.62%</a></td>
@@ -658,7 +661,7 @@
           <tr class="item">
             <td><a>52</a></td>
             <td><a>ニャンちゃん</a></td>
-            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイタ画像"></a></td>
             <td><a>2400</a></td>
             <td><a>4033</a></td>
             <td><a>62.03%</a></td>
@@ -666,7 +669,7 @@
           <tr class="item">
             <td><a>52</a></td>
             <td><a>にやえ</a></td>
-            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a></td>
             <td><a>2400</a></td>
             <td><a>6817</a></td>
             <td><a>58.2%</a></td>
@@ -674,7 +677,7 @@
           <tr class="item">
             <td><a>56</a></td>
             <td><a>おまる最終形態</a></td>
-            <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイタ画像"></a></td>
             <td><a>2392</a></td>
             <td><a>3886</a></td>
             <td><a>55.22%</a></td>
@@ -682,7 +685,7 @@
           <tr class="item">
             <td><a>57</a></td>
             <td><a>さや</a></td>
-            <td><a href="../chara/17.ice_climber.html"><img src="../img/fighter/17.アイスクライマー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/17.ice_climber.html"><img src="../img/fighter/17.アイスクライマー.png" alt="ファイタ画像"></a></td>
             <td><a>2383</a></td>
             <td><a>3220</a></td>
             <td><a>57.63%</a></td>
@@ -690,7 +693,7 @@
           <tr class="item">
             <td><a>58</a></td>
             <td><a>ルフ軍</a></td>
-            <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイタ画像"></a></td>
             <td><a>2381</a></td>
             <td><a>4557</a></td>
             <td><a>63.26%</a></td>
@@ -698,7 +701,7 @@
           <tr class="item">
             <td><a>59</a></td>
             <td><a>Huto</a></td>
-            <td><a href="../chara/35.wario.html"><img src="../img/fighter/35.ワリオ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/35.wario.html"><img src="../img/fighter/35.ワリオ.png" alt="ファイタ画像"></a></td>
             <td><a>2361</a></td>
             <td><a>3597</a></td>
             <td><a>57.1%</a></td>
@@ -706,7 +709,7 @@
           <tr class="item">
             <td><a>60</a></td>
             <td><a>たんめん</a></td>
-            <td><a href="../chara/67.bayonetta.html"><img src="../img/fighter/67.ベヨネッタ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/67.bayonetta.html"><img src="../img/fighter/67.ベヨネッタ.png" alt="ファイタ画像"></a></td>
             <td><a>2350</a></td>
             <td><a>2799</a></td>
             <td><a>65.2%</a></td>
@@ -714,7 +717,7 @@
           <tr class="item">
             <td><a>61</a></td>
             <td><a>M0tsunabE</a></td>
-            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイタ画像"></a><a
                 href='../chara/54.mii_brawler.html'>　<img src='../img/fighter/54.格闘Mii.png' alt='ファイター画像'></a></td>
             <td><a>2348</a></td>
             <td><a>7440</a></td>
@@ -723,7 +726,7 @@
           <tr class="item">
             <td><a>62</a></td>
             <td><a>SZ | あしも</a></td>
-            <td><a href="../chara/63.ryu.html"><img src="../img/fighter/63.リュウ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/63.ryu.html"><img src="../img/fighter/63.リュウ.png" alt="ファイタ画像"></a></td>
             <td><a>2346</a></td>
             <td><a>2654</a></td>
             <td><a>67.82%</a></td>
@@ -731,7 +734,7 @@
           <tr class="item">
             <td><a>63</a></td>
             <td><a>ふい</a></td>
-            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイタ画像"></a></td>
             <td><a>2343</a></td>
             <td><a>12868</a></td>
             <td><a>58.69%</a></td>
@@ -739,7 +742,7 @@
           <tr class="item">
             <td><a>64</a></td>
             <td><a>とら</a></td>
-            <td><a href="../chara/37.ike.html"><img src="../img/fighter/37.アイク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/37.ike.html"><img src="../img/fighter/37.アイク.png" alt="ファイタ画像"></a></td>
             <td><a>2342</a></td>
             <td><a>7500</a></td>
             <td><a>55.36%</a></td>
@@ -747,7 +750,7 @@
           <tr class="item">
             <td><a>65</a></td>
             <td><a>りょぺい</a></td>
-            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイタ画像"></a></td>
             <td><a>2337</a></td>
             <td><a>2710</a></td>
             <td><a>60.84%</a></td>
@@ -755,7 +758,7 @@
           <tr class="item">
             <td><a>66</a></td>
             <td><a>かふ</a></td>
-            <td><a href="../chara/46.toon_link.html"><img src="../img/fighter/46.トゥーンリンク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/46.toon_link.html"><img src="../img/fighter/46.トゥーンリンク.png" alt="ファイタ画像"></a></td>
             <td><a>2335</a></td>
             <td><a>591</a></td>
             <td><a>57.36%</a></td>
@@ -763,7 +766,7 @@
           <tr class="item">
             <td><a>67</a></td>
             <td><a>ダイナマイト</a></td>
-            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイタ画像"></a></td>
             <td><a>2334</a></td>
             <td><a>4273</a></td>
             <td><a>57.82%</a></td>
@@ -771,7 +774,7 @@
           <tr class="item">
             <td><a>68</a></td>
             <td><a>aira</a></td>
-            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
             <td><a>2332</a></td>
             <td><a>4793</a></td>
             <td><a>53.68%</a></td>
@@ -779,7 +782,7 @@
           <tr class="item">
             <td><a>69</a></td>
             <td><a>ラピ</a></td>
-            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイタ画像"></a></td>
             <td><a>2331</a></td>
             <td><a>7459</a></td>
             <td><a>57.93%</a></td>
@@ -787,7 +790,7 @@
           <tr class="item">
             <td><a>69</a></td>
             <td><a>ましゃ</a></td>
-            <td><a href="../chara/47.wolf.html"><img src="../img/fighter/47.ウルフ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/47.wolf.html"><img src="../img/fighter/47.ウルフ.png" alt="ファイタ画像"></a></td>
             <td><a>2331</a></td>
             <td><a>4532</a></td>
             <td><a>66.72%</a></td>
@@ -795,7 +798,7 @@
           <tr class="item">
             <td><a>69</a></td>
             <td><a>マイルズ</a></td>
-            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイタ画像"></a></td>
             <td><a>2331</a></td>
             <td><a>3329</a></td>
             <td><a>58.84%</a></td>
@@ -803,7 +806,7 @@
           <tr class="item">
             <td><a>72</a></td>
             <td><a>クーティニー</a></td>
-            <td><a href="../chara/37.ike.html"><img src="../img/fighter/37.アイク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/37.ike.html"><img src="../img/fighter/37.アイク.png" alt="ファイタ画像"></a></td>
             <td><a>2329</a></td>
             <td><a>4841</a></td>
             <td><a>55.91%</a></td>
@@ -811,7 +814,7 @@
           <tr class="item">
             <td><a>73</a></td>
             <td><a>ねぼ</a></td>
-            <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドルフ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドルフ.png" alt="ファイタ画像"></a><a
                 href='../chara/38.pokemon_trainer.html'>　<img src='../img/fighter/38.ポケモントレーナー.png' alt='ファイター画像'></a>
             </td>
             <td><a>2327</a></td>
@@ -821,7 +824,7 @@
           <tr class="item">
             <td><a>73</a></td>
             <td><a>れもぞねす</a></td>
-            <td><a href="../chara/25.young_link.html"><img src="../img/fighter/25.こどもリンク.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/25.young_link.html"><img src="../img/fighter/25.こどもリンク.png" alt="ファイタ画像"></a><a
                 href='../chara/36.snake.html'>　<img src='../img/fighter/36.スネーク.png' alt='ファイター画像'></a></td>
             <td><a>2327</a></td>
             <td><a>3326</a></td>
@@ -830,7 +833,7 @@
           <tr class="item">
             <td><a>73</a></td>
             <td><a>よしてん</a></td>
-            <td><a href="../chara/25.young_link.html"><img src="../img/fighter/25.こどもリンク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/25.young_link.html"><img src="../img/fighter/25.こどもリンク.png" alt="ファイタ画像"></a></td>
             <td><a>2327</a></td>
             <td><a>2410</a></td>
             <td><a>63.4%</a></td>
@@ -838,7 +841,7 @@
           <tr class="item">
             <td><a>76</a></td>
             <td><a>きと</a></td>
-            <td><a href="../chara/38.pokemon_trainer.html"><img src="../img/fighter/38.ポケモントレーナー.png" alt="ファイター画像"></a>
+            <td><a href="../chara/38.pokemon_trainer.html"><img src="../img/fighter/38.ポケモントレーナー.png" alt="ファイタ画像"></a>
             </td>
             <td><a>2326</a></td>
             <td><a>2599</a></td>
@@ -847,7 +850,7 @@
           <tr class="item">
             <td><a>77</a></td>
             <td><a>なお</a></td>
-            <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイタ画像"></a></td>
             <td><a>2325</a></td>
             <td><a>10558</a></td>
             <td><a>58.02%</a></td>
@@ -855,7 +858,7 @@
           <tr class="item">
             <td><a>78</a></td>
             <td><a>れうみな</a></td>
-            <td><a href="../chara/40.lucas.html"><img src="../img/fighter/40.リュカ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/40.lucas.html"><img src="../img/fighter/40.リュカ.png" alt="ファイタ画像"></a></td>
             <td><a>2322</a></td>
             <td><a>2813</a></td>
             <td><a>64.66%</a></td>
@@ -863,7 +866,7 @@
           <tr class="item">
             <td><a>78</a></td>
             <td><a>トミトミ</a></td>
-            <td><a href="../chara/49.megaman.html"><img src="../img/fighter/49.ロックマン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/49.megaman.html"><img src="../img/fighter/49.ロックマン.png" alt="ファイタ画像"></a></td>
             <td><a>2322</a></td>
             <td><a>2721</a></td>
             <td><a>61.3%</a></td>
@@ -871,7 +874,7 @@
           <tr class="item">
             <td><a>80</a></td>
             <td><a>なおちゃ</a></td>
-            <td><a href="../chara/39.diddy_kong.html"><img src="../img/fighter/39.ディディーコング.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/39.diddy_kong.html"><img src="../img/fighter/39.ディディーコング.png" alt="ファイタ画像"></a></td>
             <td><a>2321</a></td>
             <td><a>5258</a></td>
             <td><a>57.6%</a></td>
@@ -879,7 +882,7 @@
           <tr class="item">
             <td><a>81</a></td>
             <td><a>あんこ</a></td>
-            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/79.terry.html"><img src="../img/fighter/79.テリー.png" alt="ファイタ画像"></a></td>
             <td><a>2320</a></td>
             <td><a>9475</a></td>
             <td><a>56.04%</a></td>
@@ -888,7 +891,7 @@
             <td><a>81</a></td>
             <td><a>こうや</a></td>
             <td><a href="../chara/12.captain_falcon.html"><img src="../img/fighter/12.キャプテン・ファルコン.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2320</a></td>
             <td><a>6669</a></td>
             <td><a>57.04%</a></td>
@@ -896,7 +899,7 @@
           <tr class="item">
             <td><a>83</a></td>
             <td><a>せいじ</a></td>
-            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a></td>
             <td><a>2319</a></td>
             <td><a>2547</a></td>
             <td><a>57.24%</a></td>
@@ -904,7 +907,7 @@
           <tr class="item">
             <td><a>84</a></td>
             <td><a>まるく</a></td>
-            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイタ画像"></a></td>
             <td><a>2318</a></td>
             <td><a>2010</a></td>
             <td><a>58.85%</a></td>
@@ -912,7 +915,7 @@
           <tr class="item">
             <td><a>85</a></td>
             <td><a>めたら</a></td>
-            <td><a href="../chara/31.metaknight.html"><img src="../img/fighter/31.メタナイト.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/31.metaknight.html"><img src="../img/fighter/31.メタナイト.png" alt="ファイタ画像"></a><a
                 href='../chara/46.toon_link.html'>　<img src='../img/fighter/46.トゥーンリンク.png' alt='ファイター画像'></a></td>
             <td><a>2317</a></td>
             <td><a>3977</a></td>
@@ -921,7 +924,7 @@
           <tr class="item">
             <td><a>86</a></td>
             <td><a>ナノトマト</a></td>
-            <td><a href="../chara/83.sephiroth.html"><img src="../img/fighter/83.セフィロス.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/83.sephiroth.html"><img src="../img/fighter/83.セフィロス.png" alt="ファイタ画像"></a></td>
             <td><a>2316</a></td>
             <td><a>1322</a></td>
             <td><a>74.2%</a></td>
@@ -929,7 +932,7 @@
           <tr class="item">
             <td><a>86</a></td>
             <td><a>エイク</a></td>
-            <td><a href="../chara/14.peach_daisy.html"><img src="../img/fighter/14.ピーチ_15.デイジー.png" alt="ファイター画像"></a>
+            <td><a href="../chara/14.peach_daisy.html"><img src="../img/fighter/14.ピーチ_15.デイジー.png" alt="ファイタ画像"></a>
             </td>
             <td><a>2316</a></td>
             <td><a>2640</a></td>
@@ -938,7 +941,7 @@
           <tr class="item">
             <td><a>88</a></td>
             <td><a>めろ</a></td>
-            <td><a href="../chara/42.king_dedede.html"><img src="../img/fighter/42.デデデ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/42.king_dedede.html"><img src="../img/fighter/42.デデデ.png" alt="ファイタ画像"></a></td>
             <td><a>2315</a></td>
             <td><a>566</a></td>
             <td><a>44.34%</a></td>
@@ -947,7 +950,7 @@
             <td><a>88</a></td>
             <td><a>からあげ</a></td>
             <td><a href="../chara/12.captain_falcon.html"><img src="../img/fighter/12.キャプテン・ファルコン.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2315</a></td>
             <td><a>3812</a></td>
             <td><a>54.53%</a></td>
@@ -955,7 +958,7 @@
           <tr class="item">
             <td><a>88</a></td>
             <td><a>Ike</a></td>
-            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/36.snake.html"><img src="../img/fighter/36.スネーク.png" alt="ファイタ画像"></a></td>
             <td><a>2315</a></td>
             <td><a>8272</a></td>
             <td><a>55.63%</a></td>
@@ -963,7 +966,7 @@
           <tr class="item">
             <td><a>91</a></td>
             <td><a>ムタマ</a></td>
-            <td><a href="../chara/61.bowser_jr.html"><img src="../img/fighter/61.クッパJr..png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/61.bowser_jr.html"><img src="../img/fighter/61.クッパJr..png" alt="ファイタ画像"></a></td>
             <td><a>2314</a></td>
             <td><a>9508</a></td>
             <td><a>58.92%</a></td>
@@ -971,7 +974,7 @@
           <tr class="item">
             <td><a>91</a></td>
             <td><a>バニラ</a></td>
-            <td><a href="../chara/53.greninja.html"><img src="../img/fighter/53.ゲッコウガ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/53.greninja.html"><img src="../img/fighter/53.ゲッコウガ.png" alt="ファイタ画像"></a></td>
             <td><a>2314</a></td>
             <td><a>8485</a></td>
             <td><a>56.09%</a></td>
@@ -979,7 +982,7 @@
           <tr class="item">
             <td><a>93</a></td>
             <td><a>おい、ジョージ</a></td>
-            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/81.minmin.html"><img src="../img/fighter/81.ミェンミェン.png" alt="ファイタ画像"></a></td>
             <td><a>2312</a></td>
             <td><a>1172</a></td>
             <td><a>63.73%</a></td>
@@ -987,7 +990,7 @@
           <tr class="item">
             <td><a>93</a></td>
             <td><a>Lunia MINA</a></td>
-            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/10.luigi.html"><img src="../img/fighter/10.ルイージ.png" alt="ファイタ画像"></a></td>
             <td><a>2312</a></td>
             <td><a>3539</a></td>
             <td><a>57.69%</a></td>
@@ -995,7 +998,7 @@
           <tr class="item">
             <td><a>95</a></td>
             <td><a>じゃがいも</a></td>
-            <td><a href="../chara/57.palutena.html"><img src="../img/fighter/57.パルテナ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/57.palutena.html"><img src="../img/fighter/57.パルテナ.png" alt="ファイタ画像"></a></td>
             <td><a>2311</a></td>
             <td><a>1761</a></td>
             <td><a>62.57%</a></td>
@@ -1004,7 +1007,7 @@
             <td><a>95</a></td>
             <td><a>え</a></td>
             <td><a href="../chara/04.samus_dark_samus.html"><img src="../img/fighter/04.サムス_05.ダークサムス.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2311</a></td>
             <td><a>3305</a></td>
             <td><a>51.86%</a></td>
@@ -1012,7 +1015,7 @@
           <tr class="item">
             <td><a>95</a></td>
             <td><a>R</a></td>
-            <td><a href="../chara/84.homura.html"><img src="../img/fighter/84.ホムヒカ.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/84.homura.html"><img src="../img/fighter/84.ホムヒカ.png" alt="ファイタ画像"></a></td>
             <td><a>2311</a></td>
             <td><a>14477</a></td>
             <td><a>51.41%</a></td>
@@ -1021,7 +1024,7 @@
             <td><a>95</a></td>
             <td><a>サウザンド</a></td>
             <td><a href="../chara/30.mr_game_and_watch.html"><img src="../img/fighter/30.Mr.ゲーム&ウォッチ.png"
-                  alt="ファイター画像"></a></td>
+                  alt="ファイタ画像"></a></td>
             <td><a>2311</a></td>
             <td><a>4562</a></td>
             <td><a>56.86%</a></td>
@@ -1029,7 +1032,7 @@
           <tr class="item">
             <td><a>99</a></td>
             <td><a>わいぜろしー</a></td>
-            <td><a href="../chara/53.greninja.html"><img src="../img/fighter/53.ゲッコウガ.png" alt="ファイター画像"></a><a
+            <td><a href="../chara/53.greninja.html"><img src="../img/fighter/53.ゲッコウガ.png" alt="ファイタ画像"></a><a
                 href='../chara/80.byleth.html'>　<img src='../img/fighter/80.ベレトス.png' alt='ファイター画像'></a></td>
             <td><a>2310</a></td>
             <td><a>419</a></td>
@@ -1038,7 +1041,7 @@
           <tr class="item">
             <td><a>99</a></td>
             <td><a>Σカリウム</a></td>
-            <td><a href="../chara/56.mii_gunner.html"><img src="../img/fighter/56.射撃Mii.png" alt="ファイター画像"></a></td>
+            <td><a href="../chara/56.mii_gunner.html"><img src="../img/fighter/56.射撃Mii.png" alt="ファイタ画像"></a></td>
             <td><a>2310</a></td>
             <td><a>947</a></td>
             <td><a>62.51%</a></td>
@@ -1061,7 +1064,7 @@
   <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
       当サイトは個人が運営する非公式のWebサービスです。<br>
       任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-  <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
 </footer>
       <!--footerはここまで-->
 </body>

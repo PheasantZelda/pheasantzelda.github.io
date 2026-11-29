@@ -727,37 +727,27 @@
   font-weight: 400;
 }
 
-/* ===== 繧ｷ繧ｧ繧｢繝懊ち繝ｳ ===== */
+/* ===== シェアボタン ===== */
 .cp-share-area {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: 10px;
   margin-top: 24px;
 }
 
-.cp-share-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 28px;
-  background: #000;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
+.cp-share-area .x-share-btn,
+.cp-share-area .url-copy-btn {
+  height: 40px;
+  padding: 0 20px;
   font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: all 0.3s;
-}
-
-.cp-share-btn:hover {
-  background: #1a1a1a;
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+  border-radius: 8px;
 }
 
 .cp-share-x {
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
 }
 
 /* ===== 繝ｬ繧ｹ繝昴Φ繧ｷ繝� ===== */

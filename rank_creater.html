@@ -20,8 +20,17 @@
   <meta charset="UTF-8" />
   <title>Tier表メーカー | スマブラ統計サイト</title>
   <!--meta http-equiv="X-UA-Compatible" content="IE=edge"-->
-  <meta name="description" content="スマブラSPのキャラランクや相性表などを作成するTier表 tier表 ティア表作成するメーカーを掲載しています。" />
-  <meta property="og:title" content="スマブラSPのキャラランクや相性表などを作成するTier表 tier表 ティア表作成するメーカーを掲載しています。" />
+  <meta name="description" content="スマブラSPのキャラランクや相性表などを作成するTier表・ティア表メーカー。作成した表は画像保存やURL共有・Xポストに対応しています。" />
+  <meta property="og:site_name" content="スマブラ統計サイト「スマアナ」" />
+  <meta property="og:title" content="Tier表メーカー | スマアナ" />
+  <meta property="og:description" content="スマブラSPのキャラランクや相性表を作成して画像保存・URL共有・XポストができるTier表メーカーです。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pheasantzelda.github.io/rank_creater.html" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tier表メーカー | スマアナ" />
+  <meta name="twitter:description" content="スマブラSPのキャラランクや相性表を作成して画像保存・URL共有・XポストができるTier表メーカーです。" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
   <!--スマホ用の画面設定-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="./js/csv.js"></script>
@@ -95,11 +104,15 @@
           logging: false,
           scrollX: 0,
           scrollY: 0
-        }).then(function (canvas) {
+        }).then(function (rawCanvas) {
           document.getElementById('dl-hide-style').remove();
           canvasBox.style.position = origPosition;
           canvasBox.style.top = origTop;
           window.scrollTo(0, savedScrollY);
+
+          const canvas = typeof window.addSmashAnaWatermark === 'function'
+            ? window.addSmashAnaWatermark(rawCanvas)
+            : rawCanvas;
 
           if (isIOS) {
             const dataURL = canvas.toDataURL('image/png');
@@ -209,61 +222,64 @@
   </div>
   <!--headerはここから-->
   <header class="header">
-  <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
-  <div class="header-inner">
-    <!--./index.htmlでトップページを指す-->
-    <a class="header-logo" href="./index.html">
-      <img src="./img/common/logo.png" alt="SSBU">
-    </a>
-    <button class="header__hamburger hamburger" id="js-hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="header-site-menu">
-      <nav class="site-menu">
-        <ul>
-          <li><a href="./fighter.html">ファイタ一覧</a></li>
-          <li><a href="./ranking/ranking.html">キャラランク</a></li>
-          <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
-            <ul>
-              <li><a href="./rank_creater.html">Tier表メーカー</a></li>
-              <li><a href="./move_tier.html">最強技表メーカー</a></li>
-              <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
-            </ul>
-          </li>
-          <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
-          <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
-          <li class="has-child"><a href="#">ツール</a>
-            <ul>
-              <li><a href="./quiz.html">スマアナ検定</a></li>
-              <li><a href="./puzzle.html">スマブラパズル</a></li>
-              <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-              <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
-                <ul>
-                  <li><a href="./parameter/parameter1.html">パラメータ</a></li>
-                  <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
-                  <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li class="has-child"><a href="#">統計・過去データ</a>
-            <ul>
-              <li><a href="./statstics.html">統計データ</a></li>
-              <li><a href="./capability.html">簡易不利相性</a></li>
-              <li><a href="./fighter_pick.html">キャラ使用率</a></li>
-              <li><a href="./record/tournament.html">オンライン大会</a></li>
-              <li><a href="./match_up.html">キャラ相性優劣</a></li>
-              <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
-            </ul>
-          </li>
-          <li><a href="./userpolicy.html">利用規約</a></li>
-        </ul>
-      </nav>
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="./index.html">
+        <img src="./img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="./fighter.html">ファイタ一覧</a></li>
+            <li><a href="./ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="./rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="./move_tier.html">最強技表メーカー</a></li>
+                <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="./quiz.html">スマアナ検定</a></li>
+                <li><a href="./puzzle.html">スマブラパズル</a></li>
+                <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="./parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
+                <li><a href="./capability.html">簡易不利相性</a></li>
+                <li><a href="./fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="./record/tournament.html">オンライン大会</a></li>
+                <li><a href="./match_up.html">キャラ相性優劣</a></li>
+                <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="./userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
     <!--headerはここまで-->
 
     <!--mainはここから-->
@@ -271,7 +287,7 @@
       <div class="title">
         <img src="./img/common/Main.jpg" alt="SSBU" />
         <h1>Tier表メーカー</h1>
-        <p>TIER-List MAKER</p>
+        <p>TIER-LIST MAKER</p>
       </div>
       <!--パンくずリスト-->
       <div class="bread">
@@ -302,23 +318,14 @@
       </p>
     </div> -->
       <div class="tierlist-action">
+        <input type="text" id="tier-title-input" class="title-edit-input" value="MU Table" maxlength="48" placeholder="タイトルを入力..." />
         <label class="custom-file-label">
-          画像アップロード
+          素材追加
           <input type="file" id="customImageInput" accept="image/*" multiple style="display:none;">
         </label>
-        <button class="tierlist-action-btn" onclick="saveTierList()">一時保存</button>
-        <button class="tierlist-action-btn" onclick="loadTierList()">リロード</button>
-
-
-
-        <button class="tierlist-action-btn" type="button" id="exec" name="exec">ダウンロード</button>
-        <!-- <button class="tierlist-action-btn" type="button" id="exec" name="exec"> <a
-          href="https://twitter.com/intent/tweet?text=%E3%82%B9%E3%83%9E%E3%82%A2%E3%83%8A%E3%81%A7Tier%E8%A1%A8%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%EF%BC%81%0A%23%E3%82%B9%E3%83%9E%E3%82%A2%E3%83%8A%20%23%E3%82%B9%E3%83%9E%E3%83%96%E3%83%A9SP%0Ahttps%3A%2F%2Fpheasantzelda.github.io%2Frank_creater.html"
-          target="_blank">
-          <span style="margin-right: 5px;">𝕏</span> ポスト
-        </a></button> -->
-
-
+        <button class="tierlist-action-btn" type="button" id="exec" name="exec">画像保存</button>
+        <button class="tierlist-action-btn url-copy-btn" type="button" id="tier-copy-url" onclick="copyTierShareUrl()"><svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー</button>
+        <button class="tierlist-action-btn x-share-btn" type="button" id="tier-post-x" onclick="postTierToX()"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</button>
       </div>
       <div class="tierlist google-anno-skip" id="canvas-box" name="canvas-box">
         <div class="MUTITLE">
@@ -2453,7 +2460,7 @@
   <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
       当サイトは個人が運営する非公式のWebサービスです。<br>
       任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-  <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
 </footer>
       <!--footerはここまで-->
       <!--JS挿入部-->
@@ -2467,6 +2474,7 @@
       <script src="./js/drag_free_pc.js"></script>
       <script src="./js/custom_image.js"></script>
       <script src="./js/save_load.js"></script>
+      <script src="./js/tier_share.js"></script>
       <!-- <script src="./js/share_url.js"></script>
   <script src="./js/custom_label.js"></script>
   <script src="./js/auto_tierlist.js"></script> -->

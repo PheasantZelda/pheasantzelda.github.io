@@ -67,7 +67,7 @@
       <a class="header-logo" href="./index.html">
         <img src="./img/common/logo.png" alt="SSBU">
       </a>
-      <button class="header__hamburger hamburger" id="js-hamburger">
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -88,10 +88,11 @@
             <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
             <li class="has-child"><a href="#">ツール</a>
               <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-                <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
                   <ul>
                     <li><a href="./parameter/parameter1.html">パラメータ</a></li>
                     <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
@@ -103,6 +104,8 @@
             <li class="has-child"><a href="#">統計・過去データ</a>
               <ul>
                 <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
                 <li><a href="./capability.html">簡易不利相性</a></li>
                 <li><a href="./fighter_pick.html">キャラ使用率</a></li>
                 <li><a href="./record/tournament.html">オンライン大会</a></li>
@@ -139,9 +142,9 @@
     <div class="section">使い方</div>
     <div class="explain">
       <p>
-        メインで使用しているファイターを選択してください。<br />
-        そのファイターの勝率が低い（45%未満）「苦手な相手」をリストアップし、<br />
-        それらの相手に対して有利（勝率55%以上）に戦える「おすすめのサブファイター」を提案します。
+        メインで使用しているファイタを選択してください。<br />
+        そのファイタの勝率が低い（45%未満）「苦手な相手」をリストアップし、<br />
+        それらの相手に対して有利（勝率55%以上）に戦える「おすすめのサブファイタ」を提案します。
         <br />勝率はスマアナの統計データを元にしています。
       </p>
     </div>
@@ -159,7 +162,7 @@
 
     <div class="sub-char-container">
       <div class="control-panel">
-        <label for="main-char-select">メインファイターを選択: </label>
+        <label for="main-char-select">メインファイタを選択: </label>
         <select id="main-char-select">
           <option value="">選択してください</option>
           <!-- Options will be populated by JS -->
@@ -179,21 +182,18 @@
         </div>
 
         <div class="result-section">
-          <h2>おすすめサブファイター</h2>
+          <h2>おすすめサブファイタ</h2>
           <div id="recommended-subs-list" class="card-list">
             <!-- Cards will be populated by JS -->
           </div>
           <p id="no-recommendation-msg" class="empty-state" style="display: none;">
-            条件に合うサブファイターが見つかりませんでした。
+            条件に合うサブファイタが見つかりませんでした。
           </p>
         </div>
       </div>
 
       <div id="share-container" class="result-section" style="text-align: center; margin-top: 20px;">
-        <a id="share-btn" href="#" target="_blank" class="share-btn"
-          style="display: inline-block; padding: 10px 20px; background-color: #000; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold;">
-          <span style="font-size: 1.2em;">𝕏</span> で結果をポスト
-        </a>
+        <a id="share-btn" href="#" target="_blank" rel="noopener noreferrer" class="x-share-btn share-btn"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</a>
       </div>
     </div>
 
@@ -229,7 +229,7 @@
     <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
         当サイトは個人が運営する非公式のWebサービスです。<br>
         任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-    <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
   </footer>
   <!--footerはここまで-->
 </body>

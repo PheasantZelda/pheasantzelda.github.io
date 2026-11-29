@@ -13,8 +13,12 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769" crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <title>最強技表メーカー | スマブラ統計サイト</title>
-  <meta name="description" content="スマブラSPの各技ごとに最強ファイターを選んでグリッドを作成し、画像として保存できる最強技表メーカー。" />
-  <meta property="og:title" content="スマブラSP 最強技表メーカー | スマブラ統計サイト" />
+  <meta name="description" content="スマブラSPの各技ごとに最強ファイタを選んでグリッドを作成し、画像として保存できる最強技表メーカー。" />
+  <meta property="og:title" content="スマブラSP 最強技表メーカー | スマアナ" />
+  <meta property="og:description" content="スマブラSPの各技ごとに最強ファイタを選んでグリッドを作成し、画像保存・URL共有・Xポストができる最強技表メーカー。" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link href="./css/common.css" rel="stylesheet" />
@@ -37,67 +41,70 @@
 
   <!--headerはここから-->
   <header class="header">
-  <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
-  <div class="header-inner">
-    <!--./index.htmlでトップページを指す-->
-    <a class="header-logo" href="./index.html">
-      <img src="./img/common/logo.png" alt="SSBU">
-    </a>
-    <button class="header__hamburger hamburger" id="js-hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="header-site-menu">
-      <nav class="site-menu">
-        <ul>
-          <li><a href="./fighter.html">ファイタ一覧</a></li>
-          <li><a href="./ranking/ranking.html">キャラランク</a></li>
-          <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
-            <ul>
-              <li><a href="./rank_creater.html">Tier表メーカー</a></li>
-              <li><a href="./move_tier.html">最強技表メーカー</a></li>
-              <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
-            </ul>
-          </li>
-          <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
-          <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
-          <li class="has-child"><a href="#">ツール</a>
-            <ul>
-              <li><a href="./quiz.html">スマアナ検定</a></li>
-              <li><a href="./puzzle.html">スマブラパズル</a></li>
-              <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-              <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
-                <ul>
-                  <li><a href="./parameter/parameter1.html">パラメータ</a></li>
-                  <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
-                  <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li class="has-child"><a href="#">統計・過去データ</a>
-            <ul>
-              <li><a href="./statstics.html">統計データ</a></li>
-              <li><a href="./capability.html">簡易不利相性</a></li>
-              <li><a href="./fighter_pick.html">キャラ使用率</a></li>
-              <li><a href="./record/tournament.html">オンライン大会</a></li>
-              <li><a href="./match_up.html">キャラ相性優劣</a></li>
-              <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
-            </ul>
-          </li>
-          <li><a href="./userpolicy.html">利用規約</a></li>
-        </ul>
-      </nav>
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="./index.html">
+        <img src="./img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="./fighter.html">ファイタ一覧</a></li>
+            <li><a href="./ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="./rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="./move_tier.html">最強技表メーカー</a></li>
+                <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="./quiz.html">スマアナ検定</a></li>
+                <li><a href="./puzzle.html">スマブラパズル</a></li>
+                <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="./parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
+                <li><a href="./capability.html">簡易不利相性</a></li>
+                <li><a href="./fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="./record/tournament.html">オンライン大会</a></li>
+                <li><a href="./match_up.html">キャラ相性優劣</a></li>
+                <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="./userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
   <!--headerはここまで-->
 
   <main class="main">
     <div class="title">
       <img src="./img/common/Main.jpg" alt="SSBU" />
-      <h1>最強技メーカー</h1>
+      <h1>最強技表メーカー</h1>
       <p>BEST MOVE MAKER</p>
     </div>
     <div class="bread">
@@ -109,12 +116,12 @@
       </nav>
     </div>
 
-    <div class="section">最強技メーカー</div>
+    <div class="section">最強技表メーカー</div>
 
     <!-- ページ切り替えタブ -->
     <div class="mode-tabs">
       <a href="./rank_creater.html" class="mode-tab-btn">キャラランク</a>
-      <a href="./color_tier.html" class="mode-tab-btn">カラーバリエーション</a>
+      <a href="./color_tier.html" class="mode-tab-btn">カラバリ</a>
       <a href="./move_tier.html" class="mode-tab-btn active">最強技</a>
     </div>
 
@@ -124,10 +131,9 @@
         <button class="lang-btn active" id="lang-ja" onclick="setLang('ja')">日本語</button>
         <button class="lang-btn" id="lang-en" onclick="setLang('en')">English</button>
       </div>
-      <button class="tierlist-action-btn" type="button" onclick="saveMoveList()">一時保存</button>
-      <button class="tierlist-action-btn" type="button" onclick="loadMoveList()">リロード</button>
-      <button class="tierlist-action-btn" type="button" onclick="downloadImage('canvas-box')">ダウンロード</button>
-      <button class="tierlist-action-btn" type="button" onclick="resetAll()">リセット</button>
+      <button class="tierlist-action-btn" type="button" onclick="downloadImage('canvas-box')">画像保存</button>
+      <button class="tierlist-action-btn url-copy-btn" type="button" id="move-copy-url" onclick="copyMoveShareUrl()"><svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー</button>
+      <button class="tierlist-action-btn x-share-btn" type="button" id="move-post-x" onclick="postMoveToX()"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</button>
     </div>
 
     <div class="move-tier-table google-anno-skip" id="canvas-box">
@@ -147,6 +153,7 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
   <script src="./js/toggle-menu_rev.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="./js/tier_share.js"></script>
   <script src="./js/move_tier.js" defer></script>
   </main>
 
@@ -167,7 +174,7 @@
   <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
       当サイトは個人が運営する非公式のWebサービスです。<br>
       任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-  <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
 </footer>
   <!--footerはここまで-->
 </body>

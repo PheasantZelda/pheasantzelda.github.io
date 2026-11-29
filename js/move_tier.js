@@ -370,29 +370,159 @@ function resetAll() {
   document.querySelectorAll('.cell-img-area').forEach(area => { area.innerHTML = ''; });
 }
 
+// ===== 透かし付きCanvas生成 =====
+function captureMoveCanvas(targetId) {
+  return new Promise((resolve, reject) => {
+    const box = document.getElementById(targetId || 'canvas-box');
+    if (!box || typeof html2canvas === 'undefined') {
+      return reject(new Error('html2canvas が読み込まれていません。'));
+    }
+    const ow = box.style.width, om = box.style.maxWidth;
+    box.style.width = '1050px';
+    box.style.maxWidth = '1050px';
+    setTimeout(() => {
+      html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#1b1a1a' })
+        .then(rawCanvas => {
+          box.style.width = ow; box.style.maxWidth = om;
+          const out = typeof window.addSmashAnaWatermark === 'function'
+            ? window.addSmashAnaWatermark(rawCanvas, 'Created with スマアナ  |  https://pheasantzelda.github.io/move_tier.html')
+            : rawCanvas;
+          resolve(out);
+        })
+        .catch(err => {
+          box.style.width = ow; box.style.maxWidth = om;
+          reject(err);
+        });
+    }, 100);
+  });
+}
+
 // ===== 画像ダウンロード =====
 function downloadImage(targetId) {
-  const box = document.getElementById(targetId || 'canvas-box');
-  if (!box || typeof html2canvas === 'undefined') {
-    alert('html2canvas が読み込まれていません。');
-    return;
+  captureMoveCanvas(targetId).then(canvas => {
+    const a = document.createElement('a');
+    a.download = 'smash_move_tier_' + Date.now() + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  }).catch(err => {
+    console.error(err);
+    alert('画像の生成に失敗しました。');
+  });
+}
+
+// ===== URL共有（超短縮エンコード＆復元）＆ 画像付きXポスト =====
+function encodeMoveState(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach(b => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeMoveState(str) {
+  const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+  const bin = atob(base64 + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function showMoveToast(msg) {
+  const old = document.querySelector('.share-toast');
+  if (old) old.remove();
+  const d = document.createElement('div');
+  d.className = 'share-toast';
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
+
+function buildMoveShareUrl() {
+  const cells = [];
+  MOVES.forEach((_, i) => {
+    const imgArea = document.getElementById('cell-' + i);
+    const img = imgArea ? imgArea.querySelector('.cell-fighter-img') : null;
+    if (img) {
+      const fIdx = FIGHTERS.findIndex(f => f.file === img.dataset.file);
+      if (fIdx !== -1) cells.push([i, fIdx]);
+    }
+  });
+  const titleInput = document.getElementById('grid-title-input');
+  const state = {
+    t: titleInput ? titleInput.value.trim() : 'Best Move Picks',
+    l: currentLang,
+    c: cells
+  };
+  const encoded = encodeMoveState(state);
+  return `${window.location.origin}${window.location.pathname}#move=${encoded}`;
+}
+
+function restoreMoveFromHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#move=')) return;
+  try {
+    const state = decodeMoveState(hash.slice(6));
+    if (!state) return;
+    if (state.t) {
+      const ti = document.getElementById('grid-title-input');
+      const td = document.getElementById('grid-title-display');
+      if (ti) ti.value = state.t;
+      if (td) td.textContent = state.t;
+    }
+    if (state.l) setLang(state.l);
+    if (Array.isArray(state.c)) {
+      state.c.forEach(([cellIdx, fIdx]) => {
+        const area = document.getElementById('cell-' + cellIdx);
+        if (area && FIGHTERS[fIdx]) setCellImage(area, FIGHTERS[fIdx]);
+      });
+    }
+    showMoveToast('共有された最強技表を復元しました');
+  } catch (e) {
+    console.error('最強技表のURL復元に失敗しました:', e);
   }
-  const ow = box.style.width, om = box.style.maxWidth;
-  box.style.width = '1050px';
-  box.style.maxWidth = '1050px';
-  setTimeout(() => {
-    html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#1b1a1a' }).then(canvas => {
-      box.style.width = ow; box.style.maxWidth = om;
-      const a = document.createElement('a');
-      a.download = 'smash_move_tier_' + Date.now() + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    }).catch(err => {
-      box.style.width = ow; box.style.maxWidth = om;
-      console.error(err);
-      alert('画像の生成に失敗しました。');
-    });
-  }, 100);
+}
+
+function copyMoveShareUrl() {
+  const url = buildMoveShareUrl();
+  try {
+    window.history.replaceState(null, '', '#' + url.split('#')[1]);
+  } catch (_) {}
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url)
+      .then(() => showMoveToast('共有URLをコピーしました！'))
+      .catch(() => window.prompt('以下のURLをコピーして共有してください:', url));
+  } else {
+    window.prompt('以下のURLをコピーして共有してください:', url);
+  }
+}
+
+async function postMoveToX() {
+  const btn = document.getElementById('move-post-x');
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = '画像生成中...'; }
+  try {
+    const titleInput = document.getElementById('grid-title-input');
+    const rawTitle = (titleInput && titleInput.value.trim()) || '最強技表';
+    const title = rawTitle.length > 30 ? rawTitle.slice(0, 30) + '…' : rawTitle;
+    const publicUrl = 'https://pheasantzelda.github.io/move_tier.html';
+    const shareText = `スマアナで「${title}」を作成しました！\n\n#スマアナ #スマブラSP #最強技表\n${publicUrl}`;
+    const canvas = await captureMoveCanvas('canvas-box');
+    if (typeof window.openImageShareModal === 'function') {
+      await window.openImageShareModal({
+        title: '最強技表を画像付きでXにシェア',
+        canvas,
+        filename: 'BEST-MOVES.png',
+        shareText,
+        shareUrl: publicUrl,
+        onCopyUrl: copyMoveShareUrl
+      });
+    }
+  } catch (err) {
+    console.error('最強技表シェア画像の生成に失敗しました:', err);
+    alert('画像の生成に失敗しました。');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -405,6 +535,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (d) d.textContent = titleInput.value;
     });
   }
+  setTimeout(restoreMoveFromHash, 100);
 });
 
 // ===== 一時保存・読込 =====

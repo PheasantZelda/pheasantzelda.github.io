@@ -241,30 +241,167 @@ function resetColorTable() {
   });
 }
 
+// ===== 透かし付きCanvas生成 =====
+function captureColorCanvas(targetId) {
+  return new Promise((resolve, reject) => {
+    const box = document.getElementById(targetId || 'color-canvas-box');
+    if (!box || typeof html2canvas === 'undefined') {
+      return reject(new Error('html2canvas が読み込まれていません。'));
+    }
+    const ow = box.style.width, om = box.style.maxWidth;
+    box.style.width = '1050px';
+    box.style.maxWidth = '1050px';
+
+    setTimeout(() => {
+      html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#2c2a2a' })
+        .then(rawCanvas => {
+          box.style.width = ow; box.style.maxWidth = om;
+          const out = typeof window.addSmashAnaWatermark === 'function'
+            ? window.addSmashAnaWatermark(rawCanvas, 'Created with スマアナ  |  https://pheasantzelda.github.io/color_tier.html')
+            : rawCanvas;
+          resolve(out);
+        })
+        .catch(err => {
+          box.style.width = ow; box.style.maxWidth = om;
+          reject(err);
+        });
+    }, 100);
+  });
+}
+
 // ===== 画像ダウンロード =====
 function downloadImage(targetId) {
-  const box = document.getElementById(targetId || 'color-canvas-box');
-  if (!box || typeof html2canvas === 'undefined') {
-    alert('html2canvas が読み込まれていません。');
-    return;
-  }
-  const ow = box.style.width, om = box.style.maxWidth;
-  box.style.width = '1050px';
-  box.style.maxWidth = '1050px';
+  captureColorCanvas(targetId).then(canvas => {
+    const a = document.createElement('a');
+    a.download = 'smash_color_tier_' + Date.now() + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  }).catch(err => {
+    console.error(err);
+    alert('画像の生成に失敗しました。');
+  });
+}
 
-  setTimeout(() => {
-    html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#2c2a2a' }).then(canvas => {
-      box.style.width = ow; box.style.maxWidth = om;
-      const a = document.createElement('a');
-      a.download = 'smash_color_tier_' + Date.now() + '.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-    }).catch(err => {
-      box.style.width = ow; box.style.maxWidth = om;
-      console.error(err);
-      alert('画像の生成に失敗しました。');
-    });
-  }, 100);
+// ===== URL共有（超短縮エンコード＆復元）＆ 画像付きXポスト =====
+function encodeColorState(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  let bin = '';
+  bytes.forEach(b => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeColorState(str) {
+  const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = base64.length % 4 ? '='.repeat(4 - (base64.length % 4)) : '';
+  const bin = atob(base64 + pad);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function showColorToast(msg) {
+  const old = document.querySelector('.share-toast');
+  if (old) old.remove();
+  const d = document.createElement('div');
+  d.className = 'share-toast';
+  d.textContent = msg;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 2600);
+}
+
+function buildColorShareUrl() {
+  const picks = [];
+  const total = Math.min(FIGHTERS.length, TOTAL_CELLS);
+  for (let i = 0; i < total; i++) {
+    const badge = document.getElementById('badge-' + i);
+    const txt = badge ? badge.textContent.trim() : '';
+    const m = txt.match(/^([1-8])P$/);
+    if (m) picks.push([i, Number(m[1])]);
+  }
+  const titleInput = document.getElementById('color-title-input');
+  const state = {
+    t: titleInput ? titleInput.value.trim() : 'Favorite Color Variations',
+    c: picks
+  };
+  const encoded = encodeColorState(state);
+  return `${window.location.origin}${window.location.pathname}#color=${encoded}`;
+}
+
+function restoreColorFromHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#color=')) return;
+  try {
+    const state = decodeColorState(hash.slice(7));
+    if (!state) return;
+    if (state.t) {
+      const ti = document.getElementById('color-title-input');
+      const td = document.getElementById('color-title-display');
+      if (ti) ti.value = state.t;
+      if (td) td.textContent = state.t;
+    }
+    if (Array.isArray(state.c)) {
+      state.c.forEach(([cellIdx, p]) => {
+        const fighter = FIGHTERS[cellIdx];
+        if (!fighter) return;
+        const match = fighter.file.match(/^(.*?)_\dp_512x512\.png$/);
+        const baseName = match ? match[1] : fighter.file.replace('.png', '');
+        const colorFile = match ? `${baseName}_${p}p_512x512.png` : fighter.file;
+        const badge = document.getElementById('badge-' + cellIdx);
+        const img = document.getElementById('img-' + cellIdx);
+        if (badge) badge.textContent = p + 'P';
+        if (img) {
+          img.src = IMG_BASE + colorFile;
+          img.style.opacity = '1';
+        }
+      });
+    }
+    showColorToast('共有されたカラバリ表を復元しました');
+  } catch (e) {
+    console.error('カラバリ表のURL復元に失敗しました:', e);
+  }
+}
+
+function copyColorShareUrl() {
+  const url = buildColorShareUrl();
+  try {
+    window.history.replaceState(null, '', '#' + url.split('#')[1]);
+  } catch (_) {}
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url)
+      .then(() => showColorToast('共有URLをコピーしました！'))
+      .catch(() => window.prompt('以下のURLをコピーして共有してください:', url));
+  } else {
+    window.prompt('以下のURLをコピーして共有してください:', url);
+  }
+}
+
+async function postColorToX() {
+  const btn = document.getElementById('color-post-x');
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) { btn.disabled = true; btn.textContent = '画像生成中...'; }
+  try {
+    const titleInput = document.getElementById('color-title-input');
+    const rawTitle = (titleInput && titleInput.value.trim()) || 'カラバリ表';
+    const title = rawTitle.length > 30 ? rawTitle.slice(0, 30) + '…' : rawTitle;
+    const publicUrl = 'https://pheasantzelda.github.io/color_tier.html';
+    const shareText = `スマアナで「${title}」を作成しました！\n\n#スマアナ #スマブラSP #カラバリ表\n${publicUrl}`;
+    const canvas = await captureColorCanvas('color-canvas-box');
+    if (typeof window.openImageShareModal === 'function') {
+      await window.openImageShareModal({
+        title: 'カラバリ表を画像付きでXにシェア',
+        canvas,
+        filename: 'COLOR-TIER.png',
+        shareText,
+        shareUrl: publicUrl,
+        onCopyUrl: copyColorShareUrl
+      });
+    }
+  } catch (err) {
+    console.error('カラバリ表シェア画像の生成に失敗しました:', err);
+    alert('画像の生成に失敗しました。');
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+  }
 }
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -277,6 +414,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (d) d.textContent = titleInput.value;
     });
   }
+  setTimeout(restoreColorFromHash, 100);
 });
 
 // ===== 一時保存・読込 =====

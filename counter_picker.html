@@ -18,19 +18,19 @@
     crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <title>おすすめキャラ診断 | スマアナ</title>
-  <meta name="description" content="苦手なファイターを登録して、それらに有利なおすすめファイターを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。">
+  <meta name="description" content="苦手なファイタを登録して、それらに有利なおすすめファイタを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。">
   <meta property="og:site_name" content="スマブラ統計サイト「スマアナ」" />
   <meta property="og:title" content="おすすめキャラ診断 | スマアナ" />
   <meta property="og:description"
-    content="苦手なファイターを登録して、それらに有利なおすすめファイターを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。" />
+    content="苦手なファイタを登録して、それらに有利なおすすめファイタを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pheasantzelda.github.io/counter_picker.html" />
-  <meta name="og:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="おすすめキャラ診断 | スマアナ" />
   <meta name="twitter:description"
-    content="苦手なファイターを登録して、それらに有利なおすすめファイターを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。" />
-  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
+    content="苦手なファイタを登録して、それらに有利なおすすめファイタを自動サジェスト。スマブラSPの相性データに基づいた最適なカウンターピックを提案します。" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
   <meta name="twitter:url" content="https://pheasantzelda.github.io/counter_picker.html" />
   <!--スマホ用の画面設定-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,7 +68,7 @@
       <a class="header-logo" href="./index.html">
         <img src="./img/common/logo.png" alt="SSBU">
       </a>
-      <button class="header__hamburger hamburger" id="js-hamburger">
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -89,10 +89,11 @@
             <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
             <li class="has-child"><a href="#">ツール</a>
               <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-                <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
                   <ul>
                     <li><a href="./parameter/parameter1.html">パラメータ</a></li>
                     <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
@@ -104,6 +105,8 @@
             <li class="has-child"><a href="#">統計・過去データ</a>
               <ul>
                 <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
                 <li><a href="./capability.html">簡易不利相性</a></li>
                 <li><a href="./fighter_pick.html">キャラ使用率</a></li>
                 <li><a href="./record/tournament.html">オンライン大会</a></li>
@@ -140,8 +143,8 @@
     <div class="section">使い方</div>
     <div class="explain">
       <p>
-        対戦で苦手だと感じるファイターを好きな数だけ登録してください。
-        登録した苦手ファイターに対して<span>勝率55%以上</span>で有利に戦えるファイターを、
+        対戦で苦手だと感じるファイタを好きな数だけ登録してください。
+        登録した苦手ファイタに対して<span>勝率55%以上</span>で有利に戦えるファイタを、
         カバー数と勝率からスコアリングし、おすすめのカウンターピックとして提案します。
         勝率はスマアナの統計データ（スマメイトの対戦結果）を元にしています。
       </p>
@@ -178,11 +181,11 @@
       <div class="cp-card">
         <div class="cp-card-title">
           <span class="icon">⚔️</span>
-          苦手なファイターを選択
+          苦手なファイタを選択
           <span class="cp-count-badge" id="cp-count-badge" style="display:none">0</span>
         </div>
         <div class="cp-card-subtitle">
-          対戦で苦労するファイターをクリックして登録してください。複数選択可能です。
+          対戦で苦労するファイタをクリックして登録してください。複数選択可能です。
         </div>
 
         <!-- オプション設定 -->
@@ -193,10 +196,10 @@
             </div>
             <div class="cp-option-item">
               <label class="cp-checkbox-label">
-                <input type="checkbox" id="cp-use-main"> メインファイターと組み合わせた「全キャラカバー率」を計算する
+                <input type="checkbox" id="cp-use-main"> メインファイタと組み合わせた「全キャラカバー率」を計算する
               </label>
               <select id="cp-main-fighter" disabled>
-                <option value="">-- メインファイターを選択 --</option>
+                <option value="">-- メインファイタを選択 --</option>
               </select>
             </div>
           </div> -->
@@ -208,7 +211,7 @@
 
         <!-- 選択済みエリア -->
         <div class="cp-selected-area" id="cp-selected-area">
-          <span class="cp-selected-placeholder">上のグリッドからファイターをクリックして登録</span>
+          <span class="cp-selected-placeholder">上のグリッドからファイタをクリックして登録</span>
         </div>
       </div>
 
@@ -235,9 +238,21 @@
 
         <!-- シェア -->
         <div class="cp-share-area">
-          <a id="cp-share-btn" href="#" target="_blank" class="cp-share-btn">
-            <span class="cp-share-x">𝕏</span> で結果をポスト
+          <a id="cp-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="x-share-btn cp-share-btn">
+            <span class="x-glyph cp-share-x" aria-hidden="true">𝕏</span>でシェア
           </a>
+          <button id="cp-copy-url-btn" type="button" class="url-copy-btn">
+            <svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー
+          </button>
+        </div>
+
+        <!-- 診断結果直下の視認率最適化広告枠 -->
+        <div class="ad-slot-wrap">
+          <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
+            data-ad-format="fluid" data-ad-client="ca-pub-2745183580586769" data-ad-slot="8445252297"></ins>
+          <script>
+            (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
         </div>
       </div>
 
@@ -247,6 +262,7 @@
     <script src="./js/toggle-menu_rev.js"></script>
     <script src="./js/matchup_data.js"></script>
     <script src="./js/fighter_images.js"></script>
+    <script src="./js/tier_share.js"></script>
     <script src="./js/counter_picker.js"></script>
   </main>
   <!--mainはここまで-->
@@ -260,7 +276,7 @@
     <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
         当サイトは個人が運営する非公式のWebサービスです。<br>
         任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-    <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
   </footer>
   <!--footerはここまで-->
 </body>

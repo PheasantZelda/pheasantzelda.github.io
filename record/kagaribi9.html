@@ -51,61 +51,64 @@
   </script>
   <!--headerはここから-->
   <header class="header">
-  <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
-  <div class="header-inner">
-    <!--./index.htmlでトップページを指す-->
-    <a class="header-logo" href="../index.html">
-      <img src="../img/common/logo.png" alt="SSBU">
-    </a>
-    <button class="header__hamburger hamburger" id="js-hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <div class="header-site-menu">
-      <nav class="site-menu">
-        <ul>
-          <li><a href="../fighter.html">ファイタ一覧</a></li>
-          <li><a href="../ranking/ranking.html">キャラランク</a></li>
-          <li class="has-child"><a href="../rank_creater.html">Tier表メーカー</a>
-            <ul>
-              <li><a href="../rank_creater.html">Tier表メーカー</a></li>
-              <li><a href="../move_tier.html">最強技表メーカー</a></li>
-              <li><a href="../color_tier.html">カラバリ表メーカー</a></li>
-            </ul>
-          </li>
-          <li><a href="../record/ranking_rate.html">歴代最終レート</a></li>
-          <li><a href="../counter_picker.html">おすすめキャラ診断</a></li>
-          <li class="has-child"><a href="#">ツール</a>
-            <ul>
-              <li><a href="../quiz.html">スマアナ検定</a></li>
-              <li><a href="../puzzle.html">スマブラパズル</a></li>
-              <li><a href="../sub_character.html">サブ補完チェッカー</a></li>
-              <li class="has-child"><a href="../parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
-                <ul>
-                  <li><a href="../parameter/parameter1.html">パラメータ</a></li>
-                  <li><a href="../parameter/parameter2.html">地上攻撃</a></li>
-                  <li><a href="../parameter/parameter3.html">空中攻撃</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li>
-          <li class="has-child"><a href="#">統計・過去データ</a>
-            <ul>
-              <li><a href="../statstics.html">統計データ</a></li>
-              <li><a href="../capability.html">簡易不利相性</a></li>
-              <li><a href="../fighter_pick.html">キャラ使用率</a></li>
-              <li><a href="../record/tournament.html">オンライン大会</a></li>
-              <li><a href="../match_up.html">キャラ相性優劣</a></li>
-              <li><a href="../record/kagaribi9.html">篝火#9 新規勢記事</a></li>
-            </ul>
-          </li>
-          <li><a href="../userpolicy.html">利用規約</a></li>
-        </ul>
-      </nav>
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="../index.html">
+        <img src="../img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="../fighter.html">ファイタ一覧</a></li>
+            <li><a href="../ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="../rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="../rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="../move_tier.html">最強技表メーカー</a></li>
+                <li><a href="../color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="../record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="../counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="../mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="../quiz.html">スマアナ検定</a></li>
+                <li><a href="../puzzle.html">スマブラパズル</a></li>
+                <li><a href="../sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="../parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="../parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="../parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="../parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="../statstics.html">統計データ</a></li>
+                <li><a href="../matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="../players.html">トッププレイヤー統計</a></li>
+                <li><a href="../capability.html">簡易不利相性</a></li>
+                <li><a href="../fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="../record/tournament.html">オンライン大会</a></li>
+                <li><a href="../match_up.html">キャラ相性優劣</a></li>
+                <li><a href="../record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="../userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
   <!--headerはここまで-->
 
   <!--mainはここから-->
@@ -139,7 +142,7 @@
     <!--
   <table class="sorttbl" id="myTable">
       <tr>
-          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイター<i class="fa fa-sort"></i></th>
+          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイタ<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(2)')">対戦数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(3)')">勝利数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(4)')">勝率<i class="fa fa-sort"></i></th>
@@ -163,8 +166,8 @@
           <th>①</th>
           <td>FTG | ミーヤー</td>
           <td><a href="../chara/30.mr_game_and_watch.html"><img src="../img/fighter/30.Mr.ゲーム&ウォッチ.png"
-                alt="ファイター画像"></a></td>
-          <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a></td>
+                alt="ファイタ画像"></a></td>
+          <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a></td>
           <td>2546</td>
           <td>1878</td>
           <td>1340</td>
@@ -174,8 +177,8 @@
         <tr>
           <th>②</th>
           <td>ZETA | あcola</td>
-          <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイター画像"></a></td>
-          <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/82.steve.html"><img src="../img/fighter/82.スティーブ.png" alt="ファイタ画像"></a></td>
+          <td><a href="../chara/85.kazuya.html"><img src="../img/fighter/85.カズヤ.png" alt="ファイタ画像"></a></td>
           <td>2528</td>
           <td>2115</td>
           <td>1501</td>
@@ -185,7 +188,7 @@
         <tr>
           <th>③</th>
           <td>Revo | ヨシドラ</td>
-          <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/06.yoshi.html"><img src="../img/fighter/06.ヨッシー.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2502</td>
           <td>1226</td>
@@ -197,8 +200,8 @@
           <th>④</th>
           <td>TG(トリグリ)</td>
           <td><a href="../chara/78.banjo_and_kazooie.html"><img src="../img/fighter/78.バンジョー＆カズーイ.png"
-                alt="ファイター画像"></a></td>
-          <td><a href="../chara/69.ridley.html"><img src="../img/fighter/69.リドリー.png" alt="ファイター画像"></a></td>
+                alt="ファイタ画像"></a></td>
+          <td><a href="../chara/69.ridley.html"><img src="../img/fighter/69.リドリー.png" alt="ファイタ画像"></a></td>
           <td>2411</td>
           <td>1174</td>
           <td>770</td>
@@ -208,8 +211,8 @@
         <tr>
           <th>⑤</th>
           <td>ひがちゃん。</td>
-          <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドロフ.png" alt="ファイター画像"></a></td>
-          <td><a href="../chara/70.simon_richter.html"><img src="../img/fighter/71.リヒター.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/26.ganondorf.html"><img src="../img/fighter/26.ガノンドロフ.png" alt="ファイタ画像"></a></td>
+          <td><a href="../chara/70.simon_richter.html"><img src="../img/fighter/71.リヒター.png" alt="ファイタ画像"></a></td>
           <td>2307</td>
           <td>1710</td>
           <td>1123</td>
@@ -219,7 +222,7 @@
         <tr>
           <th>⑥</th>
           <td>ニャンちゃん</td>
-          <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/03.link.html"><img src="../img/fighter/03.リンク.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2302</td>
           <td>646</td>
@@ -230,7 +233,7 @@
         <tr>
           <th>⑦</th>
           <td>スノー</td>
-          <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/01.mario.html"><img src="../img/fighter/01.マリオ.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2300</td>
           <td>2080</td>
@@ -241,7 +244,7 @@
         <tr>
           <th>⑧</th>
           <td>Shinnnnnji</td>
-          <td><a href="../chara/43.olimar.html"><img src="../img/fighter/43.ピクミン＆オリマー.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/43.olimar.html"><img src="../img/fighter/43.ピクミン＆オリマー.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2300</td>
           <td>675</td>
@@ -252,8 +255,8 @@
         <tr>
           <th>⑨</th>
           <td>SCG | もつなべ</td>
-          <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイター画像"></a></td>
-          <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/22.falco.html"><img src="../img/fighter/22.ファルコ.png" alt="ファイタ画像"></a></td>
+          <td><a href="../chara/54.mii_brawler.html"><img src="../img/fighter/54.格闘Mii.png" alt="ファイタ画像"></a></td>
           <td>2229</td>
           <td>3412</td>
           <td>2021</td>
@@ -263,7 +266,7 @@
         <tr>
           <th>⑩</th>
           <td>tameigo</td>
-          <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/45.rob.html"><img src="../img/fighter/45.ロボット.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2216</td>
           <td>3390</td>
@@ -274,7 +277,7 @@
         <tr>
           <th>⑪</th>
           <td>Leaf</td>
-          <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイター画像"></a></td>
+          <td><a href="../chara/59.robin.html"><img src="../img/fighter/59.ルフレ.png" alt="ファイタ画像"></a></td>
           <td>-</td>
           <td>2212</td>
           <td>2126</td>
@@ -296,7 +299,7 @@
     <!--
   <table class="sorttbl" id="myTable">
       <tr>
-          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイター<i class="fa fa-sort"></i></th>
+          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイタ<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(2)')">対戦数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(3)')">勝利数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(4)')">勝率<i class="fa fa-sort"></i></th>
@@ -488,7 +491,7 @@
     <!--
   <table class="sorttbl" id="myTable">
       <tr>
-          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイター<i class="fa fa-sort"></i></th>
+          <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(1)')">ファイタ<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(2)')">対戦数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(3)')">勝利数<i class="fa fa-sort"></i></th>
           <th onclick="w3.sortHTML('#myTable','.item', 'td:nth-child(4)')">勝率<i class="fa fa-sort"></i></th>
@@ -682,7 +685,7 @@
   <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
       当サイトは個人が運営する非公式のWebサービスです。<br>
       任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-  <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
 </footer>
   <!--footerはここまで-->
 </body>

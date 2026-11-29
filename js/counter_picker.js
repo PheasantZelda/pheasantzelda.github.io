@@ -572,8 +572,231 @@ document.addEventListener('DOMContentLoaded', function () {
     updateShareBtn(weakNames, candidates);
   }
 
+  function buildCounterShareUrl(weakNames, useCurrentOrigin) {
+    const base = useCurrentOrigin
+      ? window.location.origin + window.location.pathname
+      : 'https://pheasantzelda.github.io/counter_picker.html';
+    const params = new URLSearchParams();
+    if (weakNames && weakNames.length > 0) {
+      params.set('weak', weakNames.join(','));
+    }
+    if (rateSelect && rateSelect.value && rateSelect.value !== '1500-2702') {
+      params.set('rate', rateSelect.value);
+    }
+    const qs = params.toString();
+    return qs ? `${base}?${qs}` : base;
+  }
+
+  function showCopyToast(msg) {
+    const old = document.querySelector('.share-toast');
+    if (old) old.remove();
+    const div = document.createElement('div');
+    div.className = 'share-toast';
+    div.textContent = msg;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 2500);
+  }
+
+  let latestShareUrl = 'https://pheasantzelda.github.io/counter_picker.html';
+  let latestCopyUrl = window.location.origin + window.location.pathname;
+  let latestWeakNames = [];
+  let latestCandidates = [];
+  let latestShareText = '';
+
+  const copyUrlBtn = document.getElementById('cp-copy-url-btn');
+  if (copyUrlBtn) {
+    copyUrlBtn.addEventListener('click', () => {
+      const urlToCopy = buildCounterShareUrl(
+        latestWeakNames.length > 0 ? latestWeakNames : Array.from(selectedFighters),
+        true
+      );
+      try {
+        const u = new URL(urlToCopy);
+        window.history.replaceState(null, '', u.pathname + u.search);
+      } catch (_) {}
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(urlToCopy)
+          .then(() => showCopyToast('診断結果URLをコピーしました！'))
+          .catch(() => window.prompt('以下のURLをコピーしてください:', urlToCopy));
+      } else {
+        window.prompt('以下のURLをコピーしてください:', urlToCopy);
+      }
+    });
+  }
+
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  /**
+   * おすすめキャラ診断の結果カード画像（1200x630）をCanvasで自動生成
+   */
+  async function generateCounterResultCanvas(weakNames, candidates) {
+    const W = 1200;
+    const H = 630;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // 背景グラデーション
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#181a1b');
+    bg.addColorStop(1, '#25292c');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 上部アクセントバー
+    ctx.fillStyle = '#e7412b';
+    ctx.fillRect(0, 0, W, 8);
+
+    // タイトル
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('スマアナ おすすめキャラ診断結果', 48, 66);
+
+    const rateLabel = rateSelect
+      ? rateSelect.options[rateSelect.selectedIndex].text
+      : 'デフォルト (1500-2702)';
+    ctx.fillStyle = '#bbbbbb';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`対象レート帯: ${rateLabel}`, W - 48, 62);
+    ctx.textAlign = 'left';
+
+    // 苦手ファイターエリア
+    ctx.fillStyle = '#2d3135';
+    ctx.fillRect(48, 92, W - 96, 124);
+    ctx.fillStyle = '#ff7675';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.fillText(`苦手ファイター（${weakNames.length}体）`, 68, 126);
+
+    const displayWeaks = weakNames.slice(0, 12);
+    const weakImgs = await Promise.all(
+      displayWeaks.map((n) => loadImageSafe(getImagePath(n)))
+    );
+    weakImgs.forEach((img, idx) => {
+      const x = 68 + idx * 82;
+      const y = 140;
+      if (img) {
+        ctx.drawImage(img, x, y, 64, 64);
+      }
+    });
+    if (weakNames.length > 12) {
+      ctx.fillStyle = '#cccccc';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`+${weakNames.length - 12}`, 68 + 12 * 82, 180);
+    }
+
+    // おすすめカウンター TOP3
+    ctx.fillStyle = '#4cd964';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('おすすめカウンターピック TOP 3', 48, 258);
+
+    const top3 = candidates.slice(0, 3);
+    const topImgs = await Promise.all(
+      top3.map((c) => loadImageSafe(getImagePath(c.name)))
+    );
+    const rankColors = ['#f1c40f', '#bdc3c7', '#e67e22'];
+    const rankLabels = ['1st', '2nd', '3rd'];
+
+    top3.forEach((cand, i) => {
+      const y = 278 + i * 96;
+      ctx.fillStyle = '#292d30';
+      ctx.fillRect(48, y, W - 96, 82);
+      ctx.fillStyle = rankColors[i];
+      ctx.fillRect(48, y, 8, 82);
+
+      ctx.fillStyle = rankColors[i];
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(rankLabels[i], 72, y + 50);
+
+      if (topImgs[i]) {
+        ctx.drawImage(topImgs[i], 140, y + 9, 64, 64);
+      }
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(cand.name, 224, y + 42);
+
+      const pct = Math.round((cand.coveredCount / cand.totalWeaks) * 100);
+      ctx.fillStyle = '#bbbbbb';
+      ctx.font = 'bold 19px sans-serif';
+      ctx.fillText(
+        `カバー数 ${cand.coveredCount}/${cand.totalWeaks}体（${pct}%）  /  平均勝率 ${cand.avgWinRate.toFixed(1)}%`,
+        224,
+        y + 70
+      );
+
+      // カバー率バー
+      const barX = W - 310;
+      const barW = 240;
+      ctx.fillStyle = '#181a1b';
+      ctx.fillRect(barX, y + 32, barW, 18);
+      ctx.fillStyle = '#10ac84';
+      ctx.fillRect(barX, y + 32, Math.round((barW * pct) / 100), 18);
+    });
+
+    // フッター透かし
+    ctx.fillStyle = '#e7412b';
+    ctx.fillRect(0, H - 46, W, 3);
+    ctx.fillStyle = '#141617';
+    ctx.fillRect(0, H - 43, W, 43);
+    ctx.fillStyle = '#cccccc';
+    ctx.font = 'bold 19px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(
+      'スマアナ おすすめキャラ診断  |  https://pheasantzelda.github.io/counter_picker.html',
+      W - 30,
+      H - 15
+    );
+    ctx.textAlign = 'left';
+
+    return canvas;
+  }
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async (e) => {
+      if (typeof window.openImageShareModal !== 'function' || latestCandidates.length === 0) {
+        return; // フォールバックでそのままXリンクを開く
+      }
+      e.preventDefault();
+      try {
+        const canvas = await generateCounterResultCanvas(latestWeakNames, latestCandidates);
+        await window.openImageShareModal({
+          title: '診断結果を画像付きでXにシェア',
+          canvas,
+          filename: 'COUNTER-PICKER.png',
+          shareText: latestShareText,
+          shareUrl: latestShareUrl,
+          onCopyUrl: () => {
+            if (copyUrlBtn) copyUrlBtn.click();
+          }
+        });
+      } catch (err) {
+        console.error('診断結果画像の生成に失敗しました:', err);
+        window.open(shareBtn.href, '_blank', 'noopener,noreferrer');
+      }
+    });
+  }
+
   function updateShareBtn(weakNames, candidates) {
     if (!shareBtn) return;
+    latestWeakNames = weakNames.slice();
+    latestCandidates = candidates.slice();
+    latestShareUrl = buildCounterShareUrl(weakNames, false);
+    latestCopyUrl = buildCounterShareUrl(weakNames, true);
+    try {
+      const u = new URL(latestCopyUrl);
+      window.history.replaceState(null, '', u.pathname + u.search);
+    } catch (_) {}
     const medals = ['🥇', '🥈', '🥉'];
     let t = `【スマアナ カウンターピッカー】\n\n`;
     t += `😵 苦手ファイター\n`;
@@ -590,9 +813,35 @@ document.addEventListener('DOMContentLoaded', function () {
         t += `　${medals[i]} ${c.name}（カバー${pct}%）\n`;
       });
     }
-    t += `\n#スマアナ #スマブラSP\nhttps://pheasantzelda.github.io/counter_picker.html`;
+    t += `\n#スマアナ #スマブラSP\n${latestShareUrl}`;
+    latestShareText = t;
     shareBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(t)}`;
   }
 
+  // URLパラメータ (?weak=...&rate=...) からの診断結果自動復元
+  async function restoreFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const rateParam = params.get('rate');
+    const weakParam = params.get('weak');
+    if (rateParam && rateSelect) {
+      const validOpt = Array.from(rateSelect.options).some((o) => o.value === rateParam);
+      if (validOpt) {
+        rateSelect.value = rateParam;
+        await loadTierData(rateParam);
+      }
+    }
+    if (weakParam) {
+      const names = weakParam.split(',').map((s) => s.trim()).filter(Boolean);
+      names.forEach((n) => {
+        if (matchupData && matchupData[n]) selectedFighters.add(n);
+      });
+      updateUI();
+      if (selectedFighters.size > 0) {
+        runAnalysis();
+      }
+    }
+  }
+
   updateUI();
+  restoreFromQuery();
 });

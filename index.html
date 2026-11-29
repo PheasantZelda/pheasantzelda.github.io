@@ -29,12 +29,12 @@
     content="スマブラSPのオンライン対戦サイト「スマメイト」の対戦結果の統計をまとめた攻略サイトです。ファイタのキャラランク、有利不利を示す相性表（MU表）、サブ補完適性、対戦戦績分析、Tier表作成など多数の機能を実装しています。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pheasantzelda.github.io/index.html" />
-  <meta name="og:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="スマアナ | スマブラSP統計サイト | キャラランク 相性表掲載" />
   <meta name="twitter:description"
     content="スマブラSPのオンライン対戦サイト「スマメイト」の対戦結果の統計をまとめた攻略サイトです。ファイタのキャラランク、有利不利を示す相性表（MU表）、サブ補完適性、対戦戦績分析、Tier表作成など多数の機能を実装しています。" />
-  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
   <meta name="twitter:url" content="https://pheasantzelda.github.io/index.html" />
   <!--スマホ用の画面設定-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -72,7 +72,7 @@
       <a class="header-logo" href="./index.html">
         <img src="./img/common/logo.png" alt="SSBU">
       </a>
-      <button class="header__hamburger hamburger" id="js-hamburger">
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -93,10 +93,11 @@
             <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
             <li class="has-child"><a href="#">ツール</a>
               <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-                <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
                   <ul>
                     <li><a href="./parameter/parameter1.html">パラメータ</a></li>
                     <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
@@ -108,6 +109,8 @@
             <li class="has-child"><a href="#">統計・過去データ</a>
               <ul>
                 <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
                 <li><a href="./capability.html">簡易不利相性</a></li>
                 <li><a href="./fighter_pick.html">キャラ使用率</a></li>
                 <li><a href="./record/tournament.html">オンライン大会</a></li>
@@ -131,9 +134,7 @@
         <div class="news">
           <p>2026/11/02 に <span>データ更新</span>しました！
             第36期のデータを反映しました。キャラランク・プレイヤー統計・上位勝率ランキング等を最新データに更新しています。</p>
-          <p>2026/05/30 に <span>ver17.0.0にアップテート</span>しました！
-            新しく各ページに各プレイヤーの拒否ステージ情報を追加しました。また新規ツールとしておすすめキャラ診断を追加しました。</p>
-          <p>2026/05/30 に <span>ver17.0.0にアップテート</span>しました！
+          <p>2026/05/30 に <span>ver17.0.0にアップデート</span>しました！
             新しく各ページに各プレイヤーの拒否ステージ情報を追加しました。また新規ツールとしておすすめキャラ診断を追加しました。</p>
         </div>
       </div>
@@ -143,6 +144,29 @@
       <h1>スマアナ | スマブラSP統計サイト</h1>
       <p>TOP-PAGE</p>
     </div>
+    <!-- クイック検索セクション -->
+    <section class="quick-search-section google-anno-skip" aria-label="サイト内クイック検索">
+      <div class="quick-search-wrap">
+        <div class="quick-search-box">
+          <span class="quick-search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="site-quick-search" class="quick-search-input"
+            placeholder="ファイタ名・プレイヤー名・ツールを検索（例：スティーブ / ゲッチ / あcola / Tier表）"
+            autocomplete="off">
+          <button type="button" id="site-search-clear" class="quick-search-clear" aria-label="検索をクリア">×</button>
+        </div>
+        <div id="site-search-results" class="quick-search-results"></div>
+        <div class="quick-search-tags">
+          <span class="quick-tags-label">人気メニュー:</span>
+          <a href="./mu_quiz.html" class="quick-tag">誰の相性表？</a>
+          <a href="./ranking/ranking.html" class="quick-tag">キャラランク</a>
+          <a href="./rank_creater.html" class="quick-tag">Tier表メーカー</a>
+          <a href="./matchup_matrix.html" class="quick-tag">相性ヒートマップ</a>
+          <a href="./players.html" class="quick-tag">TOPプレイヤー統計</a>
+          <a href="./counter_picker.html" class="quick-tag">おすすめキャラ診断</a>
+          <a href="./sub_character.html" class="quick-tag">サブ補完チェッカー</a>
+        </div>
+      </div>
+    </section>
     <!-- Daily Quiz Section -->
     <div id="daily-quiz-container" class="google-anno-skip"></div>
     <!--パンくずリスト-->
@@ -176,33 +200,7 @@
         </a>
       </div>
     </div> -->
-    <div class="section">「スマアナ」とは．．．</div>
-    <div class="explain">
-      <p class="notice-smashmate">
-        <strong>【お知らせ】</strong>スマブラSPオンライン対戦サイト「スマメイト」は、<strong>2026年10月25日をもってサービスを終了</strong>しました。
-        長年にわたるご利用・ご支援、誠にありがとうございました。<br>
-        当サイト「スマアナ」は、スマメイトのすべての対戦記録を後世に残す<strong>レコードホルダー（アーカイブサイト）</strong>として、今後も運営・データ公開を継続してまいります。
-      </p>
-      <p>　スマアナとは、スマブラSPオンライン対戦サイト
-        「スマメイト*」の対戦結果を元にファイター毎の勝率からキャラランクや統計データをまとめて掲載しているサイトになります。
-        スマブラSPでは他にも多くの方がキャラランクや相性表, サブ補完適性を作成されていますが、当サイトはオンライン対戦の結果を勝敗数から定量的にまとめることに主眼を置いています。
-        扱っているデータについては皆様にも数値として見ていただけるように詳細の結果も掲載していますので、ぜひご覧ください。
-        これまで集計したデータは、26 年 10 月 時点で 15-36 期 (サブ期も含む) の結果、およそ 1350 万対戦の結果をまとめています。
-        <br>　*スマメイトとは・・・<a href="https://twitter.com/@smashmate_info">coco様</a>
-        (旧のちょう様)が運営されていたオンライン上で気軽にスマブラ対戦募集やレーティング、大会開催ができるWebサイト（2026年10月25日サービス終了）
-      </p>
-    </div>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769"
-      crossorigin="anonymous"></script>
-    <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
-      data-ad-format="fluid" data-ad-client="ca-pub-2745183580586769" data-ad-slot="8445252297"></ins>
-    <script>
-        (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
     <div class="section">本サイト概要</div>
-    <div class="explain">
-      <p>　本サイトでは下記の項目を掲載しています。</p>
-    </div>
     <div class="service__body">
       <div class="service-list">
         <a class="link" href="./fighter.html">
@@ -277,7 +275,7 @@
               <img src="./img/common/heatmap.png" alt="相性ヒートマップ">
               <div class="service-list__title">Heatmap<br>相性ヒートマップ</div>
               <div class="service-list__text">
-                <p>全ファイターの相性をヒートマップで一覧表示</p>
+                <p>全ファイタの相性をヒートマップで一覧表示</p>
               </div>
             </div>
           </div>
@@ -311,7 +309,7 @@
               <div class="service-list__title"> Puzzle<br>スマブラパズル
               </div>
               <div class="service-list__text">
-                <p>スマブラファイターの画像をパズル化</p>
+                <p>スマブラファイタの画像をパズル化</p>
               </div>
             </div>
           </div>
@@ -335,12 +333,59 @@
               <div class="service-list__title">Counter Picker <p class="new"> upd!</p><br>おすすめキャラ診断
               </div>
               <div class="service-list__text">
-                <p>苦手ファイターからおすすめファイターを診断します</p>
+                <p>苦手ファイタからおすすめファイタを診断します</p>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a class="link" href="./players.html">
+          <div class="service-list__item">
+            <div class="service-list__body">
+              <img src="./img/common/trophy.png" alt="トッププレイヤー統計">
+              <div class="service-list__title">Top Players <p class="new"> new!</p><br>トッププレイヤー統計
+              </div>
+              <div class="service-list__text">
+                <p>らる・ミーヤー・あcola等の個人戦績とMU表を掲載</p>
+              </div>
+            </div>
+          </div>
+        </a>
+        <a class="link" href="./mu_quiz.html">
+          <div class="service-list__item">
+            <div class="service-list__body">
+              <img src="./img/common/match_up.png" alt="MUクイズ">
+              <div class="service-list__title">MU Quiz <p class="new"> new!</p><br>MUクイズ
+              </div>
+              <div class="service-list__text">
+                <p>有利・不利の勝率ヒントからファイタを推理</p>
               </div>
             </div>
           </div>
         </a>
       </div>
+    </div>
+    <div class="ad-slot-wrap">
+      <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
+        data-ad-format="fluid" data-ad-client="ca-pub-2745183580586769" data-ad-slot="8445252297"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+    <div class="section">「スマアナ」とは．．．</div>
+    <div class="explain">
+      <p class="notice-smashmate">
+        <strong>【お知らせ】</strong>スマブラSPオンライン対戦サイト「スマメイト」は、<strong>2026年10月25日をもってサービスを終了</strong>しました。
+        長年にわたるご利用・ご支援、誠にありがとうございました。<br>
+        当サイト「スマアナ」は、スマメイトのすべての対戦記録を後世に残す<strong>レコードホルダー（アーカイブサイト）</strong>として、今後も運営・データ公開を継続してまいります。
+      </p>
+      <p>　スマアナとは、スマブラSPオンライン対戦サイト
+        「スマメイト*」の対戦結果を元にファイタ毎の勝率からキャラランクや統計データをまとめて掲載しているサイトになります。
+        スマブラSPでは他にも多くの方がキャラランクや相性表, サブ補完適性を作成されていますが、当サイトはオンライン対戦の結果を勝敗数から定量的にまとめることに主眼を置いています。
+        扱っているデータについては皆様にも数値として見ていただけるように詳細の結果も掲載していますので、ぜひご覧ください。
+        これまで集計したデータは、26 年 10 月 時点で 15-36 期 (サブ期も含む) の結果、およそ 1350 万対戦の結果をまとめています。
+        <br>　*スマメイトとは・・・<a href="https://twitter.com/@smashmate_info">coco様</a>
+        (旧のちょう様)が運営されていたオンライン上で気軽にスマブラ対戦募集やレーティング、大会開催ができるWebサイト（2026年10月25日サービス終了）
+      </p>
     </div>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769"
       crossorigin="anonymous"></script>
@@ -393,6 +438,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="./js/toggle-menu_rev.js"></script>
     <script src="./js/daily_quiz.js"></script>
+    <script src="./js/site_search.js"></script>
     <!-- 2周年企画 -->
     <!-- <script>$(function () {
         // 「隠す！」ボタンクリック
@@ -417,7 +463,7 @@
     <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
         当サイトは個人が運営する非公式のWebサービスです。<br>
         任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-    <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
   </footer>
   <!--footerはここまで-->
 </body>

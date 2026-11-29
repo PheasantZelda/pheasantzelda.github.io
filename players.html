@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GR32CWGN7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-6GR32CWGN7');
+</script>
+
+<head>
+  <!--google adsense-->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769"
+    crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <title>トッププレイヤー統計一覧 | スマアナ | スマブラSP統計サイト</title>
+  <meta name="description"
+    content="スマブラSPのオンライン対戦サイト「スマメイト」で活躍したトッププレイヤー（らる、ミーヤー、あcola、ヨシドラ、ドラ右、Hurt選手など）の対戦戦績・勝率・MU表・最高レートを一覧でまとめています。">
+  <meta property="og:site_name" content="スマブラ統計サイト「スマアナ」" />
+  <meta property="og:title" content="トッププレイヤー統計一覧 | スマアナ" />
+  <meta property="og:description"
+    content="スマメイトで活躍したトッププレイヤーの対戦戦績・勝率・MU表・最高レートを一覧でまとめています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pheasantzelda.github.io/players.html" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./css/common.css" rel="stylesheet">
+  <link href="./css/players.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./img/common/icon-192x192.png">
+  <link rel="apple-touch-icon" type="image/png" href="./img/common/apple-touch-icon-180x180.png">
+  <link rel="icon" href="./img/common/favicon.ico">
+</head>
+
+<body>
+  <!-- ローディング画面 -->
+  <div id="loading">
+    <div class="spinner">
+      <div class="rect1"></div>
+      <div class="rect2"></div>
+      <div class="rect3"></div>
+      <div class="rect4"></div>
+      <div class="rect5"></div>
+    </div>
+  </div>
+  <script>
+    function removeSpinner() {
+      const spinner = document.getElementById('loading');
+      if (spinner) spinner.classList.add('loaded');
+    }
+    window.onload = removeSpinner;
+    document.addEventListener('DOMContentLoaded', () => setTimeout(removeSpinner, 300));
+    setTimeout(removeSpinner, 1500);
+  </script>
+
+  <!--headerはここから-->
+  <header class="header">
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="./index.html">
+        <img src="./img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="./fighter.html">ファイタ一覧</a></li>
+            <li><a href="./ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="./rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="./move_tier.html">最強技表メーカー</a></li>
+                <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="./quiz.html">スマアナ検定</a></li>
+                <li><a href="./puzzle.html">スマブラパズル</a></li>
+                <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="./parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
+                <li><a href="./capability.html">簡易不利相性</a></li>
+                <li><a href="./fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="./record/tournament.html">オンライン大会</a></li>
+                <li><a href="./match_up.html">キャラ相性優劣</a></li>
+                <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="./userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <!--headerはここまで-->
+
+  <main class="main">
+    <div class="title">
+      <img src="./img/common/Main.jpg" alt="SSBU">
+      <h1>トッププレイヤー統計</h1>
+      <p>TOP PLAYERS</p>
+    </div>
+
+    <div class="bread">
+      <nav>
+        <ol class="breadcrumb">
+          <li><a href="/">ホーム</a></li>
+          <li><a>トッププレイヤー統計</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="section">スマメイト TOPプレイヤー戦績アーカイブ</div>
+    <div class="explain">
+      <p>　スマメイトで圧倒的な実績を残したトッププレイヤー（レート2500到達選手中心）の個人戦績・勝率・ファイタ別MU表をまとめています。カードをクリックすると各プレイヤーの詳細分析ページへ移動します。</p>
+    </div>
+
+    <div class="players-controls">
+      <input type="text" id="player-filter" class="players-search-input" placeholder="プレイヤー名・ファイタ名で絞り込み（例：あcola / スティーブ / ルイージ）">
+      <div class="players-sort-group">
+        <button type="button" class="players-sort-btn active" data-sort="rate">最高レート順</button>
+        <button type="button" class="players-sort-btn" data-sort="win">勝率順</button>
+        <button type="button" class="players-sort-btn" data-sort="matches">対戦数順</button>
+      </div>
+    </div>
+
+    <div id="players-grid" class="players-grid">
+      <!-- JSで描画 -->
+    </div>
+    <p id="players-empty" class="players-empty">該当するプレイヤーが見つかりませんでした。</p>
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769"
+      crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
+      data-ad-format="fluid" data-ad-client="ca-pub-2745183580586769" data-ad-slot="8445252297"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="./index.html">
+      <img src="./img/common/logo.png" alt="SSBU">
+    </a>
+    <p class="footer-tel">「スマブラは人類史上最高のゲームである」</p>
+    <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
+        当サイトは個人が運営する非公式のWebサービスです。<br>
+        任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  </footer>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="./js/toggle-menu_rev.js"></script>
+  <script>
+    // トッププレイヤー統計一覧データ
+    const PLAYERS_DATA = [
+      { name: "らる", fighter: "ルイージ (LUIGI)", url: "./player/raru.html", icon: "./img/fighter/10.ルイージ.png", rate: 2702, win: 67.9, matches: 4221, kw: "raru らる るいーじ ルイージ luigi" },
+      { name: "ミーヤー", fighter: "Mr.ゲーム&ウォッチ", url: "./player/miya.html", icon: "./img/fighter/30.Mr.ゲーム&ウォッチ.png", rate: 2608, win: 75.9, matches: 1561, kw: "miya みーやー ミーヤー げっち ゲッチ ゲーム&ウォッチ g&w" },
+      { name: "ミーヤー", fighter: "スティーブ (STEVE)", url: "./player/miya_steve.html", icon: "./img/fighter/82.スティーブ.png", rate: 2608, win: 75.1, matches: 1129, kw: "miya みーやー ミーヤー すてぃーぶ スティーブ steve" },
+      { name: "はゆ", fighter: "カズヤ (KAZUYA)", url: "./player/hayu.html", icon: "./img/fighter/85.カズヤ.png", rate: 2595, win: 74.7, matches: 2731, kw: "hayu はゆ かずや カズヤ kazuya" },
+      { name: "ヨシドラ", fighter: "ヨッシー (YOSHI)", url: "./player/yoshidora.html", icon: "./img/fighter/06.ヨッシー.png", rate: 2576, win: 88.4, matches: 3373, kw: "yoshidora よしどら ヨシドラ よっしー ヨッシー yoshi" },
+      { name: "フロンティア", fighter: "カズヤ (KAZUYA)", url: "./player/frontier.html", icon: "./img/fighter/85.カズヤ.png", rate: 2539, win: 60.8, matches: 2095, kw: "frontier ふろんてぃあ フロンティア かずや カズヤ kazuya" },
+      { name: "たまPだいふく", fighter: "ベヨネッタ (BAYONETTA)", url: "./player/tama_p_daihuku.html", icon: "./img/fighter/67.ベヨネッタ.png", rate: 2534, win: 81.8, matches: 2200, kw: "tama たまp たまPだいふく べよねった ベヨネッタ bayonetta" },
+      { name: "あcola", fighter: "スティーブ (STEVE)", url: "./player/acola_steve.html", icon: "./img/fighter/82.スティーブ.png", rate: 2528, win: 75.9, matches: 2596, kw: "acola あこら あcola すてぃーぶ スティーブ steve" },
+      { name: "あcola", fighter: "ホムラ / ヒカリ", url: "./player/acola.html", icon: "./img/fighter/84.ホムヒカ.png", rate: 2528, win: 59.5, matches: 1939, kw: "acola あこら あcola ほむひか ホムヒカ ホムラ ヒカリ pyra mythra" },
+      { name: "がちぴ", fighter: "ルカリオ (LUCARIO)", url: "./player/gachipi.html", icon: "./img/fighter/44.ルカリオ.png", rate: 2516, win: 68.8, matches: 2139, kw: "gachipi がちぴ るかりお ルカリオ lucario" },
+      { name: "ヤウラ", fighter: "サムス / ダークサムス", url: "./player/yaura.html", icon: "./img/fighter/04.サムス_05.ダークサムス.png", rate: 2510, win: 78.1, matches: 1565, kw: "yaura やうら ヤウラ さむす サムス ダークサムス samus" },
+      { name: "Hurt", fighter: "スネーク (SNAKE)", url: "./player/hurt.html", icon: "./img/fighter/36.スネーク.png", rate: 2506, win: 80.2, matches: 1743, kw: "hurt はーと ハート すねーく スネーク snake" },
+      { name: "TG (トリグリ)", fighter: "バンジョー＆カズーイ", url: "./player/toriguri.html", icon: "./img/fighter/78.バンジョー＆カズーイ.png", rate: 2506, win: 69.9, matches: 2299, kw: "tg toriguri とりぐり トリグリ ばんじょー バンカズ バンジョー banjo" },
+      { name: "くろぽんず", fighter: "ロボット (R.O.B.)", url: "./player/kuroponzu.html", icon: "./img/fighter/45.ロボット.png", rate: 2505, win: 74.4, matches: 3315, kw: "kuroponzu くろぽんず ろぼっと ロボット rob" },
+      { name: "しん", fighter: "アイスクライマー", url: "./player/shin.html", icon: "./img/fighter/17.アイスクライマー.png", rate: 2504, win: 65.2, matches: 3471, kw: "shin しん あいすくらいまー アイクラ アイスクライマー ice climber" },
+      { name: "カルメロ", fighter: "スティーブ (STEVE)", url: "./player/karumero.html", icon: "./img/fighter/82.スティーブ.png", rate: 2503, win: 68.0, matches: 566, kw: "karumero かるめろ カルメロ すてぃーぶ スティーブ steve" },
+      { name: "ドラ右", fighter: "ミェンミェン (MIN MIN)", url: "./player/doramigi.html", icon: "./img/fighter/81.ミェンミェン.png", rate: 2501, win: 66.6, matches: 3771, kw: "doramigi どらみぎ ドラ右 みぇんみぇん 麺 ミェンミェン minmin" },
+      { name: "KEN", fighter: "ソニック (SONIC)", url: "./player/ken.html", icon: "./img/fighter/41.ソニック.png", rate: 2501, win: 83.5, matches: 1092, kw: "ken けん ケン そにっく ソニック sonic" },
+      { name: "にゃねん", fighter: "ファルコ (FALCO)", url: "./player/nyanen.html", icon: "./img/fighter/22.ファルコ.png", rate: 2463, win: 55.9, matches: 939, kw: "nyanen にゃねん ふぁるこ ファルコ falco" }
+    ];
+
+    let currentSort = "rate";
+    let currentQuery = "";
+
+    function renderPlayers() {
+      const grid = document.getElementById("players-grid");
+      const empty = document.getElementById("players-empty");
+      const q = currentQuery.trim().toLowerCase();
+
+      const filtered = PLAYERS_DATA.filter(p => {
+        if (!q) return true;
+        return p.name.toLowerCase().includes(q) ||
+               p.fighter.toLowerCase().includes(q) ||
+               p.kw.toLowerCase().includes(q);
+      });
+
+      filtered.sort((a, b) => b[currentSort] - a[currentSort]);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = filtered.map(p => `
+        <a class="player-card" href="${p.url}">
+          <div class="player-card__head">
+            <img class="player-card__icon" src="${p.icon}" alt="${p.fighter}" loading="lazy">
+            <div class="player-card__names">
+              <div class="player-card__name">${p.name}</div>
+              <div class="player-card__fighter">${p.fighter}</div>
+            </div>
+          </div>
+          <div class="player-card__stats">
+            <div>
+              <span class="player-stat__label">最高レート</span>
+              <span class="player-stat__val player-stat__val--rate">${p.rate}</span>
+            </div>
+            <div>
+              <span class="player-stat__label">勝率</span>
+              <span class="player-stat__val player-stat__val--win">${p.win.toFixed(1)}%</span>
+            </div>
+            <div>
+              <span class="player-stat__label">総対戦数</span>
+              <span class="player-stat__val">${p.matches.toLocaleString()}戦</span>
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const input = document.getElementById("player-filter");
+      input.addEventListener("input", (e) => {
+        currentQuery = e.target.value;
+        renderPlayers();
+      });
+
+      document.querySelectorAll(".players-sort-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".players-sort-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSort = btn.dataset.sort;
+          renderPlayers();
+        });
+      });
+
+      renderPlayers();
+    });
+  </script>
+</body>
+
+</html>

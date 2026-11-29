@@ -18,16 +18,16 @@
     crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <title>キャラ相性ヒートマップ</title>
-  <meta name="description" content="スマブラSPの全ファイター相性を一目で確認できるヒートマップ形式の相性表。勝率を色分けで視覚化し、インタラクティブに分析できます。">
+  <meta name="description" content="スマブラSPの全ファイタ相性を一目で確認できるヒートマップ形式の相性表。勝率を色分けで視覚化し、インタラクティブに分析できます。">
   <meta property="og:site_name" content="スマブラ統計サイト「スマアナ」" />
   <meta property="og:title" content="キャラ相性ヒートマップ" />
-  <meta property="og:description" content="スマブラSPの全ファイター相性を一目で確認できるヒートマップ形式の相性表。勝率を色分けで視覚化し、インタラクティブに分析できます。" />
+  <meta property="og:description" content="スマブラSPの全ファイタ相性を一目で確認できるヒートマップ形式の相性表。勝率を色分けで視覚化し、インタラクティブに分析できます。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pheasantzelda.github.io/matchup_matrix.html" />
   <meta name="og:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="キャラ相性ヒートマップ" />
-  <meta name="twitter:description" content="スマブラSPの全ファイター相性を一目で確認できるヒートマップ形式の相性表。" />
+  <meta name="twitter:description" content="スマブラSPの全ファイタ相性を一目で確認できるヒートマップ形式の相性表。" />
   <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/icon-144x144.png" />
   <meta name="twitter:url" content="https://pheasantzelda.github.io/matchup_matrix.html" />
   <!--スマホ用の画面設定-->
@@ -66,7 +66,7 @@
       <a class="header-logo" href="./index.html">
         <img src="./img/common/logo.png" alt="SSBU">
       </a>
-      <button class="header__hamburger hamburger" id="js-hamburger">
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -87,10 +87,11 @@
             <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
             <li class="has-child"><a href="#">ツール</a>
               <ul>
+                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
-                <li class="has-child"><a href="./parameter.html">特性早見表</a><!--子要素を持つ li にはhas-childというクラス名をつける-->
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
                   <ul>
                     <li><a href="./parameter/parameter1.html">パラメータ</a></li>
                     <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
@@ -102,6 +103,8 @@
             <li class="has-child"><a href="#">統計・過去データ</a>
               <ul>
                 <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
                 <li><a href="./capability.html">簡易不利相性</a></li>
                 <li><a href="./fighter_pick.html">キャラ使用率</a></li>
                 <li><a href="./record/tournament.html">オンライン大会</a></li>
@@ -138,7 +141,7 @@
     <div class="section">使い方</div>
     <div class="explain">
       <p>
-        全ファイター同士の相性を<strong>ヒートマップ形式</strong>で一目で確認できます。<br />
+        全ファイタ同士の相性を<strong>ヒートマップ形式</strong>で一目で確認できます。<br />
         セルの色は勝率を表しています：
       <p class="legend-text legend-green">● 緑 = 有利（55%以上）</p>
       <p class="legend-text legend-yellow">● 黄 = 五分（45-55%）</p>
@@ -162,7 +165,7 @@
       <!-- コントロールパネル -->
       <div class="control-panel">
         <div class="control-group buttons-group">
-          <button id="filter-btn" class="filter-btn">ファイター選択</button>
+          <button id="filter-btn" class="filter-btn">ファイタ選択</button>
           <button id="reset-btn" class="reset-btn">リセット</button>
         </div>
         <div class="control-group">
@@ -204,7 +207,7 @@
       <div class="modal-overlay"></div>
       <div class="modal-content filter-modal-content">
         <div class="modal-header">
-          <h3 id="filter-modal-title">表示するファイターを選択</h3>
+          <h3 id="filter-modal-title">表示するファイタを選択</h3>
           <button class="modal-close filter-modal-close">&times;</button>
         </div>
         <div class="modal-body filter-modal-body">
@@ -283,7 +286,7 @@
     <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
         当サイトは個人が運営する非公式のWebサービスです。<br>
         任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
-    <p class="copyright">ver19.0.0 2026/11/02<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
   </footer>
   <!--footerはここまで-->
 </body>

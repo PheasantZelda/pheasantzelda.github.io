@@ -157,48 +157,72 @@
   background: #666;
 }
 
-/* ボタンを中央に配置 */
+/* ボタンを右寄せ・等間隔に配置 */
 .tierlist-action {
   display: flex;
   width: 1050px;
-  justify-content: right;
+  max-width: 98%;
+  justify-content: flex-end;
   align-items: center;
-  margin: auto;
-  margin-top: 40px;
-  /* 上右下左 */
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px auto 10px;
 }
 
-/* シンプル＆小さめなボタンデザイン */
+/* シンプル＆高さ統一のボタンデザイン */
 .tierlist-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-sizing: border-box;
   background-color: rgb(73, 73, 73);
   color: rgb(255, 255, 255);
-  border: none;
-  border-radius: 5px;
-  font-size: 14px;
-  padding: 8px 16px;
-  margin: 0 0px 8px 8px;
+  border: 1px solid #5a5a5a;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
 .tierlist-action-btn:hover {
   background-color: rgb(56, 56, 56);
+  border-color: #777;
   color: rgb(255, 255, 255);
 }
 
 .custom-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 16px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-sizing: border-box;
   background-color: rgb(73, 73, 73);
   color: rgb(255, 255, 255);
-  border-radius: 5px;
-  font-size: 14px;
-  padding: 11px 16px;
-  margin: 0 20px 8px 0;
+  border: 1px solid #5a5a5a;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .custom-file-label:hover {
   background-color: rgb(56, 56, 56);
+  border-color: #777;
 }
 
 /* 
@@ -985,27 +1009,13 @@ select::-ms-expand {
     padding: 0;
   }
 
-  /* シンプル＆小さめなボタンデザイン */
-  .tierlist-action-btn {
-    background-color: rgb(73, 73, 73);
-    color: rgb(255, 255, 255);
-    border: none;
-    border-radius: 2px;
-    font-size: 10px;
-    padding: 4px 8px;
-    margin: 0 8px 0px 0;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-  }
-
+  /* スマホ用ボタン高さ統一 */
+  .tierlist-action-btn,
   .custom-file-label {
-    background-color: rgb(73, 73, 73);
-    color: rgb(255, 255, 255);
-    border-radius: 2px;
-    font-size: 10px;
-    padding: 7px 10px;
-    margin: 0 16px 0 0;
-    cursor: pointer;
-    transition: background 0.2s;
+    height: 32px;
+    padding: 0 12px;
+    margin: 0;
+    font-size: 12px;
+    border-radius: 6px;
   }
 }

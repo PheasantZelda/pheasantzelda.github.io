@@ -6050,8 +6050,24 @@ document.addEventListener('DOMContentLoaded', function () {
       resultMsg.innerHTML += `<br><br><a href="${currentQuiz.refLink}" target="_blank" style="font-size: 0.9em; margin-right: 10px; margin-top: 20px; color: #007bff;">詳細はこちら</a>`;
     }
 
-    // Always show review button so user can check question immediately after answering
-    resultMsg.innerHTML += `<button id="review-quiz-btn" style="padding: 10px; cursor:pointer; background-color: #6c757d; color: white; border: none; border-radius: 5px; margin-top: 10px;">問題を確認する</button>`;
+    // Always show review button + X share button
+    const now = new Date();
+    const dateLabel = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()}`;
+    const shareStatus = isCorrect ? '正解しました！🎉' : '不正解でした...😢';
+    const shareText =
+      `【スマアナ 今日のスマブラ1問】\n` +
+      `${dateLabel} の問題に${shareStatus}\n` +
+      `🔥 連続正解: ${streak}問 / 累計: ${totalCorrect}問\n\n` +
+      `あなたも挑戦してみよう👇\n` +
+      `#スマアナ #スマブラSP #スマアナ検定\n` +
+      `https://pheasantzelda.github.io/`;
+    const shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+
+    resultMsg.innerHTML +=
+      `<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:14px;">` +
+      `<button id="review-quiz-btn" style="display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 16px; cursor:pointer; background-color:#6c757d; color:white; border:1px solid #868e96; border-radius:6px; font-family:inherit; font-size:13px; font-weight:bold; line-height:1; box-sizing:border-box;">問題を確認する</button>` +
+      `<a id="daily-quiz-share-btn" href="${shareHref}" target="_blank" rel="noopener noreferrer" class="x-share-btn"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</a>` +
+      `</div>`;
 
     // Use timeout to ensure element exists
     setTimeout(() => {
