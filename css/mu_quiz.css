@@ -3,8 +3,7 @@
 .muq-container {
   width: 980px;
   max-width: 94%;
-  margin: 16px auto 40px;
-  padding-bottom: 88px;
+  margin: 10px auto 40px;
 }
 
 /* モード切替 ＆ 戦績バー */
@@ -13,8 +12,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .muq-mode-tabs {
@@ -71,15 +70,15 @@
 /* ステータスヘッダー（現在のランク・残りライフ・ヒント解放） */
 .muq-status-card {
   background-color: #232628;
-  border: 2px solid #444;
+  border: 1.5px solid #3f4448;
   border-radius: 10px;
-  padding: 14px 18px;
-  margin-bottom: 16px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .muq-status-left {
@@ -93,12 +92,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: bold;
-  background: linear-gradient(90deg, #e7412b, #ff7e21);
-  color: #fff;
+  background: linear-gradient(90deg, #e0a800, #f6c945);
+  color: #181a1b;
 }
 
 .muq-attempts {
@@ -208,10 +207,11 @@
 }
 
 .muq-slot.locked {
-  opacity: 0.55;
+  opacity: 0.78;
   border-style: dashed;
+  border-color: #4f565c;
   justify-content: center;
-  color: #888;
+  color: #aeb6be;
   font-size: 13px;
 }
 
@@ -607,93 +607,172 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
-/* 下部固定の回答バー（PC・スマホ共通） */
-.muq-dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 900;
-  background: rgba(24, 26, 27, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 2px solid #e7412b;
-  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-}
-
-.muq-dock-inner {
-  width: 980px;
-  max-width: 100%;
-  margin: 0 auto;
+/* 主役の回答ボックス（アイコン選択専用・メインヒント直上に配置） */
+.muq-answer-bar {
+  position: relative;
+  background-color: #2a2f35;
+  border: 2px solid #525b66;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.muq-dock-trigger {
+.muq-answer-bar:hover {
+  border-color: #f6c945;
+}
+
+/* 未選択時：枠線とほのかな光がじんわり黄色に色づく呼吸アニメーション */
+.muq-answer-bar.is-waiting {
+  animation: muq-bar-breathe 2.4s ease-in-out infinite;
+}
+
+.muq-answer-bar.is-waiting .muq-answer-slot {
+  animation: muq-slot-glow 2.4s ease-in-out infinite;
+}
+
+/* 選択済み時：枠を黄色で固定し、回答ボタンをふわっと強調 */
+.muq-answer-bar.is-ready {
+  border-color: #f6c945;
+  box-shadow: 0 4px 20px rgba(246, 201, 69, 0.28);
+}
+
+.muq-answer-bar.is-ready .muq-main-submit {
+  animation: muq-btn-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes muq-bar-breathe {
+  0%, 100% {
+    border-color: #525b66;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    background-color: #2a2f35;
+  }
+  50% {
+    border-color: #f6c945;
+    box-shadow: 0 0 0 3px rgba(246, 201, 69, 0.22), 0 6px 22px rgba(246, 201, 69, 0.3);
+    background-color: #333024;
+  }
+}
+
+@keyframes muq-slot-glow {
+  0%, 100% {
+    border-color: #727d8a;
+  }
+  50% {
+    border-color: #f6c945;
+  }
+}
+
+@keyframes muq-btn-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(231, 65, 43, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(231, 65, 43, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muq-answer-bar.is-waiting,
+  .muq-answer-bar.is-waiting .muq-answer-slot,
+  .muq-answer-bar.is-ready .muq-main-submit {
+    animation: none;
+  }
+}
+
+.muq-answer-pick-area {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  background-color: #262a2d;
-  border: 1px solid #555;
-  border-radius: 8px;
-  color: #eee;
-  font-size: 14px;
-  font-weight: bold;
+  gap: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.muq-dock-trigger:hover {
+.muq-answer-slot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3c444d, #2c3138);
+  border: 2px solid #727d8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.muq-answer-pick-area:hover .muq-answer-slot {
+  transform: scale(1.04);
+  border-color: #ff6b4a;
+}
+
+.muq-answer-slot.has-fighter {
   border-color: #e7412b;
-  background-color: #2f3438;
 }
 
-.muq-dock-thumb {
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
+.muq-answer-q {
+  font-size: 24px;
+  font-weight: 900;
+  color: #f6c945;
+  line-height: 1;
+}
+
+.muq-answer-slot-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   display: none;
-  flex-shrink: 0;
 }
 
-.muq-dock-thumb.show {
+.muq-answer-slot.has-fighter .muq-answer-q {
+  display: none;
+}
+
+.muq-answer-slot.has-fighter .muq-answer-slot-img {
   display: block;
 }
 
-.muq-dock-label {
+.muq-answer-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.muq-answer-main-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.muq-dock-action {
-  padding: 11px 22px;
-  background-color: #e7412b;
-  border: none;
-  border-radius: 8px;
-  color: #fff;
+.muq-answer-sub-label {
+  font-size: 12px;
+  color: #aeb6be;
+}
+
+.muq-main-submit {
+  padding: 12px 24px;
   font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 0.2s, transform 0.1s;
-}
-
-.muq-dock-action:hover {
-  background-color: #cf3520;
-}
-
-.muq-dock-action:active {
-  transform: scale(0.98);
 }
 
 /* ファイタ選択ボトムシート（PC・スマホ共通） */
@@ -720,6 +799,7 @@
   width: 100%;
   max-width: 960px;
   max-height: 82vh;
+  box-sizing: border-box;
   background-color: #212426;
   border: 2px solid #444;
   border-bottom: none;
@@ -789,6 +869,15 @@
 .muq-sheet-search .muq-search-input {
   width: 100%;
   box-sizing: border-box;
+  background-color: #f4f6f8;
+  color: #181a1b;
+  border: 2px solid #cfd6de;
+  font-weight: bold;
+}
+
+.muq-sheet-search .muq-search-input::placeholder {
+  color: #6c757d;
+  font-weight: normal;
 }
 
 .muq-sheet-body {
@@ -821,23 +910,27 @@
   font-size: 15px;
 }
 
-/* トーストが下部固定バーと重ならないように上にずらす */
-.share-toast {
-  bottom: 84px !important;
-}
-
-@media (max-width: 600px) {
-  .muq-dock-inner {
-    gap: 8px;
+@media (max-width: 680px) {
+  .muq-answer-bar {
+    padding: 10px 12px;
+    gap: 10px;
   }
 
-  .muq-dock-trigger {
-    padding: 9px 10px;
-    font-size: 13px;
+  .muq-answer-slot {
+    width: 44px;
+    height: 44px;
   }
 
-  .muq-dock-action {
-    padding: 10px 14px;
+  .muq-answer-main-label {
+    font-size: 14px;
+  }
+
+  .muq-answer-sub-label {
+    font-size: 11px;
+  }
+
+  .muq-main-submit {
+    padding: 10px 16px;
     font-size: 13px;
   }
 
@@ -846,7 +939,6 @@
   }
 
   .muq-sheet-header,
-  .muq-sheet-search,
   .muq-sheet-body,
   .muq-sheet-footer {
     padding-left: 12px;
@@ -866,11 +958,10 @@
 
   .muq-fighter-grid {
     grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-    max-height: 270px;
   }
 
-  .muq-submit-btn {
-    width: 100%;
+  .muq-main-submit {
+    width: auto;
   }
 
   .muq-guess-row {

@@ -132,8 +132,7 @@
     <div class="section">相性表からファイタを推理しよう</div>
     <div class="explain">
       <p>
-        　スマアナの対戦統計データから算出された<strong>「有利な相手」「不利な相手」</strong>を見て、どのファイタの相性表かを最大5回以内に当てる推理ゲームです。
-        間違えるか「次のヒントを開く」を押すごとにヒントが増えていきます。少ないヒントで当てるほど高ランク（S〜C）になります！
+        　有利・不利な相手の勝率ヒントから「どのファイタの相性表か」を5回以内に当てる推理ゲームです（少ないヒントで当てるほど高ランク）。
       </p>
     </div>
 
@@ -191,6 +190,21 @@
         </div>
       </div>
 
+      <!-- 主役の回答ボックス（アイコン選択専用・メインヒント直上） -->
+      <div class="muq-answer-bar" id="muq-answer-bar">
+        <button type="button" class="muq-answer-pick-area" id="muq-open-sheet-btn">
+          <span class="muq-answer-slot" id="muq-answer-slot">
+            <span class="muq-answer-q">?</span>
+            <img class="muq-answer-slot-img" id="muq-answer-slot-img" src="" alt="" />
+          </span>
+          <span class="muq-answer-text">
+            <span class="muq-answer-main-label" id="muq-answer-main-label">ファイタを選択する</span>
+            <span class="muq-answer-sub-label" id="muq-answer-sub-label">タップしてアイコン一覧（全82体）から選択</span>
+          </span>
+        </button>
+        <button type="button" class="muq-submit-btn muq-main-submit" id="muq-main-submit-btn">選ぶ</button>
+      </div>
+
       <!-- 直前の回答フィードバックバナー -->
       <div class="muq-feedback-banner" id="muq-feedback-banner" aria-live="polite"></div>
 
@@ -229,28 +243,13 @@
       </div>
     </div>
 
-    <!-- 下部固定の回答バー -->
-    <div class="muq-dock" id="muq-dock">
-      <div class="muq-dock-inner">
-        <button type="button" class="muq-dock-trigger" id="muq-dock-trigger">
-          <img class="muq-dock-thumb" id="muq-dock-thumb" src="" alt="" />
-          <span class="muq-dock-label" id="muq-dock-label">ファイタを検索・一覧から選ぶ（全82体）</span>
-        </button>
-        <button type="button" class="muq-dock-action" id="muq-dock-action">一覧を開く</button>
-      </div>
-    </div>
-
     <!-- ファイタ選択ボトムシート -->
     <div class="muq-sheet-backdrop" id="muq-sheet-backdrop"></div>
     <div class="muq-sheet" id="muq-sheet" role="dialog" aria-modal="true" aria-label="ファイタを選択して回答">
       <div class="muq-sheet-handle"></div>
       <div class="muq-sheet-header">
-        <span class="muq-sheet-title">ファイタを選択して回答（全82体）</span>
+        <span class="muq-sheet-title">アイコンからファイタを選択（全82体）</span>
         <button type="button" class="muq-sheet-close" id="muq-sheet-close" aria-label="閉じる">✕</button>
-      </div>
-      <div class="muq-sheet-search">
-        <input type="text" id="muq-search-input" class="muq-search-input"
-          placeholder="ファイタ名で絞り込み（ひらがな・カタカナ・略称OK：例 げっち / ほむひか）" autocomplete="off" />
       </div>
       <div class="muq-sheet-body">
         <div class="muq-fighter-grid" id="muq-fighter-grid"></div>

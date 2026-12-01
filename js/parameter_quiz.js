@@ -165,15 +165,16 @@
     const postXBtn = document.getElementById('pq-post-x-btn');
     const shareUrlBtn = document.getElementById('pq-share-url-btn');
     const playFreeBtn = document.getElementById('pq-play-free-btn');
-    const dockEl = document.getElementById('pq-dock');
-    const dockTrigger = document.getElementById('pq-dock-trigger');
-    const dockThumb = document.getElementById('pq-dock-thumb');
-    const dockLabel = document.getElementById('pq-dock-label');
-    const dockAction = document.getElementById('pq-dock-action');
+    const answerBarEl = document.getElementById('pq-answer-bar');
+    const answerSlotEl = document.getElementById('pq-answer-slot');
+    const answerSlotImg = document.getElementById('pq-answer-slot-img');
+    const answerMainLabel = document.getElementById('pq-answer-main-label');
+    const answerSubLabel = document.getElementById('pq-answer-sub-label');
+    const openSheetBtn = document.getElementById('pq-open-sheet-btn');
+    const mainSubmitBtn = document.getElementById('pq-main-submit-btn');
     const sheetBackdrop = document.getElementById('pq-sheet-backdrop');
     const sheetEl = document.getElementById('pq-sheet');
     const sheetClose = document.getElementById('pq-sheet-close');
-    const searchInput = document.getElementById('pq-search-input');
     const submitBtn = document.getElementById('pq-submit-btn');
     const fighterGrid = document.getElementById('pq-fighter-grid');
 
@@ -182,9 +183,6 @@
       sheetBackdrop.classList.add('open');
       sheetEl.classList.add('open');
       document.body.style.overflow = 'hidden';
-      if (window.innerWidth > 768) {
-        setTimeout(() => searchInput.focus(), 180);
-      }
     }
 
     function closeSheet() {
@@ -193,23 +191,43 @@
       document.body.style.overflow = '';
     }
 
-    function updateDock() {
+    function syncAnswerUI() {
       if (finished) {
-        dockEl.style.display = 'none';
+        answerBarEl.style.display = 'none';
         return;
       }
-      dockEl.style.display = 'block';
+      answerBarEl.style.display = 'flex';
       const cand = selectedCandidate ? fighterByKey[selectedCandidate] : null;
       if (cand) {
-        dockThumb.src = cand.img;
-        dockThumb.classList.add('show');
-        dockLabel.textContent = `選択中：${cand.name}（タップで変更）`;
-        dockAction.textContent = '回答する';
+        answerBarEl.classList.remove('is-waiting');
+        answerBarEl.classList.add('is-ready');
+        answerSlotImg.src = cand.img;
+        answerSlotImg.alt = cand.name;
+        answerSlotEl.classList.add('has-fighter');
+        answerMainLabel.textContent = cand.name;
+        answerSubLabel.textContent = 'タップして別のファイタに変更';
+        mainSubmitBtn.textContent = '回答する';
+        submitBtn.disabled = false;
+        submitBtn.textContent = `「${cand.name}」で回答する`;
       } else {
-        dockThumb.classList.remove('show');
-        dockLabel.textContent = 'ファイタを検索・一覧から選ぶ（全85体）';
-        dockAction.textContent = '一覧を開く';
+        answerBarEl.classList.remove('is-ready');
+        answerBarEl.classList.add('is-waiting');
+        answerSlotEl.classList.remove('has-fighter');
+        answerMainLabel.textContent = 'ファイタを選択する';
+        answerSubLabel.textContent = 'タップしてアイコン一覧（全85体）から選択';
+        mainSubmitBtn.textContent = '選ぶ';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'アイコンを選択してください';
       }
+    }
+
+    function selectCandidate(key) {
+      if (!fighterByKey[key]) return;
+      selectedCandidate = key;
+      syncAnswerUI();
+      fighterGrid.querySelectorAll('.muq-f-btn').forEach((b) => {
+        b.classList.toggle('selected', b.getAttribute('data-key') === key);
+      });
     }
 
     function getRankLabel() {
@@ -299,8 +317,8 @@
 
     // 8軸レーダーチャートSVG生成
     function renderRadarSvg() {
-      const cx = 260;
-      const cy = 200;
+      const cx = 270;
+      const cy = 205;
       const R = 118;
       const n = radarStats.length;
       const showValues = finished || hintLevel >= 2;
@@ -312,20 +330,20 @@
         return [cx + R * ratio * Math.cos(a), cy + R * ratio * Math.sin(a)];
       };
 
-      let svg = `<svg class="pq-radar-svg" viewBox="0 0 520 400" role="img" aria-label="ファイタ8軸パラメータグラフ">`;
+      let svg = `<svg class="pq-radar-svg" viewBox="0 0 540 410" role="img" aria-label="ファイタ8軸パラメータグラフ">`;
 
       // 背景グリッド（25%, 50%, 75%, 100%）
       [0.25, 0.5, 0.75, 1.0].forEach((lv) => {
         const pts = radarStats
           .map((_, i) => pt(i, lv).map((v) => v.toFixed(1)).join(','))
           .join(' ');
-        svg += `<polygon points="${pts}" fill="${lv === 1 ? 'rgba(255,255,255,0.03)' : 'none'}" stroke="${lv === 0.5 ? '#555' : '#3a3e42'}" stroke-width="${lv === 1 ? 1.5 : 1}" />`;
+        svg += `<polygon points="${pts}" fill="${lv === 1 ? 'rgba(255,255,255,0.04)' : 'none'}" stroke="${lv === 0.5 ? '#6d757d' : '#4a5158'}" stroke-width="${lv === 1 ? 1.6 : 1.1}" />`;
       });
 
       // スポーク線
       radarStats.forEach((_, i) => {
         const [x2, y2] = pt(i, 1);
-        svg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#3a3e42" stroke-width="1" />`;
+        svg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#4a5158" stroke-width="1.1" />`;
       });
 
       // 比較ファイタのポリゴン（誤答キャラ重ね合わせ）
@@ -370,9 +388,9 @@
         else if (st.r <= 10) rankColor = '#4cd964';
         else if (st.r >= totalFighters - 9) rankColor = '#ff7675';
 
-        svg += `<text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="${anchor}" fill="#cccccc" font-size="12" font-weight="bold">${s.short}</text>`;
+        svg += `<text x="${lx.toFixed(1)}" y="${(ly - 6).toFixed(1)}" text-anchor="${anchor}" fill="#e6eaee" font-size="13.5" font-weight="bold">${s.short}</text>`;
         const rankText = showValues ? `${st.r}位 (${formatStatValue(st.v, s)})` : `${st.r}位`;
-        svg += `<text x="${lx.toFixed(1)}" y="${(ly + 12).toFixed(1)}" text-anchor="${anchor}" fill="${rankColor}" font-size="13" font-weight="bold">${rankText}</text>`;
+        svg += `<text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${anchor}" fill="${rankColor}" font-size="15" font-weight="bold">${rankText}</text>`;
       });
 
       svg += `</svg>`;
@@ -447,16 +465,13 @@
 
     function buildFighterButtons() {
       fighterGrid.innerHTML = '';
-      const q = normalize(searchInput.value);
       const guessedSet = new Set(guesses.map((g) => g.key));
 
       fighters.forEach((f) => {
-        const kw = normalize(f.key + ' ' + f.name + ' ' + (EXTRA_KW[f.key] || ''));
-        if (q && !kw.includes(q)) return;
-
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'muq-f-btn' + (selectedCandidate === f.key ? ' selected' : '');
+        btn.setAttribute('data-key', f.key);
         btn.title = f.name;
         btn.disabled = finished || guessedSet.has(f.key);
 
@@ -467,12 +482,7 @@
 
         btn.appendChild(img);
         btn.addEventListener('click', () => {
-          selectedCandidate = f.key;
-          submitBtn.disabled = false;
-          submitBtn.textContent = `「${f.name}」で回答する`;
-          fighterGrid.querySelectorAll('.muq-f-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          updateDock();
+          selectCandidate(f.key);
         });
         fighterGrid.appendChild(btn);
       });
@@ -621,7 +631,7 @@
         resultPanel.style.display = 'none';
       }
 
-      updateDock();
+      syncAnswerUI();
       buildFighterButtons();
     }
 
@@ -631,9 +641,6 @@
       const isCorrect = candidateKey === answerFighter.key;
       guesses.push({ key: candidateKey, isCorrect });
       selectedCandidate = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'ファイタを選択してください';
-      searchInput.value = '';
 
       if (isCorrect) {
         won = true;
@@ -735,8 +742,6 @@
       won = false;
       selectedCandidate = '';
       compareKey = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'ファイタを選択してください';
       renderBoard();
     }
 
@@ -945,12 +950,11 @@
 
     // イベント登録
     submitBtn.addEventListener('click', () => handleGuess(selectedCandidate));
-    searchInput.addEventListener('input', buildFighterButtons);
-    dockTrigger.addEventListener('click', openSheet);
-    dockAction.addEventListener('click', () => {
+    mainSubmitBtn.addEventListener('click', () => {
       if (selectedCandidate) handleGuess(selectedCandidate);
       else openSheet();
     });
+    openSheetBtn.addEventListener('click', openSheet);
     sheetBackdrop.addEventListener('click', closeSheet);
     sheetClose.addEventListener('click', closeSheet);
     document.addEventListener('keydown', (e) => {

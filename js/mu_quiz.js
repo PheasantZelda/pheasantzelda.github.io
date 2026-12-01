@@ -186,15 +186,16 @@
     const postXBtn = document.getElementById('muq-post-x-btn');
     const shareUrlBtn = document.getElementById('muq-share-url-btn');
     const playFreeBtn = document.getElementById('muq-play-free-btn');
-    const dockEl = document.getElementById('muq-dock');
-    const dockTrigger = document.getElementById('muq-dock-trigger');
-    const dockThumb = document.getElementById('muq-dock-thumb');
-    const dockLabel = document.getElementById('muq-dock-label');
-    const dockAction = document.getElementById('muq-dock-action');
+    const answerBarEl = document.getElementById('muq-answer-bar');
+    const answerSlotEl = document.getElementById('muq-answer-slot');
+    const answerSlotImg = document.getElementById('muq-answer-slot-img');
+    const answerMainLabel = document.getElementById('muq-answer-main-label');
+    const answerSubLabel = document.getElementById('muq-answer-sub-label');
+    const openSheetBtn = document.getElementById('muq-open-sheet-btn');
+    const mainSubmitBtn = document.getElementById('muq-main-submit-btn');
     const sheetBackdrop = document.getElementById('muq-sheet-backdrop');
     const sheetEl = document.getElementById('muq-sheet');
     const sheetClose = document.getElementById('muq-sheet-close');
-    const searchInput = document.getElementById('muq-search-input');
     const submitBtn = document.getElementById('muq-submit-btn');
     const fighterGrid = document.getElementById('muq-fighter-grid');
 
@@ -203,9 +204,6 @@
       sheetBackdrop.classList.add('open');
       sheetEl.classList.add('open');
       document.body.style.overflow = 'hidden';
-      if (window.innerWidth > 768) {
-        setTimeout(() => searchInput.focus(), 180);
-      }
     }
 
     function closeSheet() {
@@ -214,22 +212,43 @@
       document.body.style.overflow = '';
     }
 
-    function updateDock() {
+    function syncAnswerUI() {
       if (finished) {
-        dockEl.style.display = 'none';
+        answerBarEl.style.display = 'none';
         return;
       }
-      dockEl.style.display = 'block';
+      answerBarEl.style.display = 'flex';
       if (selectedCandidate) {
-        dockThumb.src = getImage(selectedCandidate);
-        dockThumb.classList.add('show');
-        dockLabel.textContent = `選択中：${displayName(selectedCandidate)}（タップで変更）`;
-        dockAction.textContent = '回答する';
+        const name = displayName(selectedCandidate);
+        answerBarEl.classList.remove('is-waiting');
+        answerBarEl.classList.add('is-ready');
+        answerSlotImg.src = getImage(selectedCandidate);
+        answerSlotImg.alt = name;
+        answerSlotEl.classList.add('has-fighter');
+        answerMainLabel.textContent = name;
+        answerSubLabel.textContent = 'タップして別のファイタに変更';
+        mainSubmitBtn.textContent = '回答する';
+        submitBtn.disabled = false;
+        submitBtn.textContent = `「${name}」で回答する`;
       } else {
-        dockThumb.classList.remove('show');
-        dockLabel.textContent = 'ファイタを検索・一覧から選ぶ（全82体）';
-        dockAction.textContent = '一覧を開く';
+        answerBarEl.classList.remove('is-ready');
+        answerBarEl.classList.add('is-waiting');
+        answerSlotEl.classList.remove('has-fighter');
+        answerMainLabel.textContent = 'ファイタを選択する';
+        answerSubLabel.textContent = 'タップしてアイコン一覧（全82体）から選択';
+        mainSubmitBtn.textContent = '選ぶ';
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'アイコンを選択してください';
       }
+    }
+
+    function selectCandidate(key) {
+      if (!key || !currentData[key]) return;
+      selectedCandidate = key;
+      syncAnswerUI();
+      fighterGrid.querySelectorAll('.muq-f-btn').forEach((b) => {
+        b.classList.toggle('selected', b.getAttribute('data-key') === key);
+      });
     }
 
     const validPool = FIGHTER_KEYS.filter((k) => currentData[k]);
@@ -348,17 +367,15 @@
 
     function buildFighterButtons() {
       fighterGrid.innerHTML = '';
-      const q = normalize(searchInput.value);
       const guessedSet = new Set(guesses.map((g) => g.key));
 
       FIGHTER_KEYS.forEach((key) => {
         if (!currentData[key]) return;
-        const kw = normalize(key + ' ' + displayName(key) + ' ' + (EXTRA_KW[key] || ''));
-        if (q && !kw.includes(q)) return;
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'muq-f-btn' + (selectedCandidate === key ? ' selected' : '');
+        btn.setAttribute('data-key', key);
         btn.title = displayName(key);
         btn.disabled = finished || guessedSet.has(key);
 
@@ -369,12 +386,7 @@
 
         btn.appendChild(img);
         btn.addEventListener('click', () => {
-          selectedCandidate = key;
-          submitBtn.disabled = false;
-          submitBtn.textContent = `「${displayName(key)}」で回答する`;
-          fighterGrid.querySelectorAll('.muq-f-btn').forEach((b) => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          updateDock();
+          selectCandidate(key);
         });
         fighterGrid.appendChild(btn);
       });
@@ -511,7 +523,7 @@
         resultPanel.style.display = 'none';
       }
 
-      updateDock();
+      syncAnswerUI();
       buildFighterButtons();
     }
 
@@ -526,9 +538,6 @@
 
       guesses.push({ key: candidateKey, isCorrect, vsWr: vsEntry });
       selectedCandidate = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'ファイタを選択してください';
-      searchInput.value = '';
 
       if (isCorrect) {
         won = true;
@@ -639,8 +648,6 @@
       finished = false;
       won = false;
       selectedCandidate = '';
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'ファイタを選択してください';
       renderBoard();
     }
 
@@ -784,12 +791,11 @@
 
     // イベント登録
     submitBtn.addEventListener('click', () => handleGuess(selectedCandidate));
-    searchInput.addEventListener('input', buildFighterButtons);
-    dockTrigger.addEventListener('click', openSheet);
-    dockAction.addEventListener('click', () => {
+    mainSubmitBtn.addEventListener('click', () => {
       if (selectedCandidate) handleGuess(selectedCandidate);
       else openSheet();
     });
+    openSheetBtn.addEventListener('click', openSheet);
     sheetBackdrop.addEventListener('click', closeSheet);
     sheetClose.addEventListener('click', closeSheet);
     document.addEventListener('keydown', (e) => {

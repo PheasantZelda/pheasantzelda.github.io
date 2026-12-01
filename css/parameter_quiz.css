@@ -163,12 +163,13 @@
 }
 
 .pq-stat-row.locked {
-  opacity: 0.55;
+  opacity: 0.78;
   border-style: dashed;
+  border-color: #4f565c;
   align-items: center;
   justify-content: center;
   min-height: 52px;
-  color: #888;
+  color: #aeb6be;
   font-size: 13px;
 }
 

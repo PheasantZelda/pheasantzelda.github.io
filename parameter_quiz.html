@@ -133,8 +133,7 @@
     <div class="section">パラメータクイズ</div>
     <div class="explain">
       <p>
-        　スマブラSPの固有パラメータ（体重・ダッシュ速度・空中横移動・落下速度など全22項目・85体）から作成された<strong>パラメータグラフ（レーダーチャート）と順位</strong>を手がかりに、どのファイタかを最大5回以内に当てる推理ゲームです。
-        間違えるか「次のヒントを開く」を押すごとに実数値や詳細パラメータが解放されます。また、予想したファイタのグラフを重ねて比較することもできます！
+        　8軸のパラメータグラフと順位からファイタを5回以内に当てる推理ゲームです（間違えるとヒント解放＆グラフ比較が可能）。
       </p>
     </div>
 
@@ -180,6 +179,21 @@
           <button type="button" class="url-copy-btn" id="pq-share-url-btn"><svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー</button>
           <button type="button" class="muq-sub-btn" id="pq-play-free-btn" style="background:#e7412b; border-color:#e7412b;">フリー練習で続けて遊ぶ</button>
         </div>
+      </div>
+
+      <!-- 主役の回答ボックス（アイコン選択専用・メインヒント直上） -->
+      <div class="muq-answer-bar" id="pq-answer-bar">
+        <button type="button" class="muq-answer-pick-area" id="pq-open-sheet-btn">
+          <span class="muq-answer-slot" id="pq-answer-slot">
+            <span class="muq-answer-q">?</span>
+            <img class="muq-answer-slot-img" id="pq-answer-slot-img" src="" alt="" />
+          </span>
+          <span class="muq-answer-text">
+            <span class="muq-answer-main-label" id="pq-answer-main-label">ファイタを選択する</span>
+            <span class="muq-answer-sub-label" id="pq-answer-sub-label">タップしてアイコン一覧（全85体）から選択</span>
+          </span>
+        </button>
+        <button type="button" class="muq-submit-btn muq-main-submit" id="pq-main-submit-btn">選ぶ</button>
       </div>
 
       <!-- 直前の回答フィードバックバナー -->
@@ -245,28 +259,13 @@
       </div>
     </div>
 
-    <!-- 下部固定の回答バー -->
-    <div class="muq-dock" id="pq-dock">
-      <div class="muq-dock-inner">
-        <button type="button" class="muq-dock-trigger" id="pq-dock-trigger">
-          <img class="muq-dock-thumb" id="pq-dock-thumb" src="" alt="" />
-          <span class="muq-dock-label" id="pq-dock-label">ファイタを検索・一覧から選ぶ（全85体）</span>
-        </button>
-        <button type="button" class="muq-dock-action" id="pq-dock-action">一覧を開く</button>
-      </div>
-    </div>
-
     <!-- ファイタ選択ボトムシート -->
     <div class="muq-sheet-backdrop" id="pq-sheet-backdrop"></div>
     <div class="muq-sheet" id="pq-sheet" role="dialog" aria-modal="true" aria-label="ファイタを選択して回答">
       <div class="muq-sheet-handle"></div>
       <div class="muq-sheet-header">
-        <span class="muq-sheet-title">ファイタを選択して回答（全85体）</span>
+        <span class="muq-sheet-title">アイコンからファイタを選択（全85体）</span>
         <button type="button" class="muq-sheet-close" id="pq-sheet-close" aria-label="閉じる">✕</button>
-      </div>
-      <div class="muq-sheet-search">
-        <input type="text" id="pq-search-input" class="muq-search-input"
-          placeholder="ファイタ名で絞り込み（ひらがな・カタカナ・略称OK：例 そにっく / ほむら / りざーどん）" autocomplete="off" />
       </div>
       <div class="muq-sheet-body">
         <div class="muq-fighter-grid" id="pq-fighter-grid"></div>
