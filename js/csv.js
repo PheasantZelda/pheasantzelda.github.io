@@ -73,9 +73,9 @@ function tSort(argObj) {
   // ------------------------------------------------------
   for (var i = wStartRow; i < wTR.length; i++) {
     var j = i - wStartRow;
-    wItem[j] = wTR[i].cells[wSortKey[2]].innerText.toString();
+    wItem[j] = wTR[i].cells[wSortKey[2]].innerText.toString().trim();
 
-    if (wItem[j].match(/^[-]?[0-9,\.]+$/)) {
+    if (wItem[j].match(/^[-]?[0-9,\.]+%?$/)) {
     } else {
       wNotNum = 1;
     }
@@ -145,19 +145,19 @@ function tSort(argObj) {
 
 function sortNumA(a, b) {
   //===============================================================
-  //  数字のソート関数（昇順）
+  //  数字のソート関数（昇順・小数および%対応）
   //===============================================================
-  a = parseInt(a.replace(/,/g, ""));
-  b = parseInt(b.replace(/,/g, ""));
+  a = parseFloat(a.replace(/[,%]/g, ""));
+  b = parseFloat(b.replace(/[,%]/g, ""));
   return a - b;
 }
 
 function sortNumD(a, b) {
   //===============================================================
-  //  数字のソート関数（降順）
+  //  数字のソート関数（降順・小数および%対応）
   //===============================================================
-  a = parseInt(a.replace(/,/g, ""));
-  b = parseInt(b.replace(/,/g, ""));
+  a = parseFloat(a.replace(/[,%]/g, ""));
+  b = parseFloat(b.replace(/[,%]/g, ""));
   return b - a;
 }
 

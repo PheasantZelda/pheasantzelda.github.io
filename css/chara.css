@@ -171,7 +171,8 @@ html {
 }
 
 table {
-  width: 600px;
+  width: 680px;
+  max-width: 95%;
   margin-top: 20px;
   margin-left: auto;
   margin-right: auto;

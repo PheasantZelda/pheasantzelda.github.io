@@ -297,8 +297,10 @@ function renderMatchDetails(details, muTable) {
 
   let html = '';
   const headerRow = tbody.querySelector('tr:first-child');
+  let hasAdjCol = false;
   if (headerRow && headerRow.querySelector('th')) {
     html += headerRow.outerHTML;
+    hasAdjCol = headerRow.innerText.includes('補正勝率') || headerRow.querySelectorAll('th').length >= 5;
   }
 
   details.forEach((d, index) => {
@@ -306,6 +308,9 @@ function renderMatchDetails(details, muTable) {
     const style = index >= 10 ? 'style="display: none;"' : '';
     // mu_tableのスラグマップから英語slugを取得（例: '11' → '11.ness'）
     const enemySlug = idToSlug[d.enemy_id] || d.enemy_id;
+    const adjCell = hasAdjCol
+      ? `\n                <td><a href="#">${d.adj_win_rate || d.win_rate}</a></td>`
+      : '';
     html += `
             <tr class="${trClass}" ${style}>
                 <td><a href="./${enemySlug}.html">
@@ -313,7 +318,7 @@ function renderMatchDetails(details, muTable) {
                 </a></td>
                 <td><a href="#">${d.match_count}</a></td>
                 <td><a href="#">${d.win_count}</a></td>
-                <td><a href="#">${d.win_rate}</a></td>
+                <td><a href="#">${d.win_rate}</a></td>${adjCell}
             </tr>`;
   });
   tbody.innerHTML = html;

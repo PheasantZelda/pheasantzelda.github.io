@@ -718,16 +718,51 @@
 
 .release-popup-card {
   width: 100%;
-  max-width: 540px;
-  max-height: 90vh;
+  max-width: 720px;
+  max-height: 92vh;
   overflow-y: auto;
   background-color: #222527;
   border: 2px solid #e7412b;
   border-radius: 12px;
-  padding: 22px 20px 18px;
+  padding: 20px 20px 16px;
   color: #fff;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
   position: relative;
+}
+
+.release-popup-hero {
+  display: block;
+  position: relative;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid #3c4043;
+  background-color: #14161a;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.release-popup-hero:hover {
+  border-color: #e7412b;
+}
+
+.release-popup-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.release-popup-zoom-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(18, 20, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 9px;
+  border-radius: 999px;
+  pointer-events: none;
 }
 
 .release-popup-header {
@@ -777,23 +812,41 @@
 }
 
 .release-popup-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-bottom: 14px;
 }
 
 .release-popup-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   background-color: #181a1b;
   border: 1px solid #3c4043;
   border-radius: 8px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   color: #fff;
   transition: border-color 0.2s, background-color 0.2s;
+}
+
+.release-popup-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.release-popup-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.release-popup-item-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 a.release-popup-item:hover {
@@ -846,14 +899,18 @@ a.release-popup-item:hover {
 
 @media (max-width: 840px) {
   .release-popup-card {
-    padding: 18px 14px 16px;
+    padding: 16px 13px 14px;
   }
 
   .release-popup-title {
-    font-size: 16px;
+    font-size: 15px;
+  }
+
+  .release-popup-list {
+    grid-template-columns: 1fr;
   }
 
   .release-popup-item {
-    padding: 10px 12px;
+    padding: 10px 11px;
   }
 }

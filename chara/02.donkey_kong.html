@@ -177,7 +177,7 @@
     </div>
     <div class="section" id="相性表">相性表 | ドンキーコング</div>
     <div class="explain">
-      <p>　ファイタ毎の有利不利を可視化するため、相性表(MU表)を作成しました。左右差ありで左上が有利、右下が不利となっています。</p>
+      <p>　ファイタ毎の有利不利を可視化するため、相性表(MU表)を作成しました。左右差ありで左上が有利、右下が不利となっています。<br>※レート帯分布や特定プレイヤーの連戦・少数サンプルによる偏りを抑えるため、層化・経験ベイズ補正後の勝率を基準に分類しています。</p>
     </div>
     <div class="tierlist" data-google-auto-ads-exclude>
       <div class="MUTITLE">
@@ -713,7 +713,7 @@
     <div class="explain">
       <p>
         　ファイタ毎の対戦数、勝敗、勝率を定量的に見たい方は以下のテーブルを参照ください。
-        各カラムの▲/▼ボタンを押すことで、昇順・降順に並べ替えることが可能です。
+        各カラムの▲/▼ボタンを押すことで、昇順・降順に並べ替えることが可能です。「補正勝率」はレート層の偏りや個人連戦・サンプル数の少なさを層化・経験ベイズ法で補正した値です。
       </p>
     </div>
     <div class="example">
@@ -723,6 +723,7 @@
           <th cmanSortBtn>対戦数</th>
           <th cmanSortBtn>勝利数</th>
           <th cmanSortBtn>勝率</th>
+          <th cmanSortBtn>補正勝率</th>
         </tr>
         <!--details_dynamic_start--><!--details_dynamic_end-->
       </table>

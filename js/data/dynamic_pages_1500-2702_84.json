@@ -8,303 +8,275 @@
         "name_ja": "ダックハント",
         "slug": "62.duck_hunt",
         "image": "62.ダックハント.png",
-        "rate": 58.56
-      },
-      {
-        "id": "46",
-        "name_ja": "トゥーンリンク",
-        "slug": "46.toon_link",
-        "image": "46.トゥーンリンク.png",
-        "rate": 58.37
-      },
-      {
-        "id": "48",
-        "name_ja": "むらびと",
-        "slug": "48.villager",
-        "image": "48.むらびと.png",
-        "rate": 58.33
-      },
-      {
-        "id": "73",
-        "name_ja": "しずえ",
-        "slug": "73.isabelle",
-        "image": "73.しずえ.png",
-        "rate": 56.83
-      },
-      {
-        "id": "30",
-        "name_ja": "Mr.ゲーム&ウォッチ",
-        "slug": "30.mr_game_and_watch",
-        "image": "30.Mr.ゲーム&ウォッチ.png",
-        "rate": 56.74
-      },
-      {
-        "id": "17",
-        "name_ja": "アイスクライマー",
-        "slug": "17.ice_climber",
-        "image": "17.アイスクライマー.png",
-        "rate": 56.33
-      },
-      {
-        "id": "34",
-        "name_ja": "ゼロスーツサムス",
-        "slug": "34.zero_suit_samus",
-        "image": "34.ゼロスーツサムス.png",
-        "rate": 55.95
-      },
-      {
-        "id": "86",
-        "name_ja": "ソラ",
-        "slug": "86.sora",
-        "image": "86.ソラ.png",
-        "rate": 55.76
-      },
-      {
-        "id": "55",
-        "name_ja": "剣術Mii",
-        "slug": "55.mii_swordfighter",
-        "image": "55.剣術Mii.png",
-        "rate": 55.53
+        "rate": 59.96
       },
       {
         "id": "70",
         "name_ja": "リヒター",
         "slug": "70.simon_richter",
         "image": "70.シモン_71.リヒター.png",
-        "rate": 55.04
+        "rate": 58.16
       },
       {
-        "id": "66",
-        "name_ja": "カムイ",
-        "slug": "66.corrin",
-        "image": "66.カムイ.png",
-        "rate": 54.64
+        "id": "46",
+        "name_ja": "トゥーンリンク",
+        "slug": "46.toon_link",
+        "image": "46.トゥーンリンク.png",
+        "rate": 57.91
       },
       {
-        "id": "61",
-        "name_ja": "クッパJr.",
-        "slug": "61.bowser_jr",
-        "image": "61.クッパJr..png",
-        "rate": 54.31
+        "id": "17",
+        "name_ja": "アイスクライマー",
+        "slug": "17.ice_climber",
+        "image": "17.アイスクライマー.png",
+        "rate": 56.94
       },
       {
-        "id": "82",
-        "name_ja": "スティーブ",
-        "slug": "82.steve",
-        "image": "82.スティーブ.png",
-        "rate": 53.99
+        "id": "48",
+        "name_ja": "むらびと",
+        "slug": "48.villager",
+        "image": "48.むらびと.png",
+        "rate": 56.61
       },
       {
-        "id": "19",
-        "name_ja": "ゼルダ",
-        "slug": "19.zelda",
-        "image": "19.ゼルダ.png",
-        "rate": 53.95
+        "id": "73",
+        "name_ja": "しずえ",
+        "slug": "73.isabelle",
+        "image": "73.しずえ.png",
+        "rate": 56.44
       },
       {
-        "id": "20",
-        "name_ja": "ドクターマリオ",
-        "slug": "20.dr_mario",
-        "image": "20.ドクターマリオ.png",
-        "rate": 53.63
-      },
-      {
-        "id": "11",
-        "name_ja": "ネス",
-        "slug": "11.ness",
-        "image": "11.ネス.png",
-        "rate": 53.36
+        "id": "30",
+        "name_ja": "Mr.ゲーム&ウォッチ",
+        "slug": "30.mr_game_and_watch",
+        "image": "30.Mr.ゲーム&ウォッチ.png",
+        "rate": 56.23
       },
       {
         "id": "78",
         "name_ja": "バンジョー＆カズーイ",
         "slug": "78.banjo_and_kazooie",
         "image": "78.バンジョー＆カズーイ.png",
-        "rate": 53.31
+        "rate": 55.58
       },
       {
-        "id": "67",
-        "name_ja": "ベヨネッタ",
-        "slug": "67.bayonetta",
-        "image": "67.ベヨネッタ.png",
-        "rate": 53.2
+        "id": "34",
+        "name_ja": "ゼロスーツサムス",
+        "slug": "34.zero_suit_samus",
+        "image": "34.ゼロスーツサムス.png",
+        "rate": 55.15
+      },
+      {
+        "id": "61",
+        "name_ja": "クッパJr.",
+        "slug": "61.bowser_jr",
+        "image": "61.クッパJr..png",
+        "rate": 54.66
+      },
+      {
+        "id": "82",
+        "name_ja": "スティーブ",
+        "slug": "82.steve",
+        "image": "82.スティーブ.png",
+        "rate": 54.24
       },
       {
         "id": "25",
         "name_ja": "こどもリンク",
         "slug": "25.young_link",
         "image": "25.こどもリンク.png",
-        "rate": 53.18
+        "rate": 53.86
       },
       {
-        "id": "43",
-        "name_ja": "ピクミン＆オリマー",
-        "slug": "43.olimar",
-        "image": "43.ピクミン＆オリマー.png",
-        "rate": 53.16
+        "id": "55",
+        "name_ja": "剣術Mii",
+        "slug": "55.mii_swordfighter",
+        "image": "55.剣術Mii.png",
+        "rate": 53.85
+      },
+      {
+        "id": "20",
+        "name_ja": "ドクターマリオ",
+        "slug": "20.dr_mario",
+        "image": "20.ドクターマリオ.png",
+        "rate": 53.62
       },
       {
         "id": "50",
         "name_ja": "Wii Fit トレーナー",
         "slug": "50.wii_fit_trainer",
         "image": "50.Wii Fit トレーナー.png",
-        "rate": 52.76
+        "rate": 53.44
       },
       {
-        "id": "01",
-        "name_ja": "マリオ",
-        "slug": "01.mario",
-        "image": "01.マリオ.png",
-        "rate": 52.69
+        "id": "66",
+        "name_ja": "カムイ",
+        "slug": "66.corrin",
+        "image": "66.カムイ.png",
+        "rate": 53.44
       },
       {
-        "id": "35",
-        "name_ja": "ワリオ",
-        "slug": "35.wario",
-        "image": "35.ワリオ.png",
-        "rate": 52.61
-      }
-    ],
-    "五分": [
-      {
-        "id": "41",
-        "name_ja": "ソニック",
-        "slug": "41.sonic",
-        "image": "41.ソニック.png",
-        "rate": 52.38
-      },
-      {
-        "id": "58",
-        "name_ja": "パックマン",
-        "slug": "58.pacman",
-        "image": "58.パックマン.png",
-        "rate": 52.07
-      },
-      {
-        "id": "68",
-        "name_ja": "インクリング",
-        "slug": "68.inkling",
-        "image": "68.インクリング.png",
-        "rate": 51.99
-      },
-      {
-        "id": "52",
-        "name_ja": "リトルマック",
-        "slug": "52.little_mac",
-        "image": "52.リトルマック.png",
-        "rate": 51.79
-      },
-      {
-        "id": "85",
-        "name_ja": "カズヤ",
-        "slug": "85.kazuya",
-        "image": "85.カズヤ.png",
-        "rate": 51.2
-      },
-      {
-        "id": "13",
-        "name_ja": "プリン",
-        "slug": "13.jigglypuff",
-        "image": "13.プリン.png",
-        "rate": 51.03
+        "id": "19",
+        "name_ja": "ゼルダ",
+        "slug": "19.zelda",
+        "image": "19.ゼルダ.png",
+        "rate": 53.26
       },
       {
         "id": "36",
         "name_ja": "スネーク",
         "slug": "36.snake",
         "image": "36.スネーク.png",
-        "rate": 51.01
+        "rate": 53.09
       },
       {
-        "id": "23",
-        "name_ja": "マルス",
-        "slug": "23.marth",
-        "image": "23.マルス.png",
-        "rate": 50.94
+        "id": "01",
+        "name_ja": "マリオ",
+        "slug": "01.mario",
+        "image": "01.マリオ.png",
+        "rate": 52.79
       },
       {
-        "id": "65",
-        "name_ja": "クラウド",
-        "slug": "65.cloud",
-        "image": "65.クラウド.png",
-        "rate": 50.71
-      },
-      {
-        "id": "06",
-        "name_ja": "ヨッシー",
-        "slug": "06.yoshi",
-        "image": "06.ヨッシー.png",
-        "rate": 50.68
-      },
-      {
-        "id": "04",
-        "name_ja": "サムス",
-        "slug": "04.samus_dark_samus",
-        "image": "04.サムス_05.ダークサムス.png",
-        "rate": 50.65
-      },
-      {
-        "id": "45",
-        "name_ja": "ロボット",
-        "slug": "45.rob",
-        "image": "45.ロボット.png",
-        "rate": 50.65
-      },
-      {
-        "id": "09",
-        "name_ja": "ピカチュウ",
-        "slug": "09.pikachu",
-        "image": "09.ピカチュウ.png",
-        "rate": 50.64
-      },
-      {
-        "id": "83",
-        "name_ja": "セフィロス",
-        "slug": "83.sephiroth",
-        "image": "83.セフィロス.png",
-        "rate": 50.52
-      },
-      {
-        "id": "03",
-        "name_ja": "リンク",
-        "slug": "03.link",
-        "image": "03.リンク.png",
-        "rate": 50.41
-      },
-      {
-        "id": "77",
-        "name_ja": "勇者",
-        "slug": "77.hero",
-        "image": "77.勇者.png",
-        "rate": 50.37
+        "id": "86",
+        "name_ja": "ソラ",
+        "slug": "86.sora",
+        "image": "86.ソラ.png",
+        "rate": 52.63
       },
       {
         "id": "51",
         "name_ja": "ロゼッタ＆チコ",
         "slug": "51.rosalina_luma",
         "image": "51.ロゼッタ＆チコ.png",
-        "rate": 50.36
+        "rate": 52.6
+      }
+    ],
+    "五分": [
+      {
+        "id": "35",
+        "name_ja": "ワリオ",
+        "slug": "35.wario",
+        "image": "35.ワリオ.png",
+        "rate": 52.43
       },
       {
-        "id": "57",
-        "name_ja": "パルテナ",
-        "slug": "57.palutena",
-        "image": "57.パルテナ.png",
-        "rate": 50.22
+        "id": "58",
+        "name_ja": "パックマン",
+        "slug": "58.pacman",
+        "image": "58.パックマン.png",
+        "rate": 52.18
       },
       {
-        "id": "44",
-        "name_ja": "ルカリオ",
-        "slug": "44.lucario",
-        "image": "44.ルカリオ.png",
-        "rate": 50.18
+        "id": "14",
+        "name_ja": "ピーチ",
+        "slug": "14.peach_daisy",
+        "image": "14.ピーチ_15.デイジー.png",
+        "rate": 52.11
+      },
+      {
+        "id": "41",
+        "name_ja": "ソニック",
+        "slug": "41.sonic",
+        "image": "41.ソニック.png",
+        "rate": 52.06
+      },
+      {
+        "id": "11",
+        "name_ja": "ネス",
+        "slug": "11.ness",
+        "image": "11.ネス.png",
+        "rate": 52.03
+      },
+      {
+        "id": "52",
+        "name_ja": "リトルマック",
+        "slug": "52.little_mac",
+        "image": "52.リトルマック.png",
+        "rate": 52.02
+      },
+      {
+        "id": "67",
+        "name_ja": "ベヨネッタ",
+        "slug": "67.bayonetta",
+        "image": "67.ベヨネッタ.png",
+        "rate": 51.97
+      },
+      {
+        "id": "04",
+        "name_ja": "サムス",
+        "slug": "04.samus_dark_samus",
+        "image": "04.サムス_05.ダークサムス.png",
+        "rate": 51.79
+      },
+      {
+        "id": "49",
+        "name_ja": "ロックマン",
+        "slug": "49.megaman",
+        "image": "49.ロックマン.png",
+        "rate": 51.78
+      },
+      {
+        "id": "83",
+        "name_ja": "セフィロス",
+        "slug": "83.sephiroth",
+        "image": "83.セフィロス.png",
+        "rate": 51.67
+      },
+      {
+        "id": "85",
+        "name_ja": "カズヤ",
+        "slug": "85.kazuya",
+        "image": "85.カズヤ.png",
+        "rate": 51.57
+      },
+      {
+        "id": "77",
+        "name_ja": "勇者",
+        "slug": "77.hero",
+        "image": "77.勇者.png",
+        "rate": 51.48
       },
       {
         "id": "31",
         "name_ja": "メタナイト",
         "slug": "31.metaknight",
         "image": "31.メタナイト.png",
-        "rate": 50.05
+        "rate": 51.17
+      },
+      {
+        "id": "63",
+        "name_ja": "リュウ",
+        "slug": "63.ryu",
+        "image": "63.リュウ.png",
+        "rate": 51.07
+      },
+      {
+        "id": "68",
+        "name_ja": "インクリング",
+        "slug": "68.inkling",
+        "image": "68.インクリング.png",
+        "rate": 50.95
+      },
+      {
+        "id": "10",
+        "name_ja": "ルイージ",
+        "slug": "10.luigi",
+        "image": "10.ルイージ.png",
+        "rate": 50.78
+      },
+      {
+        "id": "06",
+        "name_ja": "ヨッシー",
+        "slug": "06.yoshi",
+        "image": "06.ヨッシー.png",
+        "rate": 50.39
+      },
+      {
+        "id": "43",
+        "name_ja": "ピクミン＆オリマー",
+        "slug": "43.olimar",
+        "image": "43.ピクミン＆オリマー.png",
+        "rate": 50.21
       },
       {
         "id": "84",
@@ -314,88 +286,109 @@
         "rate": 50.0
       },
       {
-        "id": "10",
-        "name_ja": "ルイージ",
-        "slug": "10.luigi",
-        "image": "10.ルイージ.png",
-        "rate": 49.88
+        "id": "45",
+        "name_ja": "ロボット",
+        "slug": "45.rob",
+        "image": "45.ロボット.png",
+        "rate": 49.91
       },
       {
-        "id": "49",
-        "name_ja": "ロックマン",
-        "slug": "49.megaman",
-        "image": "49.ロックマン.png",
-        "rate": 49.84
+        "id": "03",
+        "name_ja": "リンク",
+        "slug": "03.link",
+        "image": "03.リンク.png",
+        "rate": 49.85
       },
       {
-        "id": "22",
-        "name_ja": "ファルコ",
-        "slug": "22.falco",
-        "image": "22.ファルコ.png",
-        "rate": 49.67
+        "id": "57",
+        "name_ja": "パルテナ",
+        "slug": "57.palutena",
+        "image": "57.パルテナ.png",
+        "rate": 49.78
       },
       {
-        "id": "40",
-        "name_ja": "リュカ",
-        "slug": "40.lucas",
-        "image": "40.リュカ.png",
-        "rate": 49.61
+        "id": "13",
+        "name_ja": "プリン",
+        "slug": "13.jigglypuff",
+        "image": "13.プリン.png",
+        "rate": 49.51
+      },
+      {
+        "id": "65",
+        "name_ja": "クラウド",
+        "slug": "65.cloud",
+        "image": "65.クラウド.png",
+        "rate": 49.45
+      },
+      {
+        "id": "09",
+        "name_ja": "ピカチュウ",
+        "slug": "09.pikachu",
+        "image": "09.ピカチュウ.png",
+        "rate": 49.31
+      },
+      {
+        "id": "32",
+        "name_ja": "ピット_ブラックピット",
+        "slug": "32.pit_dark_pit",
+        "image": "32.ピット_33.ブラックピット.png",
+        "rate": 49.31
       },
       {
         "id": "79",
         "name_ja": "テリー",
         "slug": "79.terry",
         "image": "79.テリー.png",
-        "rate": 49.55
-      },
-      {
-        "id": "14",
-        "name_ja": "ピーチ",
-        "slug": "14.peach_daisy",
-        "image": "14.ピーチ_15.デイジー.png",
-        "rate": 49.53
+        "rate": 49.24
       },
       {
         "id": "28",
         "name_ja": "ロイ",
         "slug": "28.roy",
         "image": "28.ロイ.png",
-        "rate": 49.04
+        "rate": 49.12
       },
       {
-        "id": "63",
-        "name_ja": "リュウ",
-        "slug": "63.ryu",
-        "image": "63.リュウ.png",
-        "rate": 49.02
+        "id": "37",
+        "name_ja": "アイク",
+        "slug": "37.ike",
+        "image": "37.アイク.png",
+        "rate": 49.12
       },
       {
-        "id": "27",
-        "name_ja": "ミュウツー",
-        "slug": "27.mewtwo",
-        "image": "27.ミュウツー.png",
-        "rate": 48.97
+        "id": "22",
+        "name_ja": "ファルコ",
+        "slug": "22.falco",
+        "image": "22.ファルコ.png",
+        "rate": 48.98
       },
       {
         "id": "59",
         "name_ja": "ルフレ",
         "slug": "59.robin",
         "image": "59.ルフレ.png",
-        "rate": 48.61
+        "rate": 48.89
       },
       {
-        "id": "07",
-        "name_ja": "カービィ",
-        "slug": "07.kirby",
-        "image": "07.カービィ.png",
-        "rate": 48.28
+        "id": "27",
+        "name_ja": "ミュウツー",
+        "slug": "27.mewtwo",
+        "image": "27.ミュウツー.png",
+        "rate": 48.81
       },
       {
-        "id": "24",
-        "name_ja": "ルキナ",
-        "slug": "24.lucina",
-        "image": "24.ルキナ.png",
-        "rate": 48.28
+        "id": "56",
+        "name_ja": "射撃Mii",
+        "slug": "56.mii_gunner",
+        "image": "56.射撃Mii.png",
+        "rate": 48.64
+      },
+      {
+        "id": "44",
+        "name_ja": "ルカリオ",
+        "slug": "44.lucario",
+        "image": "44.ルカリオ.png",
+        "rate": 48.44
       },
       {
         "id": "54",
@@ -405,268 +398,204 @@
         "rate": 48.06
       },
       {
-        "id": "32",
-        "name_ja": "ピット_ブラックピット",
-        "slug": "32.pit_dark_pit",
-        "image": "32.ピット_33.ブラックピット.png",
-        "rate": 47.9
+        "id": "39",
+        "name_ja": "ディディーコング",
+        "slug": "39.diddy_kong",
+        "image": "39.ディディーコング.png",
+        "rate": 47.93
       },
       {
-        "id": "37",
-        "name_ja": "アイク",
-        "slug": "37.ike",
-        "image": "37.アイク.png",
-        "rate": 47.73
-      }
-    ],
-    "微不利": [
-      {
-        "id": "29",
-        "name_ja": "クロム",
-        "slug": "29.chrom",
-        "image": "29.クロム.png",
-        "rate": 47.39
-      },
-      {
-        "id": "56",
-        "name_ja": "射撃Mii",
-        "slug": "56.mii_gunner",
-        "image": "56.射撃Mii.png",
-        "rate": 47.25
-      },
-      {
-        "id": "47",
-        "name_ja": "ウルフ",
-        "slug": "47.wolf",
-        "image": "47.ウルフ.png",
-        "rate": 47.21
-      },
-      {
-        "id": "75",
-        "name_ja": "パックンフラワー",
-        "slug": "75.piranha_plant",
-        "image": "75.パックンフラワー.png",
-        "rate": 47.03
+        "id": "07",
+        "name_ja": "カービィ",
+        "slug": "07.kirby",
+        "image": "07.カービィ.png",
+        "rate": 47.63
       },
       {
         "id": "42",
         "name_ja": "デデデ",
         "slug": "42.king_dedede",
         "image": "42.デデデ.png",
-        "rate": 47.02
+        "rate": 47.63
+      }
+    ],
+    "微不利": [
+      {
+        "id": "23",
+        "name_ja": "マルス",
+        "slug": "23.marth",
+        "image": "23.マルス.png",
+        "rate": 47.42
       },
       {
-        "id": "74",
-        "name_ja": "ガオガエン",
-        "slug": "74.incineroar",
-        "image": "74.ガオガエン.png",
-        "rate": 46.92
-      },
-      {
-        "id": "39",
-        "name_ja": "ディディーコング",
-        "slug": "39.diddy_kong",
-        "image": "39.ディディーコング.png",
-        "rate": 46.75
-      },
-      {
-        "id": "76",
-        "name_ja": "ジョーカー",
-        "slug": "76.joker",
-        "image": "76.ジョーカー.png",
-        "rate": 46.68
-      },
-      {
-        "id": "72",
-        "name_ja": "キングクルール",
-        "slug": "72.king_k_rool",
-        "image": "72.キングクルール.png",
-        "rate": 46.2
+        "id": "40",
+        "name_ja": "リュカ",
+        "slug": "40.lucas",
+        "image": "40.リュカ.png",
+        "rate": 47.33
       },
       {
         "id": "53",
         "name_ja": "ゲッコウガ",
         "slug": "53.greninja",
         "image": "53.ゲッコウガ.png",
-        "rate": 45.99
+        "rate": 47.21
+      },
+      {
+        "id": "29",
+        "name_ja": "クロム",
+        "slug": "29.chrom",
+        "image": "29.クロム.png",
+        "rate": 47.19
+      },
+      {
+        "id": "72",
+        "name_ja": "キングクルール",
+        "slug": "72.king_k_rool",
+        "image": "72.キングクルール.png",
+        "rate": 46.86
+      },
+      {
+        "id": "74",
+        "name_ja": "ガオガエン",
+        "slug": "74.incineroar",
+        "image": "74.ガオガエン.png",
+        "rate": 46.86
       },
       {
         "id": "08",
         "name_ja": "フォックス",
         "slug": "08.fox",
         "image": "08.フォックス.png",
-        "rate": 45.91
+        "rate": 46.45
       },
       {
-        "id": "18",
-        "name_ja": "シーク",
-        "slug": "18.sheik",
-        "image": "18.シーク.png",
-        "rate": 45.17
+        "id": "75",
+        "name_ja": "パックンフラワー",
+        "slug": "75.piranha_plant",
+        "image": "75.パックンフラワー.png",
+        "rate": 46.44
       },
       {
-        "id": "64",
-        "name_ja": "ケン",
-        "slug": "64.ken",
-        "image": "64.ケン.png",
-        "rate": 44.89
+        "id": "76",
+        "name_ja": "ジョーカー",
+        "slug": "76.joker",
+        "image": "76.ジョーカー.png",
+        "rate": 45.92
+      },
+      {
+        "id": "24",
+        "name_ja": "ルキナ",
+        "slug": "24.lucina",
+        "image": "24.ルキナ.png",
+        "rate": 45.64
+      },
+      {
+        "id": "47",
+        "name_ja": "ウルフ",
+        "slug": "47.wolf",
+        "image": "47.ウルフ.png",
+        "rate": 44.95
       },
       {
         "id": "12",
         "name_ja": "キャプテン・ファルコン",
         "slug": "12.captain_falcon",
         "image": "12.キャプテン・ファルコン.png",
-        "rate": 44.76
+        "rate": 44.69
       },
       {
-        "id": "21",
-        "name_ja": "ピチュー",
-        "slug": "21.pichu",
-        "image": "21.ピチュー.png",
-        "rate": 44.47
+        "id": "18",
+        "name_ja": "シーク",
+        "slug": "18.sheik",
+        "image": "18.シーク.png",
+        "rate": 44.54
       },
       {
         "id": "38",
         "name_ja": "ポケモントレーナー",
         "slug": "38.pokemon_trainer",
         "image": "38.ポケモントレーナー.png",
-        "rate": 44.35
-      },
-      {
-        "id": "80",
-        "name_ja": "ベレトス",
-        "slug": "80.byleth",
-        "image": "80.ベレトス.png",
-        "rate": 43.61
+        "rate": 43.78
       },
       {
         "id": "02",
         "name_ja": "ドンキーコング",
         "slug": "02.donkey_kong",
         "image": "02.ドンキーコング.png",
-        "rate": 43.07
+        "rate": 43.72
+      },
+      {
+        "id": "64",
+        "name_ja": "ケン",
+        "slug": "64.ken",
+        "image": "64.ケン.png",
+        "rate": 43.52
+      },
+      {
+        "id": "80",
+        "name_ja": "ベレトス",
+        "slug": "80.byleth",
+        "image": "80.ベレトス.png",
+        "rate": 43.18
       },
       {
         "id": "81",
         "name_ja": "ミェンミェン",
         "slug": "81.minmin",
         "image": "81.ミェンミェン.png",
-        "rate": 41.95
+        "rate": 43.16
+      },
+      {
+        "id": "21",
+        "name_ja": "ピチュー",
+        "slug": "21.pichu",
+        "image": "21.ピチュー.png",
+        "rate": 42.16
       },
       {
         "id": "26",
         "name_ja": "ガノンドロフ",
         "slug": "26.ganondorf",
         "image": "26.ガノンドロフ.png",
-        "rate": 41.87
-      },
-      {
-        "id": "16",
-        "name_ja": "クッパ",
-        "slug": "16.bowser",
-        "image": "16.クッパ.png",
-        "rate": 41.85
+        "rate": 41.74
       },
       {
         "id": "60",
         "name_ja": "シュルク",
         "slug": "60.shulk",
         "image": "60.シュルク.png",
-        "rate": 41.76
+        "rate": 41.26
       },
+      {
+        "id": "16",
+        "name_ja": "クッパ",
+        "slug": "16.bowser",
+        "image": "16.クッパ.png",
+        "rate": 41.07
+      }
+    ],
+    "不利": [
       {
         "id": "69",
         "name_ja": "リドリー",
         "slug": "69.ridley",
         "image": "69.リドリー.png",
-        "rate": 40.51
+        "rate": 39.77
       }
-    ],
-    "不利": []
+    ]
   },
   "sub_table": {
     "おすすめ": [
-      {
-        "id": "17",
-        "slug": "17.ice_climber",
-        "image": "17.アイスクライマー.png"
-      },
-      {
-        "id": "14",
-        "slug": "14.peach_daisy",
-        "image": "14.ピーチ_15.デイジー.png"
-      },
-      {
-        "id": "56",
-        "slug": "56.mii_gunner",
-        "image": "56.射撃Mii.png"
-      },
-      {
-        "id": "78",
-        "slug": "78.banjo_and_kazooie",
-        "image": "78.バンジョー＆カズーイ.png"
-      },
-      {
-        "id": "25",
-        "slug": "25.young_link",
-        "image": "25.こどもリンク.png"
-      },
-      {
-        "id": "85",
-        "slug": "85.kazuya",
-        "image": "85.カズヤ.png"
-      },
-      {
-        "id": "39",
-        "slug": "39.diddy_kong",
-        "image": "39.ディディーコング.png"
-      },
-      {
-        "id": "62",
-        "slug": "62.duck_hunt",
-        "image": "62.ダックハント.png"
-      },
-      {
-        "id": "10",
-        "slug": "10.luigi",
-        "image": "10.ルイージ.png"
-      },
       {
         "id": "42",
         "slug": "42.king_dedede",
         "image": "42.デデデ.png"
       },
       {
-        "id": "82",
-        "slug": "82.steve",
-        "image": "82.スティーブ.png"
-      }
-    ],
-    "ややおすすめ": [
-      {
-        "id": "21",
-        "slug": "21.pichu",
-        "image": "21.ピチュー.png"
-      },
-      {
-        "id": "04",
-        "slug": "04.samus_dark_samus",
-        "image": "04.サムス_05.ダークサムス.png"
-      },
-      {
-        "id": "79",
-        "slug": "79.terry",
-        "image": "79.テリー.png"
-      },
-      {
-        "id": "07",
-        "slug": "07.kirby",
-        "image": "07.カービィ.png"
-      },
-      {
-        "id": "54",
-        "slug": "54.mii_brawler",
-        "image": "54.格闘Mii.png"
+        "id": "13",
+        "slug": "13.jigglypuff",
+        "image": "13.プリン.png"
       },
       {
         "id": "75",
@@ -674,44 +603,9 @@
         "image": "75.パックンフラワー.png"
       },
       {
-        "id": "51",
-        "slug": "51.rosalina_luma",
-        "image": "51.ロゼッタ＆チコ.png"
-      },
-      {
-        "id": "45",
-        "slug": "45.rob",
-        "image": "45.ロボット.png"
-      },
-      {
-        "id": "49",
-        "slug": "49.megaman",
-        "image": "49.ロックマン.png"
-      },
-      {
-        "id": "70",
-        "slug": "70.simon_richter",
-        "image": "70.シモン_71.リヒター.png"
-      },
-      {
-        "id": "41",
-        "slug": "41.sonic",
-        "image": "41.ソニック.png"
-      },
-      {
-        "id": "38",
-        "slug": "38.pokemon_trainer",
-        "image": "38.ポケモントレーナー.png"
-      },
-      {
-        "id": "64",
-        "slug": "64.ken",
-        "image": "64.ケン.png"
-      },
-      {
-        "id": "06",
-        "slug": "06.yoshi",
-        "image": "06.ヨッシー.png"
+        "id": "61",
+        "slug": "61.bowser_jr",
+        "image": "61.クッパJr..png"
       },
       {
         "id": "69",
@@ -719,208 +613,36 @@
         "image": "69.リドリー.png"
       },
       {
-        "id": "36",
-        "slug": "36.snake",
-        "image": "36.スネーク.png"
+        "id": "10",
+        "slug": "10.luigi",
+        "image": "10.ルイージ.png"
       },
       {
-        "id": "53",
-        "slug": "53.greninja",
-        "image": "53.ゲッコウガ.png"
-      },
-      {
-        "id": "43",
-        "slug": "43.olimar",
-        "image": "43.ピクミン＆オリマー.png"
-      },
-      {
-        "id": "13",
-        "slug": "13.jigglypuff",
-        "image": "13.プリン.png"
-      }
-    ],
-    "普通": [
-      {
-        "id": "12",
-        "slug": "12.captain_falcon",
-        "image": "12.キャプテン・ファルコン.png"
-      },
-      {
-        "id": "61",
-        "slug": "61.bowser_jr",
-        "image": "61.クッパJr..png"
-      },
-      {
-        "id": "81",
-        "slug": "81.minmin",
-        "image": "81.ミェンミェン.png"
-      },
-      {
-        "id": "30",
-        "slug": "30.mr_game_and_watch",
-        "image": "30.Mr.ゲーム&ウォッチ.png"
-      },
-      {
-        "id": "31",
-        "slug": "31.metaknight",
-        "image": "31.メタナイト.png"
-      },
-      {
-        "id": "48",
-        "slug": "48.villager",
-        "image": "48.むらびと.png"
-      },
-      {
-        "id": "63",
-        "slug": "63.ryu",
-        "image": "63.リュウ.png"
-      },
-      {
-        "id": "35",
-        "slug": "35.wario",
-        "image": "35.ワリオ.png"
-      },
-      {
-        "id": "58",
-        "slug": "58.pacman",
-        "image": "58.パックマン.png"
-      },
-      {
-        "id": "03",
-        "slug": "03.link",
-        "image": "03.リンク.png"
-      },
-      {
-        "id": "50",
-        "slug": "50.wii_fit_trainer",
-        "image": "50.Wii Fit トレーナー.png"
-      },
-      {
-        "id": "68",
-        "slug": "68.inkling",
-        "image": "68.インクリング.png"
-      },
-      {
-        "id": "02",
-        "slug": "02.donkey_kong",
-        "image": "02.ドンキーコング.png"
-      },
-      {
-        "id": "16",
-        "slug": "16.bowser",
-        "image": "16.クッパ.png"
-      },
-      {
-        "id": "67",
-        "slug": "67.bayonetta",
-        "image": "67.ベヨネッタ.png"
-      },
-      {
-        "id": "08",
-        "slug": "08.fox",
-        "image": "08.フォックス.png"
+        "id": "17",
+        "slug": "17.ice_climber",
+        "image": "17.アイスクライマー.png"
       },
       {
         "id": "09",
         "slug": "09.pikachu",
         "image": "09.ピカチュウ.png"
-      },
-      {
-        "id": "26",
-        "slug": "26.ganondorf",
-        "image": "26.ガノンドロフ.png"
-      },
-      {
-        "id": "74",
-        "slug": "74.incineroar",
-        "image": "74.ガオガエン.png"
-      },
-      {
-        "id": "01",
-        "slug": "01.mario",
-        "image": "01.マリオ.png"
-      },
-      {
-        "id": "18",
-        "slug": "18.sheik",
-        "image": "18.シーク.png"
-      },
-      {
-        "id": "20",
-        "slug": "20.dr_mario",
-        "image": "20.ドクターマリオ.png"
-      },
-      {
-        "id": "46",
-        "slug": "46.toon_link",
-        "image": "46.トゥーンリンク.png"
-      },
-      {
-        "id": "52",
-        "slug": "52.little_mac",
-        "image": "52.リトルマック.png"
-      },
-      {
-        "id": "11",
-        "slug": "11.ness",
-        "image": "11.ネス.png"
-      },
-      {
-        "id": "59",
-        "slug": "59.robin",
-        "image": "59.ルフレ.png"
-      },
-      {
-        "id": "47",
-        "slug": "47.wolf",
-        "image": "47.ウルフ.png"
-      },
-      {
-        "id": "72",
-        "slug": "72.king_k_rool",
-        "image": "72.キングクルール.png"
-      },
-      {
-        "id": "22",
-        "slug": "22.falco",
-        "image": "22.ファルコ.png"
-      },
-      {
-        "id": "60",
-        "slug": "60.shulk",
-        "image": "60.シュルク.png"
-      },
-      {
-        "id": "73",
-        "slug": "73.isabelle",
-        "image": "73.しずえ.png"
-      },
-      {
-        "id": "86",
-        "slug": "86.sora",
-        "image": "86.ソラ.png"
       }
     ],
-    "おすすめしない": [
+    "ややおすすめ": [
       {
-        "id": "27",
-        "slug": "27.mewtwo",
-        "image": "27.ミュウツー.png"
+        "id": "04",
+        "slug": "04.samus_dark_samus",
+        "image": "04.サムス_05.ダークサムス.png"
       },
       {
-        "id": "37",
-        "slug": "37.ike",
-        "image": "37.アイク.png"
+        "id": "21",
+        "slug": "21.pichu",
+        "image": "21.ピチュー.png"
       },
       {
-        "id": "44",
-        "slug": "44.lucario",
-        "image": "44.ルカリオ.png"
-      },
-      {
-        "id": "55",
-        "slug": "55.mii_swordfighter",
-        "image": "55.剣術Mii.png"
+        "id": "56",
+        "slug": "56.mii_gunner",
+        "image": "56.射撃Mii.png"
       },
       {
         "id": "40",
@@ -928,9 +650,228 @@
         "image": "40.リュカ.png"
       },
       {
+        "id": "45",
+        "slug": "45.rob",
+        "image": "45.ロボット.png"
+      },
+      {
+        "id": "68",
+        "slug": "68.inkling",
+        "image": "68.インクリング.png"
+      },
+      {
+        "id": "14",
+        "slug": "14.peach_daisy",
+        "image": "14.ピーチ_15.デイジー.png"
+      },
+      {
+        "id": "78",
+        "slug": "78.banjo_and_kazooie",
+        "image": "78.バンジョー＆カズーイ.png"
+      },
+      {
+        "id": "53",
+        "slug": "53.greninja",
+        "image": "53.ゲッコウガ.png"
+      },
+      {
+        "id": "07",
+        "slug": "07.kirby",
+        "image": "07.カービィ.png"
+      }
+    ],
+    "普通": [
+      {
+        "id": "41",
+        "slug": "41.sonic",
+        "image": "41.ソニック.png"
+      },
+      {
+        "id": "36",
+        "slug": "36.snake",
+        "image": "36.スネーク.png"
+      },
+      {
+        "id": "48",
+        "slug": "48.villager",
+        "image": "48.むらびと.png"
+      },
+      {
+        "id": "86",
+        "slug": "86.sora",
+        "image": "86.ソラ.png"
+      },
+      {
+        "id": "82",
+        "slug": "82.steve",
+        "image": "82.スティーブ.png"
+      },
+      {
+        "id": "59",
+        "slug": "59.robin",
+        "image": "59.ルフレ.png"
+      },
+      {
+        "id": "39",
+        "slug": "39.diddy_kong",
+        "image": "39.ディディーコング.png"
+      },
+      {
+        "id": "11",
+        "slug": "11.ness",
+        "image": "11.ネス.png"
+      },
+      {
+        "id": "35",
+        "slug": "35.wario",
+        "image": "35.ワリオ.png"
+      },
+      {
+        "id": "18",
+        "slug": "18.sheik",
+        "image": "18.シーク.png"
+      },
+      {
+        "id": "62",
+        "slug": "62.duck_hunt",
+        "image": "62.ダックハント.png"
+      },
+      {
+        "id": "49",
+        "slug": "49.megaman",
+        "image": "49.ロックマン.png"
+      },
+      {
+        "id": "64",
+        "slug": "64.ken",
+        "image": "64.ケン.png"
+      },
+      {
+        "id": "30",
+        "slug": "30.mr_game_and_watch",
+        "image": "30.Mr.ゲーム&ウォッチ.png"
+      },
+      {
+        "id": "38",
+        "slug": "38.pokemon_trainer",
+        "image": "38.ポケモントレーナー.png"
+      },
+      {
+        "id": "06",
+        "slug": "06.yoshi",
+        "image": "06.ヨッシー.png"
+      },
+      {
+        "id": "85",
+        "slug": "85.kazuya",
+        "image": "85.カズヤ.png"
+      },
+      {
+        "id": "12",
+        "slug": "12.captain_falcon",
+        "image": "12.キャプテン・ファルコン.png"
+      },
+      {
+        "id": "70",
+        "slug": "70.simon_richter",
+        "image": "70.シモン_71.リヒター.png"
+      }
+    ],
+    "おすすめしない": [
+      {
+        "id": "31",
+        "slug": "31.metaknight",
+        "image": "31.メタナイト.png"
+      },
+      {
+        "id": "16",
+        "slug": "16.bowser",
+        "image": "16.クッパ.png"
+      },
+      {
+        "id": "27",
+        "slug": "27.mewtwo",
+        "image": "27.ミュウツー.png"
+      },
+      {
+        "id": "44",
+        "slug": "44.lucario",
+        "image": "44.ルカリオ.png"
+      },
+      {
+        "id": "72",
+        "slug": "72.king_k_rool",
+        "image": "72.キングクルール.png"
+      },
+      {
+        "id": "51",
+        "slug": "51.rosalina_luma",
+        "image": "51.ロゼッタ＆チコ.png"
+      },
+      {
+        "id": "67",
+        "slug": "67.bayonetta",
+        "image": "67.ベヨネッタ.png"
+      },
+      {
+        "id": "25",
+        "slug": "25.young_link",
+        "image": "25.こどもリンク.png"
+      },
+      {
+        "id": "02",
+        "slug": "02.donkey_kong",
+        "image": "02.ドンキーコング.png"
+      },
+      {
+        "id": "03",
+        "slug": "03.link",
+        "image": "03.リンク.png"
+      },
+      {
+        "id": "58",
+        "slug": "58.pacman",
+        "image": "58.パックマン.png"
+      },
+      {
+        "id": "54",
+        "slug": "54.mii_brawler",
+        "image": "54.格闘Mii.png"
+      },
+      {
+        "id": "01",
+        "slug": "01.mario",
+        "image": "01.マリオ.png"
+      },
+      {
         "id": "32",
         "slug": "32.pit_dark_pit",
         "image": "32.ピット_33.ブラックピット.png"
+      },
+      {
+        "id": "26",
+        "slug": "26.ganondorf",
+        "image": "26.ガノンドロフ.png"
+      },
+      {
+        "id": "22",
+        "slug": "22.falco",
+        "image": "22.ファルコ.png"
+      },
+      {
+        "id": "63",
+        "slug": "63.ryu",
+        "image": "63.リュウ.png"
+      },
+      {
+        "id": "74",
+        "slug": "74.incineroar",
+        "image": "74.ガオガエン.png"
+      },
+      {
+        "id": "08",
+        "slug": "08.fox",
+        "image": "08.フォックス.png"
       },
       {
         "id": "57",
@@ -938,9 +879,24 @@
         "image": "57.パルテナ.png"
       },
       {
-        "id": "77",
-        "slug": "77.hero",
-        "image": "77.勇者.png"
+        "id": "80",
+        "slug": "80.byleth",
+        "image": "80.ベレトス.png"
+      },
+      {
+        "id": "81",
+        "slug": "81.minmin",
+        "image": "81.ミェンミェン.png"
+      },
+      {
+        "id": "50",
+        "slug": "50.wii_fit_trainer",
+        "image": "50.Wii Fit トレーナー.png"
+      },
+      {
+        "id": "43",
+        "slug": "43.olimar",
+        "image": "43.ピクミン＆オリマー.png"
       },
       {
         "id": "19",
@@ -948,9 +904,66 @@
         "image": "19.ゼルダ.png"
       },
       {
+        "id": "79",
+        "slug": "79.terry",
+        "image": "79.テリー.png"
+      },
+      {
+        "id": "52",
+        "slug": "52.little_mac",
+        "image": "52.リトルマック.png"
+      },
+      {
+        "id": "73",
+        "slug": "73.isabelle",
+        "image": "73.しずえ.png"
+      }
+    ],
+    "絶対にやめたほうがいい": [
+      {
+        "id": "46",
+        "slug": "46.toon_link",
+        "image": "46.トゥーンリンク.png"
+      },
+      {
+        "id": "55",
+        "slug": "55.mii_swordfighter",
+        "image": "55.剣術Mii.png"
+      },
+      {
+        "id": "60",
+        "slug": "60.shulk",
+        "image": "60.シュルク.png"
+      },
+      {
+        "id": "76",
+        "slug": "76.joker",
+        "image": "76.ジョーカー.png"
+      },
+      {
         "id": "28",
         "slug": "28.roy",
         "image": "28.ロイ.png"
+      },
+      {
+        "id": "34",
+        "slug": "34.zero_suit_samus",
+        "image": "34.ゼロスーツサムス.png"
+      },
+      {
+        "id": "37",
+        "slug": "37.ike",
+        "image": "37.アイク.png"
+      },
+      {
+        "id": "47",
+        "slug": "47.wolf",
+        "image": "47.ウルフ.png"
+      },
+      {
+        "id": "20",
+        "slug": "20.dr_mario",
+        "image": "20.ドクターマリオ.png"
       },
       {
         "id": "29",
@@ -958,41 +971,9 @@
         "image": "29.クロム.png"
       },
       {
-        "id": "34",
-        "slug": "34.zero_suit_samus",
-        "image": "34.ゼロスーツサムス.png"
-      }
-    ],
-    "絶対にやめたほうがいい": [
-      {
-        "id": "66",
-        "slug": "66.corrin",
-        "image": "66.カムイ.png"
-      },
-      {
-        "id": "24",
-        "slug": "24.lucina",
-        "image": "24.ルキナ.png"
-      },
-      {
-        "id": "84",
-        "slug": "84.homura",
-        "image": "84.ホムヒカ.png"
-      },
-      {
         "id": "83",
         "slug": "83.sephiroth",
         "image": "83.セフィロス.png"
-      },
-      {
-        "id": "80",
-        "slug": "80.byleth",
-        "image": "80.ベレトス.png"
-      },
-      {
-        "id": "65",
-        "slug": "65.cloud",
-        "image": "65.クラウド.png"
       },
       {
         "id": "23",
@@ -1000,9 +981,29 @@
         "image": "23.マルス.png"
       },
       {
-        "id": "76",
-        "slug": "76.joker",
-        "image": "76.ジョーカー.png"
+        "id": "24",
+        "slug": "24.lucina",
+        "image": "24.ルキナ.png"
+      },
+      {
+        "id": "66",
+        "slug": "66.corrin",
+        "image": "66.カムイ.png"
+      },
+      {
+        "id": "77",
+        "slug": "77.hero",
+        "image": "77.勇者.png"
+      },
+      {
+        "id": "65",
+        "slug": "65.cloud",
+        "image": "65.クラウド.png"
+      },
+      {
+        "id": "84",
+        "slug": "84.homura",
+        "image": "84.ホムヒカ.png"
       }
     ]
   },
@@ -1076,7 +1077,9 @@
       "match_count": 4809,
       "win_count": 2534,
       "win_rate": "52.69%",
-      "raw_rate": 52.69
+      "adj_win_rate": "52.79%",
+      "raw_rate": 52.69,
+      "adj_rate": 52.79
     },
     {
       "enemy_id": "02",
@@ -1085,7 +1088,9 @@
       "match_count": 8079,
       "win_count": 3480,
       "win_rate": "43.07%",
-      "raw_rate": 43.07
+      "adj_win_rate": "43.72%",
+      "raw_rate": 43.07,
+      "adj_rate": 43.72
     },
     {
       "enemy_id": "03",
@@ -1094,7 +1099,9 @@
       "match_count": 4656,
       "win_count": 2347,
       "win_rate": "50.41%",
-      "raw_rate": 50.41
+      "adj_win_rate": "49.85%",
+      "raw_rate": 50.41,
+      "adj_rate": 49.85
     },
     {
       "enemy_id": "04",
@@ -1103,7 +1110,9 @@
       "match_count": 7863,
       "win_count": 3983,
       "win_rate": "50.65%",
-      "raw_rate": 50.65
+      "adj_win_rate": "51.79%",
+      "raw_rate": 50.65,
+      "adj_rate": 51.79
     },
     {
       "enemy_id": "06",
@@ -1112,7 +1121,9 @@
       "match_count": 6424,
       "win_count": 3256,
       "win_rate": "50.68%",
-      "raw_rate": 50.68
+      "adj_win_rate": "50.39%",
+      "raw_rate": 50.68,
+      "adj_rate": 50.39
     },
     {
       "enemy_id": "07",
@@ -1121,7 +1132,9 @@
       "match_count": 2146,
       "win_count": 1036,
       "win_rate": "48.28%",
-      "raw_rate": 48.28
+      "adj_win_rate": "47.63%",
+      "raw_rate": 48.28,
+      "adj_rate": 47.63
     },
     {
       "enemy_id": "08",
@@ -1130,7 +1143,9 @@
       "match_count": 3167,
       "win_count": 1454,
       "win_rate": "45.91%",
-      "raw_rate": 45.91
+      "adj_win_rate": "46.45%",
+      "raw_rate": 45.91,
+      "adj_rate": 46.45
     },
     {
       "enemy_id": "09",
@@ -1139,16 +1154,20 @@
       "match_count": 3225,
       "win_count": 1633,
       "win_rate": "50.64%",
-      "raw_rate": 50.64
+      "adj_win_rate": "49.31%",
+      "raw_rate": 50.64,
+      "adj_rate": 49.31
     },
     {
       "enemy_id": "10",
       "enemy_name": "ルイージ",
       "enemy_image": "10.ルイージ.png",
-      "match_count": 5397,
+      "match_count": 5391,
       "win_count": 2692,
-      "win_rate": "49.88%",
-      "raw_rate": 49.88
+      "win_rate": "49.94%",
+      "adj_win_rate": "50.78%",
+      "raw_rate": 49.94,
+      "adj_rate": 50.78
     },
     {
       "enemy_id": "11",
@@ -1157,7 +1176,9 @@
       "match_count": 5798,
       "win_count": 3094,
       "win_rate": "53.36%",
-      "raw_rate": 53.36
+      "adj_win_rate": "52.03%",
+      "raw_rate": 53.36,
+      "adj_rate": 52.03
     },
     {
       "enemy_id": "12",
@@ -1166,7 +1187,9 @@
       "match_count": 5378,
       "win_count": 2407,
       "win_rate": "44.76%",
-      "raw_rate": 44.76
+      "adj_win_rate": "44.69%",
+      "raw_rate": 44.76,
+      "adj_rate": 44.69
     },
     {
       "enemy_id": "13",
@@ -1175,7 +1198,9 @@
       "match_count": 1887,
       "win_count": 963,
       "win_rate": "51.03%",
-      "raw_rate": 51.03
+      "adj_win_rate": "49.51%",
+      "raw_rate": 51.03,
+      "adj_rate": 49.51
     },
     {
       "enemy_id": "14",
@@ -1184,7 +1209,9 @@
       "match_count": 1692,
       "win_count": 838,
       "win_rate": "49.53%",
-      "raw_rate": 49.53
+      "adj_win_rate": "52.11%",
+      "raw_rate": 49.53,
+      "adj_rate": 52.11
     },
     {
       "enemy_id": "16",
@@ -1193,7 +1220,9 @@
       "match_count": 3572,
       "win_count": 1495,
       "win_rate": "41.85%",
-      "raw_rate": 41.85
+      "adj_win_rate": "41.07%",
+      "raw_rate": 41.85,
+      "adj_rate": 41.07
     },
     {
       "enemy_id": "17",
@@ -1202,7 +1231,9 @@
       "match_count": 3419,
       "win_count": 1926,
       "win_rate": "56.33%",
-      "raw_rate": 56.33
+      "adj_win_rate": "56.94%",
+      "raw_rate": 56.33,
+      "adj_rate": 56.94
     },
     {
       "enemy_id": "18",
@@ -1211,7 +1242,9 @@
       "match_count": 1295,
       "win_count": 585,
       "win_rate": "45.17%",
-      "raw_rate": 45.17
+      "adj_win_rate": "44.54%",
+      "raw_rate": 45.17,
+      "adj_rate": 44.54
     },
     {
       "enemy_id": "19",
@@ -1220,7 +1253,9 @@
       "match_count": 3785,
       "win_count": 2042,
       "win_rate": "53.95%",
-      "raw_rate": 53.95
+      "adj_win_rate": "53.26%",
+      "raw_rate": 53.95,
+      "adj_rate": 53.26
     },
     {
       "enemy_id": "20",
@@ -1229,7 +1264,9 @@
       "match_count": 1337,
       "win_count": 717,
       "win_rate": "53.63%",
-      "raw_rate": 53.63
+      "adj_win_rate": "53.62%",
+      "raw_rate": 53.63,
+      "adj_rate": 53.62
     },
     {
       "enemy_id": "21",
@@ -1238,7 +1275,9 @@
       "match_count": 1374,
       "win_count": 611,
       "win_rate": "44.47%",
-      "raw_rate": 44.47
+      "adj_win_rate": "42.16%",
+      "raw_rate": 44.47,
+      "adj_rate": 42.16
     },
     {
       "enemy_id": "22",
@@ -1247,7 +1286,9 @@
       "match_count": 6805,
       "win_count": 3380,
       "win_rate": "49.67%",
-      "raw_rate": 49.67
+      "adj_win_rate": "48.98%",
+      "raw_rate": 49.67,
+      "adj_rate": 48.98
     },
     {
       "enemy_id": "23",
@@ -1256,7 +1297,9 @@
       "match_count": 1115,
       "win_count": 568,
       "win_rate": "50.94%",
-      "raw_rate": 50.94
+      "adj_win_rate": "47.42%",
+      "raw_rate": 50.94,
+      "adj_rate": 47.42
     },
     {
       "enemy_id": "24",
@@ -1265,7 +1308,9 @@
       "match_count": 3204,
       "win_count": 1547,
       "win_rate": "48.28%",
-      "raw_rate": 48.28
+      "adj_win_rate": "45.64%",
+      "raw_rate": 48.28,
+      "adj_rate": 45.64
     },
     {
       "enemy_id": "25",
@@ -1274,7 +1319,9 @@
       "match_count": 1760,
       "win_count": 936,
       "win_rate": "53.18%",
-      "raw_rate": 53.18
+      "adj_win_rate": "53.86%",
+      "raw_rate": 53.18,
+      "adj_rate": 53.86
     },
     {
       "enemy_id": "26",
@@ -1283,7 +1330,9 @@
       "match_count": 6331,
       "win_count": 2651,
       "win_rate": "41.87%",
-      "raw_rate": 41.87
+      "adj_win_rate": "41.74%",
+      "raw_rate": 41.87,
+      "adj_rate": 41.74
     },
     {
       "enemy_id": "27",
@@ -1292,7 +1341,9 @@
       "match_count": 2291,
       "win_count": 1122,
       "win_rate": "48.97%",
-      "raw_rate": 48.97
+      "adj_win_rate": "48.81%",
+      "raw_rate": 48.97,
+      "adj_rate": 48.81
     },
     {
       "enemy_id": "28",
@@ -1301,7 +1352,9 @@
       "match_count": 3493,
       "win_count": 1713,
       "win_rate": "49.04%",
-      "raw_rate": 49.04
+      "adj_win_rate": "49.12%",
+      "raw_rate": 49.04,
+      "adj_rate": 49.12
     },
     {
       "enemy_id": "29",
@@ -1310,7 +1363,9 @@
       "match_count": 1416,
       "win_count": 671,
       "win_rate": "47.39%",
-      "raw_rate": 47.39
+      "adj_win_rate": "47.19%",
+      "raw_rate": 47.39,
+      "adj_rate": 47.19
     },
     {
       "enemy_id": "30",
@@ -1319,7 +1374,9 @@
       "match_count": 5391,
       "win_count": 3059,
       "win_rate": "56.74%",
-      "raw_rate": 56.74
+      "adj_win_rate": "56.23%",
+      "raw_rate": 56.74,
+      "adj_rate": 56.23
     },
     {
       "enemy_id": "31",
@@ -1328,7 +1385,9 @@
       "match_count": 3173,
       "win_count": 1588,
       "win_rate": "50.05%",
-      "raw_rate": 50.05
+      "adj_win_rate": "51.17%",
+      "raw_rate": 50.05,
+      "adj_rate": 51.17
     },
     {
       "enemy_id": "32",
@@ -1337,7 +1396,9 @@
       "match_count": 3234,
       "win_count": 1549,
       "win_rate": "47.90%",
-      "raw_rate": 47.9
+      "adj_win_rate": "49.31%",
+      "raw_rate": 47.9,
+      "adj_rate": 49.31
     },
     {
       "enemy_id": "34",
@@ -1346,7 +1407,9 @@
       "match_count": 2813,
       "win_count": 1574,
       "win_rate": "55.95%",
-      "raw_rate": 55.95
+      "adj_win_rate": "55.15%",
+      "raw_rate": 55.95,
+      "adj_rate": 55.15
     },
     {
       "enemy_id": "35",
@@ -1355,7 +1418,9 @@
       "match_count": 2182,
       "win_count": 1148,
       "win_rate": "52.61%",
-      "raw_rate": 52.61
+      "adj_win_rate": "52.43%",
+      "raw_rate": 52.61,
+      "adj_rate": 52.43
     },
     {
       "enemy_id": "36",
@@ -1364,7 +1429,9 @@
       "match_count": 10177,
       "win_count": 5191,
       "win_rate": "51.01%",
-      "raw_rate": 51.01
+      "adj_win_rate": "53.09%",
+      "raw_rate": 51.01,
+      "adj_rate": 53.09
     },
     {
       "enemy_id": "37",
@@ -1373,7 +1440,9 @@
       "match_count": 3958,
       "win_count": 1889,
       "win_rate": "47.73%",
-      "raw_rate": 47.73
+      "adj_win_rate": "49.12%",
+      "raw_rate": 47.73,
+      "adj_rate": 49.12
     },
     {
       "enemy_id": "38",
@@ -1382,7 +1451,9 @@
       "match_count": 4032,
       "win_count": 1788,
       "win_rate": "44.35%",
-      "raw_rate": 44.35
+      "adj_win_rate": "43.78%",
+      "raw_rate": 44.35,
+      "adj_rate": 43.78
     },
     {
       "enemy_id": "39",
@@ -1391,7 +1462,9 @@
       "match_count": 3226,
       "win_count": 1508,
       "win_rate": "46.75%",
-      "raw_rate": 46.75
+      "adj_win_rate": "47.93%",
+      "raw_rate": 46.75,
+      "adj_rate": 47.93
     },
     {
       "enemy_id": "40",
@@ -1400,7 +1473,9 @@
       "match_count": 3423,
       "win_count": 1698,
       "win_rate": "49.61%",
-      "raw_rate": 49.61
+      "adj_win_rate": "47.33%",
+      "raw_rate": 49.61,
+      "adj_rate": 47.33
     },
     {
       "enemy_id": "41",
@@ -1409,7 +1484,9 @@
       "match_count": 5145,
       "win_count": 2695,
       "win_rate": "52.38%",
-      "raw_rate": 52.38
+      "adj_win_rate": "52.06%",
+      "raw_rate": 52.38,
+      "adj_rate": 52.06
     },
     {
       "enemy_id": "42",
@@ -1418,7 +1495,9 @@
       "match_count": 4670,
       "win_count": 2196,
       "win_rate": "47.02%",
-      "raw_rate": 47.02
+      "adj_win_rate": "47.63%",
+      "raw_rate": 47.02,
+      "adj_rate": 47.63
     },
     {
       "enemy_id": "43",
@@ -1427,7 +1506,9 @@
       "match_count": 1695,
       "win_count": 901,
       "win_rate": "53.16%",
-      "raw_rate": 53.16
+      "adj_win_rate": "50.21%",
+      "raw_rate": 53.16,
+      "adj_rate": 50.21
     },
     {
       "enemy_id": "44",
@@ -1436,7 +1517,9 @@
       "match_count": 1690,
       "win_count": 848,
       "win_rate": "50.18%",
-      "raw_rate": 50.18
+      "adj_win_rate": "48.44%",
+      "raw_rate": 50.18,
+      "adj_rate": 48.44
     },
     {
       "enemy_id": "45",
@@ -1445,7 +1528,9 @@
       "match_count": 10393,
       "win_count": 5264,
       "win_rate": "50.65%",
-      "raw_rate": 50.65
+      "adj_win_rate": "49.91%",
+      "raw_rate": 50.65,
+      "adj_rate": 49.91
     },
     {
       "enemy_id": "46",
@@ -1454,7 +1539,9 @@
       "match_count": 3087,
       "win_count": 1802,
       "win_rate": "58.37%",
-      "raw_rate": 58.37
+      "adj_win_rate": "57.91%",
+      "raw_rate": 58.37,
+      "adj_rate": 57.91
     },
     {
       "enemy_id": "47",
@@ -1463,7 +1550,9 @@
       "match_count": 4283,
       "win_count": 2022,
       "win_rate": "47.21%",
-      "raw_rate": 47.21
+      "adj_win_rate": "44.95%",
+      "raw_rate": 47.21,
+      "adj_rate": 44.95
     },
     {
       "enemy_id": "48",
@@ -1472,7 +1561,9 @@
       "match_count": 2527,
       "win_count": 1474,
       "win_rate": "58.33%",
-      "raw_rate": 58.33
+      "adj_win_rate": "56.61%",
+      "raw_rate": 58.33,
+      "adj_rate": 56.61
     },
     {
       "enemy_id": "49",
@@ -1481,7 +1572,9 @@
       "match_count": 2745,
       "win_count": 1368,
       "win_rate": "49.84%",
-      "raw_rate": 49.84
+      "adj_win_rate": "51.78%",
+      "raw_rate": 49.84,
+      "adj_rate": 51.78
     },
     {
       "enemy_id": "50",
@@ -1490,7 +1583,9 @@
       "match_count": 4026,
       "win_count": 2124,
       "win_rate": "52.76%",
-      "raw_rate": 52.76
+      "adj_win_rate": "53.44%",
+      "raw_rate": 52.76,
+      "adj_rate": 53.44
     },
     {
       "enemy_id": "51",
@@ -1499,7 +1594,9 @@
       "match_count": 1511,
       "win_count": 761,
       "win_rate": "50.36%",
-      "raw_rate": 50.36
+      "adj_win_rate": "52.60%",
+      "raw_rate": 50.36,
+      "adj_rate": 52.6
     },
     {
       "enemy_id": "52",
@@ -1508,7 +1605,9 @@
       "match_count": 3835,
       "win_count": 1986,
       "win_rate": "51.79%",
-      "raw_rate": 51.79
+      "adj_win_rate": "52.02%",
+      "raw_rate": 51.79,
+      "adj_rate": 52.02
     },
     {
       "enemy_id": "53",
@@ -1517,7 +1616,9 @@
       "match_count": 6253,
       "win_count": 2876,
       "win_rate": "45.99%",
-      "raw_rate": 45.99
+      "adj_win_rate": "47.21%",
+      "raw_rate": 45.99,
+      "adj_rate": 47.21
     },
     {
       "enemy_id": "54",
@@ -1526,7 +1627,9 @@
       "match_count": 1802,
       "win_count": 866,
       "win_rate": "48.06%",
-      "raw_rate": 48.06
+      "adj_win_rate": "48.06%",
+      "raw_rate": 48.06,
+      "adj_rate": 48.06
     },
     {
       "enemy_id": "55",
@@ -1535,7 +1638,9 @@
       "match_count": 1682,
       "win_count": 934,
       "win_rate": "55.53%",
-      "raw_rate": 55.53
+      "adj_win_rate": "53.85%",
+      "raw_rate": 55.53,
+      "adj_rate": 53.85
     },
     {
       "enemy_id": "56",
@@ -1544,7 +1649,9 @@
       "match_count": 1382,
       "win_count": 653,
       "win_rate": "47.25%",
-      "raw_rate": 47.25
+      "adj_win_rate": "48.64%",
+      "raw_rate": 47.25,
+      "adj_rate": 48.64
     },
     {
       "enemy_id": "57",
@@ -1553,7 +1660,9 @@
       "match_count": 5171,
       "win_count": 2597,
       "win_rate": "50.22%",
-      "raw_rate": 50.22
+      "adj_win_rate": "49.78%",
+      "raw_rate": 50.22,
+      "adj_rate": 49.78
     },
     {
       "enemy_id": "58",
@@ -1562,7 +1671,9 @@
       "match_count": 4091,
       "win_count": 2130,
       "win_rate": "52.07%",
-      "raw_rate": 52.07
+      "adj_win_rate": "52.18%",
+      "raw_rate": 52.07,
+      "adj_rate": 52.18
     },
     {
       "enemy_id": "59",
@@ -1571,7 +1682,9 @@
       "match_count": 5791,
       "win_count": 2815,
       "win_rate": "48.61%",
-      "raw_rate": 48.61
+      "adj_win_rate": "48.89%",
+      "raw_rate": 48.61,
+      "adj_rate": 48.89
     },
     {
       "enemy_id": "60",
@@ -1580,7 +1693,9 @@
       "match_count": 3585,
       "win_count": 1497,
       "win_rate": "41.76%",
-      "raw_rate": 41.76
+      "adj_win_rate": "41.26%",
+      "raw_rate": 41.76,
+      "adj_rate": 41.26
     },
     {
       "enemy_id": "61",
@@ -1589,7 +1704,9 @@
       "match_count": 4340,
       "win_count": 2357,
       "win_rate": "54.31%",
-      "raw_rate": 54.31
+      "adj_win_rate": "54.66%",
+      "raw_rate": 54.31,
+      "adj_rate": 54.66
     },
     {
       "enemy_id": "62",
@@ -1598,7 +1715,9 @@
       "match_count": 1991,
       "win_count": 1166,
       "win_rate": "58.56%",
-      "raw_rate": 58.56
+      "adj_win_rate": "59.96%",
+      "raw_rate": 58.56,
+      "adj_rate": 59.96
     },
     {
       "enemy_id": "63",
@@ -1607,7 +1726,9 @@
       "match_count": 1691,
       "win_count": 829,
       "win_rate": "49.02%",
-      "raw_rate": 49.02
+      "adj_win_rate": "51.07%",
+      "raw_rate": 49.02,
+      "adj_rate": 51.07
     },
     {
       "enemy_id": "64",
@@ -1616,7 +1737,9 @@
       "match_count": 3680,
       "win_count": 1652,
       "win_rate": "44.89%",
-      "raw_rate": 44.89
+      "adj_win_rate": "43.52%",
+      "raw_rate": 44.89,
+      "adj_rate": 43.52
     },
     {
       "enemy_id": "65",
@@ -1625,7 +1748,9 @@
       "match_count": 6484,
       "win_count": 3288,
       "win_rate": "50.71%",
-      "raw_rate": 50.71
+      "adj_win_rate": "49.45%",
+      "raw_rate": 50.71,
+      "adj_rate": 49.45
     },
     {
       "enemy_id": "66",
@@ -1634,7 +1759,9 @@
       "match_count": 2963,
       "win_count": 1619,
       "win_rate": "54.64%",
-      "raw_rate": 54.64
+      "adj_win_rate": "53.44%",
+      "raw_rate": 54.64,
+      "adj_rate": 53.44
     },
     {
       "enemy_id": "67",
@@ -1643,7 +1770,9 @@
       "match_count": 5141,
       "win_count": 2735,
       "win_rate": "53.20%",
-      "raw_rate": 53.2
+      "adj_win_rate": "51.97%",
+      "raw_rate": 53.2,
+      "adj_rate": 51.97
     },
     {
       "enemy_id": "68",
@@ -1652,7 +1781,9 @@
       "match_count": 3347,
       "win_count": 1740,
       "win_rate": "51.99%",
-      "raw_rate": 51.99
+      "adj_win_rate": "50.95%",
+      "raw_rate": 51.99,
+      "adj_rate": 50.95
     },
     {
       "enemy_id": "69",
@@ -1661,7 +1792,9 @@
       "match_count": 4428,
       "win_count": 1794,
       "win_rate": "40.51%",
-      "raw_rate": 40.51
+      "adj_win_rate": "39.77%",
+      "raw_rate": 40.51,
+      "adj_rate": 39.77
     },
     {
       "enemy_id": "70",
@@ -1670,7 +1803,9 @@
       "match_count": 2805,
       "win_count": 1544,
       "win_rate": "55.04%",
-      "raw_rate": 55.04
+      "adj_win_rate": "58.16%",
+      "raw_rate": 55.04,
+      "adj_rate": 58.16
     },
     {
       "enemy_id": "72",
@@ -1679,7 +1814,9 @@
       "match_count": 2474,
       "win_count": 1143,
       "win_rate": "46.20%",
-      "raw_rate": 46.2
+      "adj_win_rate": "46.86%",
+      "raw_rate": 46.2,
+      "adj_rate": 46.86
     },
     {
       "enemy_id": "73",
@@ -1688,7 +1825,9 @@
       "match_count": 1902,
       "win_count": 1081,
       "win_rate": "56.83%",
-      "raw_rate": 56.83
+      "adj_win_rate": "56.44%",
+      "raw_rate": 56.83,
+      "adj_rate": 56.44
     },
     {
       "enemy_id": "74",
@@ -1697,7 +1836,9 @@
       "match_count": 2519,
       "win_count": 1182,
       "win_rate": "46.92%",
-      "raw_rate": 46.92
+      "adj_win_rate": "46.86%",
+      "raw_rate": 46.92,
+      "adj_rate": 46.86
     },
     {
       "enemy_id": "75",
@@ -1706,7 +1847,9 @@
       "match_count": 2220,
       "win_count": 1044,
       "win_rate": "47.03%",
-      "raw_rate": 47.03
+      "adj_win_rate": "46.44%",
+      "raw_rate": 47.03,
+      "adj_rate": 46.44
     },
     {
       "enemy_id": "76",
@@ -1715,7 +1858,9 @@
       "match_count": 5315,
       "win_count": 2481,
       "win_rate": "46.68%",
-      "raw_rate": 46.68
+      "adj_win_rate": "45.92%",
+      "raw_rate": 46.68,
+      "adj_rate": 45.92
     },
     {
       "enemy_id": "77",
@@ -1724,7 +1869,9 @@
       "match_count": 6381,
       "win_count": 3214,
       "win_rate": "50.37%",
-      "raw_rate": 50.37
+      "adj_win_rate": "51.48%",
+      "raw_rate": 50.37,
+      "adj_rate": 51.48
     },
     {
       "enemy_id": "78",
@@ -1733,7 +1880,9 @@
       "match_count": 3112,
       "win_count": 1659,
       "win_rate": "53.31%",
-      "raw_rate": 53.31
+      "adj_win_rate": "55.58%",
+      "raw_rate": 53.31,
+      "adj_rate": 55.58
     },
     {
       "enemy_id": "79",
@@ -1742,7 +1891,9 @@
       "match_count": 5229,
       "win_count": 2591,
       "win_rate": "49.55%",
-      "raw_rate": 49.55
+      "adj_win_rate": "49.24%",
+      "raw_rate": 49.55,
+      "adj_rate": 49.24
     },
     {
       "enemy_id": "80",
@@ -1751,7 +1902,9 @@
       "match_count": 4111,
       "win_count": 1793,
       "win_rate": "43.61%",
-      "raw_rate": 43.61
+      "adj_win_rate": "43.18%",
+      "raw_rate": 43.61,
+      "adj_rate": 43.18
     },
     {
       "enemy_id": "81",
@@ -1760,7 +1913,9 @@
       "match_count": 9916,
       "win_count": 4160,
       "win_rate": "41.95%",
-      "raw_rate": 41.95
+      "adj_win_rate": "43.16%",
+      "raw_rate": 41.95,
+      "adj_rate": 43.16
     },
     {
       "enemy_id": "82",
@@ -1769,7 +1924,9 @@
       "match_count": 11885,
       "win_count": 6417,
       "win_rate": "53.99%",
-      "raw_rate": 53.99
+      "adj_win_rate": "54.24%",
+      "raw_rate": 53.99,
+      "adj_rate": 54.24
     },
     {
       "enemy_id": "83",
@@ -1778,7 +1935,9 @@
       "match_count": 5186,
       "win_count": 2620,
       "win_rate": "50.52%",
-      "raw_rate": 50.52
+      "adj_win_rate": "51.67%",
+      "raw_rate": 50.52,
+      "adj_rate": 51.67
     },
     {
       "enemy_id": "84",
@@ -1787,7 +1946,9 @@
       "match_count": 8398,
       "win_count": 4199,
       "win_rate": "50.00%",
-      "raw_rate": 50.0
+      "adj_win_rate": "50.00%",
+      "raw_rate": 50.0,
+      "adj_rate": 50.0
     },
     {
       "enemy_id": "85",
@@ -1796,7 +1957,9 @@
       "match_count": 11121,
       "win_count": 5694,
       "win_rate": "51.20%",
-      "raw_rate": 51.2
+      "adj_win_rate": "51.57%",
+      "raw_rate": 51.2,
+      "adj_rate": 51.57
     },
     {
       "enemy_id": "86",
@@ -1805,7 +1968,9 @@
       "match_count": 4186,
       "win_count": 2334,
       "win_rate": "55.76%",
-      "raw_rate": 55.76
+      "adj_win_rate": "52.63%",
+      "raw_rate": 55.76,
+      "adj_rate": 52.63
     }
   ]
 }

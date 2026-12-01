@@ -39,7 +39,7 @@
   <!--スマホ用の画面設定-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="./css/common.css" rel="stylesheet">
-  <link href="./css/index.css?v=20261201" rel="stylesheet">
+  <link href="./css/index.css?v=20261201_2" rel="stylesheet">
   <link rel="icon" type="image/png" href="./img/common/icon-192x192.png">
   <link rel="apple-touch-icon" type="image/png" href="./img/common/apple-touch-icon-180x180.png">
   <link rel="icon" href="./img/common/favicon.ico">
@@ -133,8 +133,8 @@
     <div class="release" id="release-ticker" title="クリックして新機能のお知らせを表示">
       <div class="scroll">
         <div class="news">
-          <p>2026/12/01 に <span>新機能アップデート</span>しました！
-            MUクイズ・パラメータクイズ・トッププレイヤー統計一覧・サイト内クイック検索・画像付きXシェア機能を追加しました。</p>
+          <p>2026/12/01 に <span>統計刷新＆新機能アップデート</span>しました！
+            層化ベイズ「補正勝率」導入・レート帯別キャラランク切替・MUクイズ・パラメータクイズ・トッププレイヤー統計一覧・サイト内クイック検索・画像付きXシェア機能を追加しました。</p>
           <p>2026/11/02 に <span>データ更新</span>しました！
             第36期のデータを反映しました。キャラランク・プレイヤー統計・上位勝率ランキング等を最新データに更新しています。</p>
           <p>2026/05/30 に <span>ver17.0.0にアップデート</span>しました！
@@ -456,42 +456,81 @@
     <div id="release-popup" class="release-popup-overlay google-anno-skip" role="dialog" aria-modal="true" aria-label="新機能のお知らせ">
       <div class="release-popup-card">
         <div class="release-popup-header">
-          <div class="release-popup-title"><span class="release-popup-badge">NEW</span>新機能アップデートのお知らせ</div>
+          <div class="release-popup-title"><span class="release-popup-badge">NEW</span>統計刷新＆新機能アップデートのお知らせ</div>
           <button type="button" class="release-popup-close" id="release-popup-close" aria-label="閉じる">×</button>
         </div>
+        <a class="release-popup-hero" href="./img/contents/smashana_update_20261201.png" target="_blank" rel="noopener" title="クリックで画像を原寸拡大">
+          <img src="./img/contents/smashana_update_20261201.png" alt="スマアナ 大型統計刷新＆新機能アップデート一覧">
+          <span class="release-popup-zoom-hint">🔍 クリックで拡大</span>
+        </a>
         <div class="release-popup-list">
+          <a class="release-popup-item" href="./ranking/ranking.html">
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/trophy.png" alt="">
+              <div>
+                <div class="release-popup-item-title">キャラランク刷新＆レート帯切替</div>
+                <div class="release-popup-item-desc">層化ベイズ補正を導入し、初級〜上位勢(1900+)の5段階切替＆全期統一に対応。</div>
+              </div>
+            </div>
+            <span class="release-popup-arrow">見る →</span>
+          </a>
+          <a class="release-popup-item" href="./fighter.html">
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/personel.png" alt="">
+              <div>
+                <div class="release-popup-item-title">相性表・戦績に「補正勝率」導入</div>
+                <div class="release-popup-item-desc">MU表・サブ適正を補正勝率で再算出し、戦績詳細に「補正勝率」列を追加。</div>
+              </div>
+            </div>
+            <span class="release-popup-arrow">見る →</span>
+          </a>
           <a class="release-popup-item" href="./mu_quiz.html">
-            <div>
-              <div class="release-popup-item-title">MUクイズ（相性表推理ゲーム）</div>
-              <div class="release-popup-item-desc">有利・不利の勝率ヒントからファイタを当てる新ゲーム！毎日更新の「今日の1問」＆無制限フリー練習対応。</div>
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/match_up.png" alt="">
+              <div>
+                <div class="release-popup-item-title">MUクイズ（相性表推理）</div>
+                <div class="release-popup-item-desc">有利・不利の補正勝率ヒントからファイタを推理！「今日の1問」＆練習対応。</div>
+              </div>
             </div>
             <span class="release-popup-arrow">遊ぶ →</span>
           </a>
           <a class="release-popup-item" href="./parameter_quiz.html">
-            <div>
-              <div class="release-popup-item-title">パラメータクイズ</div>
-              <div class="release-popup-item-desc">体重・走行速度・落下速度などのレーダーチャートと順位からファイタを推理！予想ファイタとのグラフ重ね合わせ比較にも対応。</div>
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/chart.png" alt="">
+              <div>
+                <div class="release-popup-item-title">パラメータクイズ</div>
+                <div class="release-popup-item-desc">8軸レーダーチャート＆順位から全85体を推理！予想キャラとの比較機能付き。</div>
+              </div>
             </div>
             <span class="release-popup-arrow">遊ぶ →</span>
           </a>
           <a class="release-popup-item" href="./players.html">
-            <div>
-              <div class="release-popup-item-title">トッププレイヤー統計一覧</div>
-              <div class="release-popup-item-desc">らる・ミーヤー・あcola選手など上位勢19名の戦績・勝率・MU表を一覧で比較・検索できます。</div>
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/rate.png" alt="">
+              <div>
+                <div class="release-popup-item-title">トッププレイヤー統計一覧</div>
+                <div class="release-popup-item-desc">らる・ミーヤー・あcola選手など上位勢19名の戦績・勝率・MU表を一覧比較。</div>
+              </div>
             </div>
             <span class="release-popup-arrow">見る →</span>
           </a>
           <a class="release-popup-item" href="./rank_creater.html">
-            <div>
-              <div class="release-popup-item-title">Tier表3種＆キャラ診断のシェア機能強化</div>
-              <div class="release-popup-item-desc">Tier表・最強技表・カラバリ表・おすすめキャラ診断が画像付きXシェア＆URL共有に対応しました。</div>
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/tier1.png" alt="">
+              <div>
+                <div class="release-popup-item-title">Tier表3種＆診断のシェア強化</div>
+                <div class="release-popup-item-desc">Tier表・最強技表・カラバリ表・キャラ診断が画像付きXシェア＆URL共有に対応。</div>
+              </div>
             </div>
             <span class="release-popup-arrow">試す →</span>
           </a>
-          <div class="release-popup-item">
-            <div>
-              <div class="release-popup-item-title">サイト内クイック検索を追加</div>
-              <div class="release-popup-item-desc">トップページ上部から全ファイタ・プレイヤー・ツールを略称（ゲッチ・ホムヒカ等）でも即検索できます。</div>
+          <div class="release-popup-item is-wide">
+            <div class="release-popup-item-left">
+              <img class="release-popup-item-icon" src="./img/common/graph.png" alt="">
+              <div>
+                <div class="release-popup-item-title">サイト内クイック検索を追加</div>
+                <div class="release-popup-item-desc">トップページ上部から全ファイタ・プレイヤー・ツールを略称（ゲッチ・ホムヒカ等）でも即検索できます。</div>
+              </div>
             </div>
           </div>
         </div>
@@ -508,7 +547,7 @@
     <script>
       (function () {
         // バージョンキーを変えると再告知できます
-        const POPUP_KEY = 'smashAna_releasePopup_v20_1';
+        const POPUP_KEY = 'smashAna_releasePopup_v20_3';
         const overlay = document.getElementById('release-popup');
         if (!overlay) return;
 
