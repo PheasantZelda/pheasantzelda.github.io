@@ -80,6 +80,7 @@
             <li class="has-child"><a href="#">ツール</a>
               <ul>
                 <li><a href="./mu_quiz.html">MUクイズ</a></li>
+                <li><a href="./parameter_quiz.html">パラメータクイズ</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
@@ -190,6 +191,9 @@
         </div>
       </div>
 
+      <!-- 直前の回答フィードバックバナー -->
+      <div class="muq-feedback-banner" id="muq-feedback-banner" aria-live="polite"></div>
+
       <!-- 有利・不利 相性ヒントボード -->
       <div class="muq-board">
         <div class="muq-col muq-col--adv">
@@ -208,24 +212,13 @@
         </div>
       </div>
 
-      <!-- 追加ヒント（ヒント3・ヒント4） -->
+      <!-- 追加ヒント（ヒント4） -->
       <div class="muq-extra-hints">
-        <div class="muq-extra-box locked" id="muq-extra-even">ヒント3で解放：五分（勝率50%前後）の相手</div>
-        <div class="muq-extra-box locked" id="muq-extra-meta">ヒント4で解放：全体勝率・総対戦数・ファイタ番号帯</div>
+        <div class="muq-extra-box locked" id="muq-extra-meta">ヒント4で解放：全体勝率・ファイタ番号帯（参戦時期）</div>
       </div>
 
       <!-- 予想履歴（正解との直接相性ヒント） -->
       <div class="muq-history" id="muq-history"></div>
-
-      <!-- ファイタ選択パネル -->
-      <div class="muq-picker-card" id="muq-picker-card">
-        <div class="muq-picker-head">
-          <input type="text" id="muq-search-input" class="muq-search-input"
-            placeholder="ファイタ名で絞り込み（ひらがな・カタカナ・略称OK：例 げっち / ほむひか）" autocomplete="off" />
-          <button type="button" id="muq-submit-btn" class="muq-submit-btn" disabled>ファイタを選択してください</button>
-        </div>
-        <div class="muq-fighter-grid" id="muq-fighter-grid"></div>
-      </div>
 
       <div class="ad-slot-wrap">
         <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
@@ -233,6 +226,37 @@
         <script>
           (adsbygoogle = window.adsbygoogle || []).push({});
         </script>
+      </div>
+    </div>
+
+    <!-- 下部固定の回答バー -->
+    <div class="muq-dock" id="muq-dock">
+      <div class="muq-dock-inner">
+        <button type="button" class="muq-dock-trigger" id="muq-dock-trigger">
+          <img class="muq-dock-thumb" id="muq-dock-thumb" src="" alt="" />
+          <span class="muq-dock-label" id="muq-dock-label">ファイタを検索・一覧から選ぶ（全82体）</span>
+        </button>
+        <button type="button" class="muq-dock-action" id="muq-dock-action">一覧を開く</button>
+      </div>
+    </div>
+
+    <!-- ファイタ選択ボトムシート -->
+    <div class="muq-sheet-backdrop" id="muq-sheet-backdrop"></div>
+    <div class="muq-sheet" id="muq-sheet" role="dialog" aria-modal="true" aria-label="ファイタを選択して回答">
+      <div class="muq-sheet-handle"></div>
+      <div class="muq-sheet-header">
+        <span class="muq-sheet-title">ファイタを選択して回答（全82体）</span>
+        <button type="button" class="muq-sheet-close" id="muq-sheet-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="muq-sheet-search">
+        <input type="text" id="muq-search-input" class="muq-search-input"
+          placeholder="ファイタ名で絞り込み（ひらがな・カタカナ・略称OK：例 げっち / ほむひか）" autocomplete="off" />
+      </div>
+      <div class="muq-sheet-body">
+        <div class="muq-fighter-grid" id="muq-fighter-grid"></div>
+      </div>
+      <div class="muq-sheet-footer">
+        <button type="button" id="muq-submit-btn" class="muq-submit-btn" disabled>ファイタを選択してください</button>
       </div>
     </div>
 

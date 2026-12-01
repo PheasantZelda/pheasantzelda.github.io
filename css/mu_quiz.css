@@ -4,6 +4,7 @@
   width: 980px;
   max-width: 94%;
   margin: 16px auto 40px;
+  padding-bottom: 88px;
 }
 
 /* モード切替 ＆ 戦績バー */
@@ -262,10 +263,10 @@
   color: #ff6b6b;
 }
 
-/* 追加ヒントバー（ヒント3・ヒント4で解放） */
+/* 追加ヒントバー（ヒント4で解放） */
 .muq-extra-hints {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -526,6 +527,331 @@
   opacity: 0.22;
   cursor: not-allowed;
   filter: grayscale(1);
+}
+
+/* 直前の回答フィードバックバナー・正誤バッジ */
+.muq-feedback-banner {
+  display: none;
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.5;
+  align-items: center;
+  gap: 10px;
+}
+
+.muq-feedback-banner.is-wrong {
+  display: flex;
+  background-color: rgba(231, 76, 60, 0.18);
+  border: 2px solid #e74c3c;
+  color: #ffd6d6;
+  animation: muq-shake 0.36s ease;
+}
+
+.muq-feedback-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #e74c3c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.muq-guess-status {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.muq-guess-status.wrong {
+  background-color: rgba(231, 76, 60, 0.25);
+  border: 1px solid #e74c3c;
+  color: #ff7675;
+}
+
+.muq-guess-status.correct {
+  background-color: rgba(46, 204, 113, 0.25);
+  border: 1px solid #2ecc71;
+  color: #4cd964;
+}
+
+.muq-guess-row.is-latest {
+  animation: muq-pop-in 0.35s ease;
+}
+
+.share-toast.is-wrong {
+  background-color: #c0392b;
+  border: 1px solid #ff7675;
+}
+
+@keyframes muq-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes muq-pop-in {
+  0% { opacity: 0.4; transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* 下部固定の回答バー（PC・スマホ共通） */
+.muq-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: rgba(24, 26, 27, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 2px solid #e7412b;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.55);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+.muq-dock-inner {
+  width: 980px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.muq-dock-trigger {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: #262a2d;
+  border: 1px solid #555;
+  border-radius: 8px;
+  color: #eee;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.muq-dock-trigger:hover {
+  border-color: #e7412b;
+  background-color: #2f3438;
+}
+
+.muq-dock-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  object-fit: cover;
+  display: none;
+  flex-shrink: 0;
+}
+
+.muq-dock-thumb.show {
+  display: block;
+}
+
+.muq-dock-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.muq-dock-action {
+  padding: 11px 22px;
+  background-color: #e7412b;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.muq-dock-action:hover {
+  background-color: #cf3520;
+}
+
+.muq-dock-action:active {
+  transform: scale(0.98);
+}
+
+/* ファイタ選択ボトムシート（PC・スマホ共通） */
+.muq-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.muq-sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.muq-sheet {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 960;
+  width: 100%;
+  max-width: 960px;
+  max-height: 82vh;
+  background-color: #212426;
+  border: 2px solid #444;
+  border-bottom: none;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  transform: translate(-50%, 105%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.muq-sheet.open {
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.muq-sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: #555;
+  margin: 10px auto 4px;
+  flex-shrink: 0;
+}
+
+.muq-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 18px 10px;
+  border-bottom: 1px solid #35393d;
+  flex-shrink: 0;
+}
+
+.muq-sheet-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.muq-sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  background-color: #2d3135;
+  color: #ddd;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.muq-sheet-close:hover {
+  border-color: #e7412b;
+  color: #fff;
+}
+
+.muq-sheet-search {
+  padding: 12px 18px 8px;
+  flex-shrink: 0;
+}
+
+.muq-sheet-search .muq-search-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.muq-sheet-body {
+  padding: 6px 18px 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+}
+
+.muq-sheet-body .muq-fighter-grid {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.muq-sheet-footer {
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #35393d;
+  background-color: #1b1d1f;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.muq-sheet-footer .muq-submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+
+/* トーストが下部固定バーと重ならないように上にずらす */
+.share-toast {
+  bottom: 84px !important;
+}
+
+@media (max-width: 600px) {
+  .muq-dock-inner {
+    gap: 8px;
+  }
+
+  .muq-dock-trigger {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .muq-dock-action {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .muq-sheet {
+    max-height: 86vh;
+  }
+
+  .muq-sheet-header,
+  .muq-sheet-search,
+  .muq-sheet-body,
+  .muq-sheet-footer {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 
 @media (max-width: 840px) {

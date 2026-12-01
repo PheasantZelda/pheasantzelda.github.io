@@ -370,7 +370,7 @@ function resetAll() {
   document.querySelectorAll('.cell-img-area').forEach(area => { area.innerHTML = ''; });
 }
 
-// ===== 透かし付きCanvas生成 =====
+// ===== 高速Canvas生成（対象外DOM除外＋最適化スケール） =====
 function captureMoveCanvas(targetId) {
   return new Promise((resolve, reject) => {
     const box = document.getElementById(targetId || 'canvas-box');
@@ -380,12 +380,30 @@ function captureMoveCanvas(targetId) {
     const ow = box.style.width, om = box.style.maxWidth;
     box.style.width = '1050px';
     box.style.maxWidth = '1050px';
-    setTimeout(() => {
-      html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#1b1a1a' })
+    const captureScale = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? 1.25 : 1.5;
+    requestAnimationFrame(() => {
+      html2canvas(box, {
+        scale: captureScale,
+        useCORS: true,
+        backgroundColor: '#1b1a1a',
+        logging: false,
+        imageTimeout: 3000,
+        ignoreElements: (el) => {
+          if (!el || !el.classList) return false;
+          return (
+            el.classList.contains('Fighter_Storage') ||
+            el.classList.contains('header') ||
+            el.classList.contains('footer') ||
+            el.classList.contains('tierlist-action') ||
+            el.tagName === 'INS' ||
+            el.id === 'loading'
+          );
+        }
+      })
         .then(rawCanvas => {
           box.style.width = ow; box.style.maxWidth = om;
           const out = typeof window.addSmashAnaWatermark === 'function'
-            ? window.addSmashAnaWatermark(rawCanvas, 'Created with スマアナ  |  https://pheasantzelda.github.io/move_tier.html')
+            ? window.addSmashAnaWatermark(rawCanvas)
             : rawCanvas;
           resolve(out);
         })
@@ -393,7 +411,7 @@ function captureMoveCanvas(targetId) {
           box.style.width = ow; box.style.maxWidth = om;
           reject(err);
         });
-    }, 100);
+    });
   });
 }
 
@@ -505,7 +523,7 @@ async function postMoveToX() {
     const rawTitle = (titleInput && titleInput.value.trim()) || '最強技表';
     const title = rawTitle.length > 30 ? rawTitle.slice(0, 30) + '…' : rawTitle;
     const publicUrl = 'https://pheasantzelda.github.io/move_tier.html';
-    const shareText = `スマアナで「${title}」を作成しました！\n\n#スマアナ #スマブラSP #最強技表\n${publicUrl}`;
+    const shareText = `${title}\n\n#スマアナ #スマブラSP #最強技表\n${publicUrl}`;
     const canvas = await captureMoveCanvas('canvas-box');
     if (typeof window.openImageShareModal === 'function') {
       await window.openImageShareModal({

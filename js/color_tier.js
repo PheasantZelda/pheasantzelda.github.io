@@ -241,7 +241,7 @@ function resetColorTable() {
   });
 }
 
-// ===== 透かし付きCanvas生成 =====
+// ===== 高速Canvas生成（対象外DOM除外＋最適化スケール） =====
 function captureColorCanvas(targetId) {
   return new Promise((resolve, reject) => {
     const box = document.getElementById(targetId || 'color-canvas-box');
@@ -251,13 +251,31 @@ function captureColorCanvas(targetId) {
     const ow = box.style.width, om = box.style.maxWidth;
     box.style.width = '1050px';
     box.style.maxWidth = '1050px';
+    const captureScale = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? 1.2 : 1.5;
 
-    setTimeout(() => {
-      html2canvas(box, { scale: 2, useCORS: true, backgroundColor: '#2c2a2a' })
+    requestAnimationFrame(() => {
+      html2canvas(box, {
+        scale: captureScale,
+        useCORS: true,
+        backgroundColor: '#2c2a2a',
+        logging: false,
+        imageTimeout: 3000,
+        ignoreElements: (el) => {
+          if (!el || !el.classList) return false;
+          return (
+            el.id === 'color-modal' ||
+            el.classList.contains('header') ||
+            el.classList.contains('footer') ||
+            el.classList.contains('tierlist-action') ||
+            el.tagName === 'INS' ||
+            el.id === 'loading'
+          );
+        }
+      })
         .then(rawCanvas => {
           box.style.width = ow; box.style.maxWidth = om;
           const out = typeof window.addSmashAnaWatermark === 'function'
-            ? window.addSmashAnaWatermark(rawCanvas, 'Created with スマアナ  |  https://pheasantzelda.github.io/color_tier.html')
+            ? window.addSmashAnaWatermark(rawCanvas)
             : rawCanvas;
           resolve(out);
         })
@@ -265,7 +283,7 @@ function captureColorCanvas(targetId) {
           box.style.width = ow; box.style.maxWidth = om;
           reject(err);
         });
-    }, 100);
+    });
   });
 }
 
@@ -384,7 +402,7 @@ async function postColorToX() {
     const rawTitle = (titleInput && titleInput.value.trim()) || 'カラバリ表';
     const title = rawTitle.length > 30 ? rawTitle.slice(0, 30) + '…' : rawTitle;
     const publicUrl = 'https://pheasantzelda.github.io/color_tier.html';
-    const shareText = `スマアナで「${title}」を作成しました！\n\n#スマアナ #スマブラSP #カラバリ表\n${publicUrl}`;
+    const shareText = `${title}\n\n#スマアナ #スマブラSP #カラバリ表\n${publicUrl}`;
     const canvas = await captureColorCanvas('color-canvas-box');
     if (typeof window.openImageShareModal === 'function') {
       await window.openImageShareModal({

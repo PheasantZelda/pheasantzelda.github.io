@@ -39,7 +39,7 @@
   <!--スマホ用の画面設定-->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="./css/common.css" rel="stylesheet">
-  <link href="./css/index.css" rel="stylesheet">
+  <link href="./css/index.css?v=20261201" rel="stylesheet">
   <link rel="icon" type="image/png" href="./img/common/icon-192x192.png">
   <link rel="apple-touch-icon" type="image/png" href="./img/common/apple-touch-icon-180x180.png">
   <link rel="icon" href="./img/common/favicon.ico">
@@ -93,7 +93,8 @@
             <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
             <li class="has-child"><a href="#">ツール</a>
               <ul>
-                <li><a href="./mu_quiz.html">誰の相性表？</a></li>
+                <li><a href="./mu_quiz.html">MUクイズ</a></li>
+                <li><a href="./parameter_quiz.html">パラメータクイズ</a></li>
                 <li><a href="./quiz.html">スマアナ検定</a></li>
                 <li><a href="./puzzle.html">スマブラパズル</a></li>
                 <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
@@ -129,9 +130,11 @@
   <!--mainはここから-->
   <main class="main">
     <!--連絡事項はここから-->
-    <div class="release">
+    <div class="release" id="release-ticker" title="クリックして新機能のお知らせを表示">
       <div class="scroll">
         <div class="news">
+          <p>2026/12/01 に <span>新機能アップデート</span>しました！
+            MUクイズ・パラメータクイズ・トッププレイヤー統計一覧・サイト内クイック検索・画像付きXシェア機能を追加しました。</p>
           <p>2026/11/02 に <span>データ更新</span>しました！
             第36期のデータを反映しました。キャラランク・プレイヤー統計・上位勝率ランキング等を最新データに更新しています。</p>
           <p>2026/05/30 に <span>ver17.0.0にアップデート</span>しました！
@@ -157,13 +160,15 @@
         <div id="site-search-results" class="quick-search-results"></div>
         <div class="quick-search-tags">
           <span class="quick-tags-label">人気メニュー:</span>
-          <a href="./mu_quiz.html" class="quick-tag">誰の相性表？</a>
+          <a href="./mu_quiz.html" class="quick-tag">MUクイズ</a>
+          <a href="./parameter_quiz.html" class="quick-tag">パラメータクイズ</a>
           <a href="./ranking/ranking.html" class="quick-tag">キャラランク</a>
           <a href="./rank_creater.html" class="quick-tag">Tier表メーカー</a>
-          <a href="./matchup_matrix.html" class="quick-tag">相性ヒートマップ</a>
-          <a href="./players.html" class="quick-tag">TOPプレイヤー統計</a>
-          <a href="./counter_picker.html" class="quick-tag">おすすめキャラ診断</a>
-          <a href="./sub_character.html" class="quick-tag">サブ補完チェッカー</a>
+          <a href="./matchup_matrix.html" class="quick-tag">ヒートマップ</a>
+          <a href="./players.html" class="quick-tag">TOPプレイヤー</a>
+          <a href="./counter_picker.html" class="quick-tag">キャラ診断</a>
+          <a href="./sub_character.html" class="quick-tag">サブ補完</a>
+          <button type="button" id="release-popup-open" class="quick-tag quick-tag-news">📢 新機能</button>
         </div>
       </div>
     </section>
@@ -362,6 +367,18 @@
             </div>
           </div>
         </a>
+        <a class="link" href="./parameter_quiz.html">
+          <div class="service-list__item">
+            <div class="service-list__body">
+              <img src="./img/common/chart.png" alt="パラメータクイズ">
+              <div class="service-list__title">Param Quiz <p class="new"> new!</p><br>パラメータクイズ
+              </div>
+              <div class="service-list__text">
+                <p>走行1位などパラメータグラフからファイタを推理</p>
+              </div>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
     <div class="ad-slot-wrap">
@@ -435,10 +452,110 @@
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowfullscreen></iframe>
     </div>
+    <!-- 新機能お知らせポップアップ（初回アクセス時のみ表示） -->
+    <div id="release-popup" class="release-popup-overlay google-anno-skip" role="dialog" aria-modal="true" aria-label="新機能のお知らせ">
+      <div class="release-popup-card">
+        <div class="release-popup-header">
+          <div class="release-popup-title"><span class="release-popup-badge">NEW</span>新機能アップデートのお知らせ</div>
+          <button type="button" class="release-popup-close" id="release-popup-close" aria-label="閉じる">×</button>
+        </div>
+        <div class="release-popup-list">
+          <a class="release-popup-item" href="./mu_quiz.html">
+            <div>
+              <div class="release-popup-item-title">MUクイズ（相性表推理ゲーム）</div>
+              <div class="release-popup-item-desc">有利・不利の勝率ヒントからファイタを当てる新ゲーム！毎日更新の「今日の1問」＆無制限フリー練習対応。</div>
+            </div>
+            <span class="release-popup-arrow">遊ぶ →</span>
+          </a>
+          <a class="release-popup-item" href="./parameter_quiz.html">
+            <div>
+              <div class="release-popup-item-title">パラメータクイズ</div>
+              <div class="release-popup-item-desc">体重・走行速度・落下速度などのレーダーチャートと順位からファイタを推理！予想ファイタとのグラフ重ね合わせ比較にも対応。</div>
+            </div>
+            <span class="release-popup-arrow">遊ぶ →</span>
+          </a>
+          <a class="release-popup-item" href="./players.html">
+            <div>
+              <div class="release-popup-item-title">トッププレイヤー統計一覧</div>
+              <div class="release-popup-item-desc">らる・ミーヤー・あcola選手など上位勢19名の戦績・勝率・MU表を一覧で比較・検索できます。</div>
+            </div>
+            <span class="release-popup-arrow">見る →</span>
+          </a>
+          <a class="release-popup-item" href="./rank_creater.html">
+            <div>
+              <div class="release-popup-item-title">Tier表3種＆キャラ診断のシェア機能強化</div>
+              <div class="release-popup-item-desc">Tier表・最強技表・カラバリ表・おすすめキャラ診断が画像付きXシェア＆URL共有に対応しました。</div>
+            </div>
+            <span class="release-popup-arrow">試す →</span>
+          </a>
+          <div class="release-popup-item">
+            <div>
+              <div class="release-popup-item-title">サイト内クイック検索を追加</div>
+              <div class="release-popup-item-desc">トップページ上部から全ファイタ・プレイヤー・ツールを略称（ゲッチ・ホムヒカ等）でも即検索できます。</div>
+            </div>
+          </div>
+        </div>
+        <div class="release-popup-footer">
+          <button type="button" class="release-popup-ok-btn" id="release-popup-ok">閉じる</button>
+        </div>
+      </div>
+    </div>
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="./js/toggle-menu_rev.js"></script>
     <script src="./js/daily_quiz.js"></script>
     <script src="./js/site_search.js"></script>
+    <script>
+      (function () {
+        // バージョンキーを変えると再告知できます
+        const POPUP_KEY = 'smashAna_releasePopup_v20_1';
+        const overlay = document.getElementById('release-popup');
+        if (!overlay) return;
+
+        function openPopup() {
+          overlay.classList.add('is-open');
+        }
+
+        function closePopup() {
+          overlay.classList.remove('is-open');
+          try { localStorage.setItem(POPUP_KEY, '1'); } catch (_) {}
+        }
+
+        // 外部・コンソールからも再表示できるように公開
+        window.openReleasePopup = openPopup;
+
+        // 初回アクセス時のみ表示
+        let seen = false;
+        try { seen = localStorage.getItem(POPUP_KEY) === '1'; } catch (_) {}
+        if (!seen) {
+          openPopup();
+        }
+
+        const openBtn = document.getElementById('release-popup-open');
+        const ticker = document.getElementById('release-ticker');
+        if (openBtn) openBtn.addEventListener('click', openPopup);
+        if (ticker) ticker.addEventListener('click', openPopup);
+
+        const closeBtn = document.getElementById('release-popup-close');
+        const okBtn = document.getElementById('release-popup-ok');
+        if (closeBtn) closeBtn.addEventListener('click', closePopup);
+        if (okBtn) okBtn.addEventListener('click', closePopup);
+
+        // リンククリック時も既読扱いにして遷移
+        overlay.querySelectorAll('a.release-popup-item').forEach(a => {
+          a.addEventListener('click', () => {
+            try { localStorage.setItem(POPUP_KEY, '1'); } catch (_) {}
+          });
+        });
+
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) closePopup();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && overlay.classList.contains('is-open')) closePopup();
+        });
+      })();
+    </script>
     <!-- 2周年企画 -->
     <!-- <script>$(function () {
         // 「隠す！」ボタンクリック

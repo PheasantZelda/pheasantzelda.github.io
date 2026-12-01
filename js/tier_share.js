@@ -207,7 +207,7 @@
   };
 
   /**
-   * 現在の #canvas-box を透かし入りCanvasとしてキャプチャする
+   * 現在の #canvas-box を高速にCanvasキャプチャする（対象外DOMをクローン除外して大幅高速化）
    */
   function captureTierCanvas() {
     return new Promise((resolve, reject) => {
@@ -231,15 +231,33 @@
       const savedScrollY = window.scrollY;
       window.scrollTo(0, 0);
 
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      const captureScale = isMobile ? 1.25 : 1.5;
+
       requestAnimationFrame(() => {
         html2canvas(canvasBox, {
           useCORS: true,
           backgroundColor: '#2c2a2a',
-          scale: 2,
+          scale: captureScale,
           allowTaint: false,
           logging: false,
+          imageTimeout: 3000,
           scrollX: 0,
-          scrollY: 0
+          scrollY: 0,
+          // 巨大なファイタプールやヘッダー・フッター・広告をクローン対象から完全除外して爆速化
+          ignoreElements: (el) => {
+            if (!el || !el.classList) return false;
+            return (
+              el.classList.contains('Fighter_Storage') ||
+              el.classList.contains('header') ||
+              el.classList.contains('footer') ||
+              el.classList.contains('selector') ||
+              el.classList.contains('tierlist-action') ||
+              el.classList.contains('ad-slot-wrap') ||
+              el.tagName === 'INS' ||
+              el.id === 'loading'
+            );
+          }
         })
           .then((rawCanvas) => {
             const s = document.getElementById('share-hide-style');
@@ -262,7 +280,8 @@
   }
 
   /**
-   * 共通：画像付きXシェアモーダルを表示（クリップボードへの自動画像コピー＆X投稿＆保存）
+   * 共通：画像付きXシェアモーダルを表示
+   * スマホでもいきなりOS共有シートへ飛ばさず、直接「𝕏でシェア」からX投稿画面を開ける統一UIを表示する
    */
   window.openImageShareModal = async function ({
     title,
@@ -273,24 +292,12 @@
     onCopyUrl
   }) {
     const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
-    const file = new File([blob], filename, { type: 'image/png' });
-
-    // 1. モバイル等 Web Share API（ファイル共有対応）が使える場合は直接共有シートを試行
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          text: shareText
-        });
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-        // キャンセル以外のエラー時は下のモーダルへフォールバック
-      }
-    }
+    const file = blob ? new File([blob], filename, { type: 'image/png' }) : null;
+    const canNativeFileShare =
+      isMobile && file && navigator.canShare && navigator.canShare({ files: [file] });
 
-    // 2. PC / フォールバック：画像をクリップボードへ自動コピーしつつプレビューモーダルを表示
+    // 画像をクリップボードへ自動コピー試行（PC / 対応スマホブラウザ）
     let copied = false;
     if (navigator.clipboard && window.ClipboardItem && blob) {
       try {
@@ -307,6 +314,12 @@
     const dataUrl = canvas.toDataURL('image/png');
     const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
 
+    const statusMsg = copied
+      ? '画像をコピーしました。下の「𝕏 でシェア」を押して、投稿欄に貼り付けて（Ctrl+V / ペースト）ポストできます。'
+      : isMobile
+        ? '画像を長押し保存（または「画像保存」）してから、「𝕏 でシェア」でX投稿画面に添付してください。'
+        : 'ブラウザ仕様により自動コピーできませんでした。下の「画像保存」または画像を右クリックコピーしてから、X投稿画面に添付してください。';
+
     const overlay = document.createElement('div');
     overlay.id = 'smashana-share-modal';
     overlay.className = 'share-modal-overlay';
@@ -316,17 +329,12 @@
           <div class="share-modal-title">${title}</div>
           <button type="button" class="share-modal-close" aria-label="閉じる">×</button>
         </div>
-        <div class="share-modal-status ${copied ? '' : 'warn'}">
-          ${
-            copied
-              ? '画像をクリップボードにコピーしました。下の「𝕏 でシェア」を押して、投稿欄で <b>Ctrl+V（Macは ⌘+V）</b> を押すとそのまま画像を貼り付けられます。'
-              : 'ブラウザ仕様により自動コピーできませんでした。下の「画像保存」または画像を右クリックコピーしてから、X投稿画面に添付してください。'
-          }
-        </div>
+        <div class="share-modal-status ${copied ? '' : 'warn'}">${statusMsg}</div>
         <img class="share-modal-preview" src="${dataUrl}" alt="シェア用画像プレビュー">
         <div class="share-modal-actions">
           <a class="x-share-btn" href="${intentUrl}" target="_blank" rel="noopener noreferrer"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</a>
           <button type="button" class="url-copy-btn" id="modal-download-img">画像保存</button>
+          ${canNativeFileShare ? '<button type="button" class="url-copy-btn" id="modal-native-share">アプリへ画像付き共有</button>' : ''}
           ${onCopyUrl ? '<button type="button" class="url-copy-btn" id="modal-copy-url"><svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー</button>' : ''}
         </div>
       </div>
@@ -350,6 +358,15 @@
         a.click();
         a.remove();
         showToast('画像を保存しました');
+      });
+    }
+
+    const nativeBtn = document.getElementById('modal-native-share');
+    if (nativeBtn && canNativeFileShare) {
+      nativeBtn.addEventListener('click', async () => {
+        try {
+          await navigator.share({ files: [file], text: shareText });
+        } catch (_) {}
       });
     }
 
@@ -392,7 +409,7 @@
       const publicUrl = 'https://pheasantzelda.github.io/rank_creater.html';
 
       const shareText =
-        `スマアナで「${title}」を作成しました！\n\n` +
+        `${title}\n\n` +
         `#スマアナ #スマブラSP #Tier表\n${publicUrl}`;
 
       const canvas = await captureTierCanvas();

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6GR32CWGN7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-6GR32CWGN7");
+</script>
+
+<head>
+  <!--google adsense-->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2745183580586769"
+    crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <title>パラメータクイズ | スマアナ</title>
+  <meta name="description"
+    content="スマブラSPのファイタ固有パラメータ（重さ・走行速度・空中速度・落下速度・ジャンプ高さ等）のレーダーチャートと順位ヒントから、どのファイタかを当てる日替わり＆フリー推理ゲームです。" />
+  <meta property="og:site_name" content="スマブラ統計サイト「スマアナ」" />
+  <meta property="og:title" content="パラメータクイズ | スマアナ" />
+  <meta property="og:description"
+    content="走行1位・重さ1位などのパラメータグラフ（レーダーチャート）から「どのファイタか」を推理しよう！毎日更新の今日の1問＆フリーモード対応。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pheasantzelda.github.io/parameter_quiz.html" />
+  <meta property="og:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="パラメータクイズ | スマアナ" />
+  <meta name="twitter:description"
+    content="走行1位・重さ1位などのパラメータグラフ（レーダーチャート）から「どのファイタか」を推理しよう！毎日更新の今日の1問＆フリーモード対応。" />
+  <meta name="twitter:image" content="https://pheasantzelda.github.io/img/common/Main.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="./css/common.css" rel="stylesheet" />
+  <link href="./css/mu_quiz.css" rel="stylesheet" />
+  <link href="./css/parameter_quiz.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="./img/common/icon-192x192.png" />
+  <link rel="apple-touch-icon" type="image/png" href="./img/common/apple-touch-icon-180x180.png" />
+  <link rel="icon" href="./img/common/favicon.ico" />
+</head>
+
+<body>
+  <!-- ローディング画面 -->
+  <div id="loading">
+    <div class="spinner">
+      <div class="rect1"></div>
+      <div class="rect2"></div>
+      <div class="rect3"></div>
+      <div class="rect4"></div>
+      <div class="rect5"></div>
+    </div>
+  </div>
+
+  <!--headerはここから-->
+  <header class="header">
+    <!--スマホ表示時にスタイリングしやすくするためもう一つ箱<div>を定義-->
+    <div class="header-inner">
+      <!--./index.htmlでトップページを指す-->
+      <a class="header-logo" href="./index.html">
+        <img src="./img/common/logo.png" alt="SSBU">
+      </a>
+      <button class="header__hamburger hamburger" id="js-hamburger" aria-label="メニューを開閉" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="header-site-menu">
+        <nav class="site-menu">
+          <ul>
+            <li><a href="./fighter.html">ファイタ一覧</a></li>
+            <li><a href="./ranking/ranking.html">キャラランク</a></li>
+            <li class="has-child"><a href="./rank_creater.html">Tier表メーカー</a>
+              <ul>
+                <li><a href="./rank_creater.html">Tier表メーカー</a></li>
+                <li><a href="./move_tier.html">最強技表メーカー</a></li>
+                <li><a href="./color_tier.html">カラバリ表メーカー</a></li>
+              </ul>
+            </li>
+            <li><a href="./record/ranking_rate.html">歴代最終レート</a></li>
+            <li><a href="./counter_picker.html">おすすめキャラ診断</a></li>
+            <li class="has-child"><a href="#">ツール</a>
+              <ul>
+                <li><a href="./mu_quiz.html">MUクイズ</a></li>
+                <li><a href="./parameter_quiz.html">パラメータクイズ</a></li>
+                <li><a href="./quiz.html">スマアナ検定</a></li>
+                <li><a href="./puzzle.html">スマブラパズル</a></li>
+                <li><a href="./sub_character.html">サブ補完チェッカー</a></li>
+                <li class="has-child"><a href="./parameter.html">特性早見表</a>
+                  <ul>
+                    <li><a href="./parameter/parameter1.html">パラメータ</a></li>
+                    <li><a href="./parameter/parameter2.html">地上攻撃</a></li>
+                    <li><a href="./parameter/parameter3.html">空中攻撃</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="has-child"><a href="#">統計・過去データ</a>
+              <ul>
+                <li><a href="./statstics.html">統計データ</a></li>
+                <li><a href="./matchup_matrix.html">相性ヒートマップ</a></li>
+                <li><a href="./players.html">トッププレイヤー統計</a></li>
+                <li><a href="./capability.html">簡易不利相性</a></li>
+                <li><a href="./fighter_pick.html">キャラ使用率</a></li>
+                <li><a href="./record/tournament.html">オンライン大会</a></li>
+                <li><a href="./match_up.html">キャラ相性優劣</a></li>
+                <li><a href="./record/kagaribi9.html">篝火#9 新規勢記事</a></li>
+              </ul>
+            </li>
+            <li><a href="./userpolicy.html">利用規約</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <!--headerはここまで-->
+
+  <main class="main">
+    <div class="title">
+      <img src="./img/common/Main.jpg" alt="SSBU" />
+      <h1>パラメータクイズ</h1>
+      <p>WHOSE PARAMETER CHART?</p>
+    </div>
+
+    <div class="bread">
+      <nav>
+        <ol class="breadcrumb">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="./parameter_quiz.html">パラメータクイズ</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="section">パラメータクイズ</div>
+    <div class="explain">
+      <p>
+        　スマブラSPの固有パラメータ（体重・ダッシュ速度・空中横移動・落下速度など全22項目・85体）から作成された<strong>パラメータグラフ（レーダーチャート）と順位</strong>を手がかりに、どのファイタかを最大5回以内に当てる推理ゲームです。
+        間違えるか「次のヒントを開く」を押すごとに実数値や詳細パラメータが解放されます。また、予想したファイタのグラフを重ねて比較することもできます！
+      </p>
+    </div>
+
+    <div class="muq-container">
+      <!-- モード切替 ＆ 連続記録 -->
+      <div class="muq-topbar">
+        <div class="muq-mode-tabs">
+          <button type="button" class="muq-mode-btn active" id="mode-daily-btn">今日の1問</button>
+          <button type="button" class="muq-mode-btn" id="mode-free-btn">フリー練習（無制限）</button>
+        </div>
+        <div class="muq-stats-bar">
+          <span class="muq-stat-pill">連続正解 <strong id="pq-streak">0</strong>日</span>
+          <span class="muq-stat-pill">累計正解 <strong id="pq-total">0</strong>問</span>
+        </div>
+      </div>
+
+      <!-- ステータス＆ヒント操作 -->
+      <div class="muq-status-card">
+        <div class="muq-status-left">
+          <span class="muq-rank-badge" id="pq-rank-badge">現在 Sランク挑戦中</span>
+          <span class="muq-attempts" id="pq-attempts">残り回答: 5 / 5</span>
+        </div>
+        <div class="muq-status-actions">
+          <button type="button" class="muq-sub-btn" id="pq-hint-btn">次のヒントを開く (1/4)</button>
+          <button type="button" class="muq-sub-btn" id="pq-giveup-btn">ギブアップ</button>
+          <button type="button" class="muq-sub-btn" id="pq-next-free-btn" style="display:none; background:#10ac84; border-color:#10ac84;">次の問題へ</button>
+        </div>
+      </div>
+
+      <!-- 結果発表パネル（終了時表示） -->
+      <div class="muq-result-panel" id="pq-result-panel">
+        <span class="muq-result-badge" id="pq-result-badge">Sランク クリア！</span>
+        <div class="muq-answer-box">
+          <img class="muq-answer-img" id="pq-answer-img" src="" alt="正解ファイタ" />
+          <div class="muq-answer-info">
+            <div class="muq-answer-label">正解ファイタ</div>
+            <div class="muq-answer-name" id="pq-answer-name"></div>
+            <a class="muq-chara-link" id="pq-chara-link" href="#">このファイタの詳細ページを見る →</a>
+          </div>
+        </div>
+        <div class="muq-result-actions">
+          <button type="button" class="x-share-btn" id="pq-post-x-btn"><span class="x-glyph" aria-hidden="true">𝕏</span>でシェア</button>
+          <button type="button" class="url-copy-btn" id="pq-share-url-btn"><svg class="btn-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>URLコピー</button>
+          <button type="button" class="muq-sub-btn" id="pq-play-free-btn" style="background:#e7412b; border-color:#e7412b;">フリー練習で続けて遊ぶ</button>
+        </div>
+      </div>
+
+      <!-- 直前の回答フィードバックバナー -->
+      <div class="pq-feedback-banner" id="pq-feedback-banner" aria-live="polite"></div>
+
+      <!-- メインヒントボード：左＝パラメータグラフ / 右＝特徴パラメータTOP -->
+      <div class="pq-main-grid">
+        <div class="pq-chart-card">
+          <div class="pq-card-head">
+            <span class="pq-card-title">8軸パラメータグラフ</span>
+            <span class="pq-card-sub">全85体中の順位（外側ほど上位）</span>
+          </div>
+          <div class="pq-radar-wrap" id="pq-radar-wrap"></div>
+          <div class="pq-radar-legend" id="pq-radar-legend">
+            <span class="pq-legend-item"><span class="pq-legend-dot pq-legend-dot--answer"></span>出題ファイタ</span>
+            <span class="pq-legend-item" id="pq-compare-legend" style="display:none;">
+              <span class="pq-legend-dot pq-legend-dot--compare"></span>
+              <span id="pq-compare-name"></span>
+              <button type="button" class="pq-compare-clear" id="pq-compare-clear">比較解除</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="pq-highlights-card">
+          <div class="pq-hl-block pq-hl-block--top">
+            <div class="pq-hl-title">
+              <span>特徴パラメータ（上位 TOP3）</span>
+              <span class="muq-col-sub">全22項目中</span>
+            </div>
+            <div class="pq-hl-list" id="pq-top-list"></div>
+          </div>
+          <div class="pq-hl-block pq-hl-block--low">
+            <div class="pq-hl-title">
+              <span>特徴パラメータ（下位 TOP3）</span>
+              <span class="muq-col-sub">全22項目中</span>
+            </div>
+            <div class="pq-hl-list" id="pq-low-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 追加ヒント（ヒント3・ヒント4） -->
+      <div class="pq-extra-stack">
+        <div class="muq-extra-box locked" id="pq-extra-detail">ヒント3で解放：その他14項目の詳細パラメータ順位＆数値（その場掴み発生・ダッシュ初速度・最大歩行速度・空中加速・地上抵抗など）</div>
+        <div class="muq-extra-box locked" id="pq-extra-meta">ヒント4で解放：ファイタ番号帯（参戦時期）・全22項目平均順位</div>
+      </div>
+
+      <!-- 予想履歴（主要パラメータ比較＆グラフ重ね合わせ） -->
+      <div class="muq-history" id="pq-history"></div>
+
+      <div class="pq-footer-note">
+        <a href="./parameter/parameter1.html">全ファイタのパラメータ一覧表（早見表）を見る →</a>
+        <span class="pq-footer-sep">|</span>
+        <a href="./mu_quiz.html">MUクイズ（相性表から推理）で遊ぶ →</a>
+      </div>
+
+      <div class="ad-slot-wrap">
+        <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
+          data-ad-format="fluid" data-ad-client="ca-pub-2745183580586769" data-ad-slot="8445252297"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    </div>
+
+    <!-- 下部固定の回答バー -->
+    <div class="muq-dock" id="pq-dock">
+      <div class="muq-dock-inner">
+        <button type="button" class="muq-dock-trigger" id="pq-dock-trigger">
+          <img class="muq-dock-thumb" id="pq-dock-thumb" src="" alt="" />
+          <span class="muq-dock-label" id="pq-dock-label">ファイタを検索・一覧から選ぶ（全85体）</span>
+        </button>
+        <button type="button" class="muq-dock-action" id="pq-dock-action">一覧を開く</button>
+      </div>
+    </div>
+
+    <!-- ファイタ選択ボトムシート -->
+    <div class="muq-sheet-backdrop" id="pq-sheet-backdrop"></div>
+    <div class="muq-sheet" id="pq-sheet" role="dialog" aria-modal="true" aria-label="ファイタを選択して回答">
+      <div class="muq-sheet-handle"></div>
+      <div class="muq-sheet-header">
+        <span class="muq-sheet-title">ファイタを選択して回答（全85体）</span>
+        <button type="button" class="muq-sheet-close" id="pq-sheet-close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="muq-sheet-search">
+        <input type="text" id="pq-search-input" class="muq-search-input"
+          placeholder="ファイタ名で絞り込み（ひらがな・カタカナ・略称OK：例 そにっく / ほむら / りざーどん）" autocomplete="off" />
+      </div>
+      <div class="muq-sheet-body">
+        <div class="muq-fighter-grid" id="pq-fighter-grid"></div>
+      </div>
+      <div class="muq-sheet-footer">
+        <button type="button" id="pq-submit-btn" class="muq-submit-btn" disabled>ファイタを選択してください</button>
+      </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="./js/toggle-menu_rev.js"></script>
+    <script src="./js/parameter_data.js"></script>
+    <script src="./js/tier_share.js"></script>
+    <script src="./js/parameter_quiz.js"></script>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="./index.html">
+      <img src="./img/common/logo.png" alt="SSBU">
+    </a>
+    <p class="footer-tel">「スマブラは人類史上最高のゲームである」</p>
+    <p class="footer-time"><small><a href="https://www.smashbros.com/ja_JP/">大乱闘スマッシュブラザーズ</a>は、任天堂株式会社様の登録商標であり、<br>
+        当サイトは個人が運営する非公式のWebサービスです。<br>
+        任天堂株式会社様、他関連企業様とは一切関係ありませんので、予めご了承ください。</small></p>
+    <p class="copyright">ver19.1.0 2026/12/01<br>　<br><small>&copy;SMASHMATE-ANALYSIS All rights reserved.</small></p>
+  </footer>
+</body>
+
+</html>

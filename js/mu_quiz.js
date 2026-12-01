@@ -135,11 +135,11 @@
     return null;
   }
 
-  function showToast(msg) {
+  function showToast(msg, variant) {
     const old = document.querySelector('.share-toast');
     if (old) old.remove();
     const d = document.createElement('div');
-    d.className = 'share-toast';
+    d.className = 'share-toast' + (variant ? ' ' + variant : '');
     d.textContent = msg;
     document.body.appendChild(d);
     setTimeout(() => d.remove(), 2500);
@@ -175,9 +175,9 @@
     const nextFreeBtn = document.getElementById('muq-next-free-btn');
     const advListEl = document.getElementById('muq-adv-list');
     const disListEl = document.getElementById('muq-dis-list');
-    const extraEvenEl = document.getElementById('muq-extra-even');
     const extraMetaEl = document.getElementById('muq-extra-meta');
     const historyEl = document.getElementById('muq-history');
+    const feedbackBanner = document.getElementById('muq-feedback-banner');
     const resultPanel = document.getElementById('muq-result-panel');
     const resultBadge = document.getElementById('muq-result-badge');
     const answerImg = document.getElementById('muq-answer-img');
@@ -186,10 +186,51 @@
     const postXBtn = document.getElementById('muq-post-x-btn');
     const shareUrlBtn = document.getElementById('muq-share-url-btn');
     const playFreeBtn = document.getElementById('muq-play-free-btn');
-    const pickerCard = document.getElementById('muq-picker-card');
+    const dockEl = document.getElementById('muq-dock');
+    const dockTrigger = document.getElementById('muq-dock-trigger');
+    const dockThumb = document.getElementById('muq-dock-thumb');
+    const dockLabel = document.getElementById('muq-dock-label');
+    const dockAction = document.getElementById('muq-dock-action');
+    const sheetBackdrop = document.getElementById('muq-sheet-backdrop');
+    const sheetEl = document.getElementById('muq-sheet');
+    const sheetClose = document.getElementById('muq-sheet-close');
     const searchInput = document.getElementById('muq-search-input');
     const submitBtn = document.getElementById('muq-submit-btn');
     const fighterGrid = document.getElementById('muq-fighter-grid');
+
+    function openSheet() {
+      if (finished) return;
+      sheetBackdrop.classList.add('open');
+      sheetEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (window.innerWidth > 768) {
+        setTimeout(() => searchInput.focus(), 180);
+      }
+    }
+
+    function closeSheet() {
+      sheetBackdrop.classList.remove('open');
+      sheetEl.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateDock() {
+      if (finished) {
+        dockEl.style.display = 'none';
+        return;
+      }
+      dockEl.style.display = 'block';
+      if (selectedCandidate) {
+        dockThumb.src = getImage(selectedCandidate);
+        dockThumb.classList.add('show');
+        dockLabel.textContent = `選択中：${displayName(selectedCandidate)}（タップで変更）`;
+        dockAction.textContent = '回答する';
+      } else {
+        dockThumb.classList.remove('show');
+        dockLabel.textContent = 'ファイタを検索・一覧から選ぶ（全82体）';
+        dockAction.textContent = '一覧を開く';
+      }
+    }
 
     const validPool = FIGHTER_KEYS.filter((k) => currentData[k]);
 
@@ -228,10 +269,6 @@
 
       const adv = list.slice().sort((a, b) => b.wr - a.wr).slice(0, 5);
       const dis = list.slice().sort((a, b) => a.wr - b.wr).slice(0, 5);
-      const even = list
-        .slice()
-        .sort((a, b) => Math.abs(a.wr - 50) - Math.abs(b.wr - 50))
-        .slice(0, 2);
 
       const overallWr = totalBattles > 0 ? (weightedWins / totalBattles) * 100 : 50.0;
       const fIdx = FIGHTER_KEYS.indexOf(key);
@@ -239,7 +276,6 @@
       return {
         adv,
         dis,
-        even,
         totalBattles,
         overallWr,
         eraHint: getFighterEraHint(fIdx >= 0 ? fIdx : 0)
@@ -338,6 +374,7 @@
           submitBtn.textContent = `「${displayName(key)}」で回答する`;
           fighterGrid.querySelectorAll('.muq-f-btn').forEach((b) => b.classList.remove('selected'));
           btn.classList.add('selected');
+          updateDock();
         });
         fighterGrid.appendChild(btn);
       });
@@ -378,26 +415,15 @@
       renderSide(advListEl, answerAnalysis.adv, '有利');
       renderSide(disListEl, answerAnalysis.dis, '不利');
 
-      // 追加ヒント（ヒント3・4）
-      if (finished || hintLevel >= 3) {
-        extraEvenEl.className = 'muq-extra-box';
-        const evText = answerAnalysis.even
-          .map((e) => `${displayName(e.opp)}（${e.wr.toFixed(1)}%）`)
-          .join(' / ');
-        extraEvenEl.innerHTML = `<div class="muq-extra-label">五分相性の相手</div><div class="muq-extra-val">${evText}</div>`;
-      } else {
-        extraEvenEl.className = 'muq-extra-box locked';
-        extraEvenEl.textContent = 'ヒント3で解放：五分（勝率50%前後）の相手';
-      }
-
+      // 追加ヒント（ヒント4）
       if (finished || hintLevel >= 4) {
         extraMetaEl.className = 'muq-extra-box';
         extraMetaEl.innerHTML =
-          `<div class="muq-extra-label">統計＆参戦時期ヒント</div>` +
+          `<div class="muq-extra-label">統計＆参戦時期ヒント（ヒント4）</div>` +
           `<div class="muq-extra-val">全体勝率 ${answerAnalysis.overallWr.toFixed(1)}% / ${answerAnalysis.eraHint}</div>`;
       } else {
         extraMetaEl.className = 'muq-extra-box locked';
-        extraMetaEl.textContent = 'ヒント4で解放：全体勝率・ファイタ番号帯';
+        extraMetaEl.textContent = 'ヒント4で解放：全体勝率・ファイタ番号帯（参戦時期）';
       }
 
       // ステータスバー更新
@@ -422,10 +448,12 @@
       // 予想履歴描画
       historyEl.innerHTML = guesses
         .map((g, i) => {
+          const isLatest = i === guesses.length - 1;
           if (g.isCorrect) {
             return `
-              <div class="muq-guess-row correct">
+              <div class="muq-guess-row correct${isLatest ? ' is-latest' : ''}">
                 <div class="muq-guess-left">
+                  <span class="muq-guess-status correct">◎ 正解</span>
                   <img src="${getImage(g.key)}" alt="">
                   <span class="muq-guess-name">${i + 1}回目: ${displayName(g.key)}</span>
                 </div>
@@ -438,8 +466,9 @@
               ? `正解ファイタから見て 対${displayName(g.key)} 勝率は <strong>${g.vsWr.toFixed(1)}%</strong>`
               : '対戦データなし';
           return `
-            <div class="muq-guess-row">
+            <div class="muq-guess-row${isLatest ? ' is-latest' : ''}">
               <div class="muq-guess-left">
+                <span class="muq-guess-status wrong">✕ 不正解</span>
                 <img src="${getImage(g.key)}" alt="">
                 <span class="muq-guess-name">${i + 1}回目: ${displayName(g.key)}</span>
               </div>
@@ -448,6 +477,21 @@
           `;
         })
         .join('');
+
+      // 直前の誤答フィードバックバナー表示
+      const lastGuess = guesses[guesses.length - 1];
+      if (feedbackBanner) {
+        if (!finished && lastGuess && !lastGuess.isCorrect) {
+          const hintMsg = hintLevel <= MAX_HINT_LEVEL ? `ヒント${hintLevel}まで解放中` : '';
+          feedbackBanner.className = 'muq-feedback-banner is-wrong';
+          feedbackBanner.innerHTML =
+            `<span class="muq-feedback-icon" aria-hidden="true">✕</span>` +
+            `<span>不正解！「${displayName(lastGuess.key)}」ではありません（残り回答 ${remain}回 / ${hintMsg}）</span>`;
+        } else {
+          feedbackBanner.className = 'muq-feedback-banner';
+          feedbackBanner.innerHTML = '';
+        }
+      }
 
       // 結果パネル表示
       if (finished) {
@@ -462,17 +506,18 @@
         charaLink.textContent = `${displayName(answerKey)} の詳細統計・相性表を見る →`;
         playFreeBtn.textContent =
           mode === 'daily' ? 'フリー練習で続けて遊ぶ' : '次の問題に挑戦する';
-        pickerCard.style.display = 'none';
+        closeSheet();
       } else {
         resultPanel.style.display = 'none';
-        pickerCard.style.display = 'block';
       }
 
+      updateDock();
       buildFighterButtons();
     }
 
     function handleGuess(candidateKey) {
       if (finished || !candidateKey) return;
+      closeSheet();
       const isCorrect = candidateKey === answerKey;
       const vsEntry =
         currentData[answerKey] && currentData[answerKey][candidateKey]
@@ -500,6 +545,22 @@
 
       saveDailyState();
       renderBoard();
+
+      // 回答後の視認性フィードバック（トースト＆スクロール）
+      if (finished) {
+        if (!isCorrect) {
+          showToast(`✕ 不正解… 正解は「${displayName(answerKey)}」でした`, 'is-wrong');
+        }
+        resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        const remainNow = MAX_GUESSES - guesses.length;
+        showToast(`✕ 不正解！「${displayName(candidateKey)}」ではありません（残り${remainNow}回）`, 'is-wrong');
+        if (feedbackBanner) {
+          feedbackBanner.classList.remove('is-wrong');
+          void feedbackBanner.offsetWidth;
+          feedbackBanner.classList.add('is-wrong');
+        }
+      }
     }
 
     function startDailyGame() {
@@ -724,6 +785,16 @@
     // イベント登録
     submitBtn.addEventListener('click', () => handleGuess(selectedCandidate));
     searchInput.addEventListener('input', buildFighterButtons);
+    dockTrigger.addEventListener('click', openSheet);
+    dockAction.addEventListener('click', () => {
+      if (selectedCandidate) handleGuess(selectedCandidate);
+      else openSheet();
+    });
+    sheetBackdrop.addEventListener('click', closeSheet);
+    sheetClose.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheetEl.classList.contains('open')) closeSheet();
+    });
 
     hintBtn.addEventListener('click', () => {
       if (finished || hintLevel >= MAX_HINT_LEVEL) return;
@@ -739,6 +810,7 @@
       recordWinStats(false);
       saveDailyState();
       renderBoard();
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
     modeDailyBtn.addEventListener('click', () => startDailyGame());
